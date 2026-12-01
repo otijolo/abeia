@@ -1,3 +1,5 @@
+import municipios from './municipios.json' with { type: 'json' }
+
 /**
  * Estados do Brasil (Unidades Federativas) e utilitários geográficos
  * para padronização e facilidade de preenchimento nos formulários.
@@ -45,24 +47,9 @@ export const opcoesEstados = ESTADOS_BRASIL.map((e) => ({
   label: `${e.sigla} - ${e.nome}`,
 }))
 
-/** Sugestões de municípios cearenses (polo apícola de referência do projeto) */
-export const cidadesSugeridasCE = [
-  'Aquiraz',
-  'Aracati',
-  'Barbalha',
-  'Beberibe',
-  'Canindé',
-  'Crato',
-  'Fortaleza',
-  'Guaramiranga',
-  'Iguatu',
-  'Itapipoca',
-  'Juazeiro do Norte',
-  'Limoeiro do Norte',
-  'Maracanaú',
-  'Pacatuba',
-  'Quixadá',
-  'Russas',
-  'Sobral',
-  'Tianguá',
-]
+// Catálogo da API de Localidades do IBGE, disponível também sem consultar a API.
+const catalogo: Partial<Record<string, string[]>> = municipios
+
+export function municipiosDaUf(uf: string): string[] {
+  return catalogo[uf] ?? []
+}

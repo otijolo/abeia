@@ -4,24 +4,15 @@ import { Screen, Stack } from '../../components/layout/Screen'
 import { Button } from '../../components/ui/Button'
 import { AlertBanner } from '../../components/ui/AlertBanner'
 import { SelectField, TextArea, TextField } from '../../components/ui/Field'
-import { CalendarIcon } from '../../components/icons'
 import { opcoes } from '../../data/mock'
 import { listarColmeias } from '../../services/colmeiaService'
 import { listarApiarios } from '../../services/apiarioService'
 import { atualizarProducao, buscarProducao, criarProducao } from '../../services/producaoService'
 import type { Apiario, Colmeia, Producao } from '../../data/types'
 import { dataDaProducao } from '../../data/producao'
-import { formatarData } from '../../data/datas'
+import { dataParaCalendario, formatarData, hojeNoCalendario } from '../../data/datas'
 import { NotFound } from '../NotFound'
 import styles from './RegistrarProducao.module.css'
-
-function obterDataFormatada(): string {
-  const agora = new Date()
-  const dia = String(agora.getDate()).padStart(2, '0')
-  const mes = String(agora.getMonth() + 1).padStart(2, '0')
-  const ano = agora.getFullYear()
-  return `${dia}/${mes}/${ano}`
-}
 
 /** Formulário compartilhado pelo registro e edição de colheitas. */
 export function ProducaoForm() {
@@ -33,7 +24,7 @@ export function ProducaoForm() {
 
   const [colmeias, setColmeias] = useState<Colmeia[]>([])
   const [apiarios, setApiarios] = useState<Apiario[]>([])
-  const [data, setData] = useState(obterDataFormatada())
+  const [data, setData] = useState(hojeNoCalendario)
   const [colmeiaId, setColmeiaId] = useState(colmeiaParam)
   const [quantidade, setQuantidade] = useState('')
   const [unidade, setUnidade] = useState('kg')
@@ -58,7 +49,7 @@ export function ProducaoForm() {
         setColmeias(dadosColmeias)
         setApiarios(dadosApiarios)
         setProducao(encontrada)
-        setData(formatarData(encontrada?.data ?? obterDataFormatada()))
+        setData(encontrada ? dataParaCalendario(encontrada.data) : hojeNoCalendario())
         setColmeiaId(encontrada?.colmeiaId ?? colmeiaParam)
         setQuantidade(encontrada ? String(encontrada.quantidade).replace('.', ',') : '')
         setUnidade(encontrada?.unidade ?? 'kg')
@@ -84,7 +75,7 @@ export function ProducaoForm() {
     }
 
     if (!dataDaProducao(data.trim())) {
-      setErro('Informe uma data válida no formato dia/mês/ano (DD/MM/AAAA).')
+      setErro('Selecione uma data de colheita válida.')
       return
     }
 
@@ -164,28 +155,10 @@ export function ProducaoForm() {
 
             <TextField
               label="Data da colheita"
-              placeholder="DD/MM/AAAA"
+              type="date"
               value={data}
               onChange={(e) => setData(e.target.value)}
               required
-              startAdornment={<CalendarIcon size={16} />}
-              endAdornment={
-                <button
-                  type="button"
-                  onClick={() => setData(obterDataFormatada())}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: 'var(--color-link)',
-                    fontSize: 12,
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    padding: '2px 4px'
-                  }}
-                >
-                  Hoje
-                </button>
-              }
             />
 
             <SelectField

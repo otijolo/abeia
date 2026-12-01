@@ -1,7 +1,7 @@
 import type { Apiario } from './types'
 
 /** Coordenadas incompletas não devem virar marcadores em locais incorretos. */
-export function coordenadasDoApiario(apiario: Apiario): [number, number] | null {
+export function coordenadasDoApiario(apiario: Pick<Apiario, 'latitude' | 'longitude'>): [number, number] | null {
   const latitude = String(apiario.latitude ?? '').trim().replace(',', '.')
   const longitude = String(apiario.longitude ?? '').trim().replace(',', '.')
   const decimal = /^-?\d+(\.\d+)?$/

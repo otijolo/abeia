@@ -3,6 +3,7 @@ import { Columns, Stack } from '../../components/layout/Screen'
 import { Button } from '../../components/ui/Button'
 import { AlertBanner } from '../../components/ui/AlertBanner'
 import { SelectField, TextArea, TextField } from '../../components/ui/Field'
+import { dataParaCalendario, formatarData, hojeNoCalendario } from '../../data/datas'
 import { opcoes } from '../../data/mock'
 import type { Apiario, Colmeia } from '../../data/types'
 
@@ -13,14 +14,6 @@ interface Props {
   submitLabel: string
   desabilitado?: boolean
   onSubmit: (dados: Omit<Colmeia, 'id'>) => void | Promise<void>
-}
-
-function obterDataHojeBR() {
-  const agora = new Date()
-  const dia = String(agora.getDate()).padStart(2, '0')
-  const mes = String(agora.getMonth() + 1).padStart(2, '0')
-  const ano = agora.getFullYear()
-  return `${dia}/${mes}/${ano}`
 }
 
 /** Formulário compartilhado entre "Nova Colmeia" e "Editar Colmeia" */
@@ -36,7 +29,9 @@ export function ColmeiaForm({
   const [apiarioId, setApiarioId] = useState(colmeia?.apiarioId ?? apiarioInicialId)
   const [tipo, setTipo] = useState(colmeia?.tipo ?? 'Langstroth')
   const [posicao, setPosicao] = useState(colmeia?.posicao ?? '')
-  const [instaladaEm, setInstaladaEm] = useState(colmeia?.instaladaEm ?? '')
+  const [instaladaEm, setInstaladaEm] = useState(() => dataParaCalendario(colmeia?.instaladaEm ?? ''))
+  const dataLegada = colmeia?.instaladaEm && !dataParaCalendario(colmeia.instaladaEm)
+    ? colmeia.instaladaEm : ''
   const [observacoes, setObservacoes] = useState(colmeia?.observacoes ?? '')
   const [erro, setErro] = useState('')
 
@@ -67,7 +62,7 @@ export function ColmeiaForm({
         apiarioId: apiarioSelecionado.id,
         tipo,
         posicao: posicao.trim(),
-        instaladaEm: instaladaEm.trim() || obterDataHojeBR(),
+        instaladaEm: instaladaEm ? formatarData(instaladaEm) : dataLegada || formatarData(hojeNoCalendario()),
         observacoes: observacoes.trim(),
         status: colmeia?.status ?? 'normal',
         prazoInspecao: colmeia?.prazoInspecao ?? 'Não definida',
@@ -137,28 +132,12 @@ export function ColmeiaForm({
 
           <TextField
             label="Data de instalação"
-            placeholder="DD/MM/AAAA"
+            type="date"
             value={instaladaEm}
             onChange={(e) => setInstaladaEm(e.target.value)}
+            helperText={dataLegada && !instaladaEm ? `Data cadastrada: ${dataLegada}` : undefined}
             disabled={desabilitado}
             optional
-            endAdornment={
-              <button
-                type="button"
-                onClick={() => setInstaladaEm(obterDataHojeBR())}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  color: 'var(--color-link)',
-                  fontSize: 12,
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  padding: '2px 4px'
-                }}
-              >
-                Hoje
-              </button>
-            }
           />
         </Columns>
 

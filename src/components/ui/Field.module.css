@@ -77,6 +77,10 @@
   letter-spacing: 0.12em;
 }
 
+.control[type='date'] {
+  min-width: 0;
+}
+
 .hasStart {
   padding-left: 40px;
 }

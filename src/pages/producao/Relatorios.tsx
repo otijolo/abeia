@@ -1,10 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Screen, Stack } from '../../components/layout/Screen'
+import { Columns, Screen, Stack } from '../../components/layout/Screen'
+import { AlertBanner } from '../../components/ui/AlertBanner'
 import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { SelectField, TextField } from '../../components/ui/Field'
 import { SectionTitle } from '../../components/ui/SectionTitle'
-import { opcoes, ultimoRelatorio } from '../../data/mock'
+import { opcoes } from '../../data/mock'
+import { dataNoIntervalo, formatarData } from '../../data/datas'
 import { listarApiarios } from '../../services/apiarioService'
 import { listarColmeias } from '../../services/colmeiaService'
 import { listarProducoes } from '../../services/producaoService'
@@ -21,27 +23,34 @@ export function Relatorios() {
   const [alertas, setAlertas] = useState<Alerta[]>([])
 
   const [tipo, setTipo] = useState(opcoes.tipoRelatorio[0])
-  const [periodo, setPeriodo] = useState('01/09/2026 - 01/10/2026')
+  const [dataInicial, setDataInicial] = useState('')
+  const [dataFinal, setDataFinal] = useState('')
   const [apiario, setApiario] = useState('')
-  const [relatorio, setRelatorio] = useState(ultimoRelatorio)
-  const [mensagemSucesso, setMensagemSucesso] = useState('')
+  const [relatorio, setRelatorio] = useState<{
+    titulo: string; periodo: string; resumo: string; linhas: string[]
+  } | null>(null)
+  const [carregando, setCarregando] = useState(true)
+  const [erroCarga, setErroCarga] = useState('')
+  const [erroPeriodo, setErroPeriodo] = useState('')
 
   useEffect(() => {
     async function carregar() {
       try {
         const [dadosApiarios, dadosColmeias, dadosProducoes, dadosAlertas] =
           await Promise.all([
-            listarApiarios().catch(() => []),
-            listarColmeias().catch(() => []),
-            listarProducoes().catch(() => []),
-            listarAlertas().catch(() => []),
+            listarApiarios(),
+            listarColmeias(),
+            listarProducoes(),
+            listarAlertas(),
           ])
         setApiarios(dadosApiarios)
         setColmeias(dadosColmeias)
         setProducoes(dadosProducoes)
         setAlertas(dadosAlertas)
       } catch {
-        // Fallback silencioso
+        setErroCarga('Não foi possível carregar os dados do relatório. Atualize a página para tentar novamente.')
+      } finally {
+        setCarregando(false)
       }
     }
     void carregar()
@@ -49,41 +58,48 @@ export function Relatorios() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
+    if (carregando || erroCarga) return
+    if (dataInicial && dataFinal && dataInicial > dataFinal) {
+      setErroPeriodo('A data final deve ser igual ou posterior à data inicial.')
+      return
+    }
+    setErroPeriodo('')
 
-    const apiarioObj = apiarios.find((a) => a.nome === apiario)
+    const apiarioObj = apiarios.find((a) => a.id === apiario)
     const colmeiasFiltradas = apiarioObj
       ? colmeias.filter((c) => c.apiarioId === apiarioObj.id)
       : colmeias
 
     const idsColmeias = new Set(colmeiasFiltradas.map((c) => c.id))
-    const producoesFiltradas = apiarioObj
-      ? producoes.filter((p) => idsColmeias.has(p.colmeiaId))
-      : producoes
+    const producoesFiltradas = producoes.filter((p) =>
+      dataNoIntervalo(p.data, dataInicial, dataFinal) && (!apiarioObj || idsColmeias.has(p.colmeiaId))
+    )
 
     const somaKg = producoesFiltradas.reduce(
       (acc, p) => acc + quantidadeEmKg(p),
       0
     )
-    const totalAlertas = apiarioObj
-      ? alertas.filter((a) =>
-          a.origem.includes(apiarioObj.nome) ||
-          colmeiasFiltradas.some((c) => a.colmeiaId === c.id)
-        ).length
-      : alertas.length
+    const totalAlertas = alertas.filter((a) =>
+      dataNoIntervalo(a.data, dataInicial, dataFinal) && (!apiarioObj || (a.colmeiaId
+        ? idsColmeias.has(a.colmeiaId)
+        : a.origem.includes(apiarioObj.nome)))
+    ).length
+
+    const intervalo = [
+      dataInicial && `De ${formatarData(dataInicial)}`,
+      dataFinal && `até ${formatarData(dataFinal)}`
+    ].filter(Boolean).join(' ')
 
     setRelatorio({
-      titulo: `Relatório de ${tipo} - ${apiario || 'Geral'}`,
-      periodo: periodo || 'Período recente',
-      resumo: `${apiario || `${apiarios.length} apiários`} • ${colmeiasFiltradas.length} colmeias monitoradas`,
+      titulo: `Relatório de ${tipo} - ${apiarioObj?.nome ?? 'Todos os apiários'}`,
+      periodo: intervalo || 'Todo o período',
+      resumo: `${apiarioObj?.nome ?? `${apiarios.length} apiários`} • ${colmeiasFiltradas.length} colmeias monitoradas`,
       linhas: [
         `Produção apurada: ${somaKg.toFixed(1)} kg`,
         `Colheitas registradas: ${producoesFiltradas.length} registros`,
         `Ocorrências e alertas: ${totalAlertas} no escopo`,
       ],
     })
-
-    setMensagemSucesso('Relatório gerado com sucesso com base nos dados do sistema!')
-    setTimeout(() => setMensagemSucesso(''), 4000)
   }
 
   return (
@@ -96,32 +112,37 @@ export function Relatorios() {
             value={tipo}
             onChange={(e) => setTipo(e.target.value)}
           />
-          <TextField
-            label="Período"
-            value={periodo}
-            onChange={(e) => setPeriodo(e.target.value)}
-          />
+          <Columns gap={12}>
+            <TextField label="Data inicial" type="date" value={dataInicial}
+              onChange={(e) => {
+                setDataInicial(e.target.value)
+                setErroPeriodo('')
+              }} optional />
+            <TextField label="Data final" type="date" value={dataFinal}
+              onChange={(e) => {
+                setDataFinal(e.target.value)
+                setErroPeriodo('')
+              }} optional />
+          </Columns>
           <SelectField
             label="Apiário"
-            options={apiarios.map((a) => a.nome)}
+            options={apiarios.map((a) => ({ value: a.id, label: a.nome }))}
             placeholder="Todos os apiários"
             value={apiario}
             onChange={(e) => setApiario(e.target.value)}
           />
 
-          {mensagemSucesso && (
-            <p style={{ color: '#10b981', fontSize: '14px', fontWeight: 500, margin: '4px 0' }}>
-              {mensagemSucesso}
-            </p>
-          )}
+          {(erroCarga || erroPeriodo) && <AlertBanner variant="error">{erroCarga || erroPeriodo}</AlertBanner>}
 
           <div style={{ marginTop: 10 }}>
-            <Button type="submit">Gerar relatório</Button>
+            <Button type="submit" disabled={carregando || Boolean(erroCarga)}>
+              {carregando ? 'Carregando dados...' : 'Gerar relatório'}
+            </Button>
           </div>
         </Stack>
       </form>
 
-      <Stack gap={18} className={styles.latest}>
+      {relatorio && <Stack gap={18} className={styles.latest}>
         <SectionTitle>Último relatório</SectionTitle>
         <Card to="/producao" className={styles.report}>
           <div className={styles.reportHead}>
@@ -135,7 +156,7 @@ export function Relatorios() {
             ))}
           </div>
         </Card>
-      </Stack>
+      </Stack>}
     </Screen>
   )
 }

@@ -12,6 +12,7 @@
 
 .reportHead {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: 8px;
@@ -25,7 +26,6 @@
 .reportHead span {
   font-size: 12px;
   color: var(--color-text-muted);
-  white-space: nowrap;
 }
 
 .reportSummary {

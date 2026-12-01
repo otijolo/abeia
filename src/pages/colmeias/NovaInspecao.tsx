@@ -11,6 +11,7 @@ import { Field, TextArea, TextField } from '../../components/ui/Field'
 import { MultiSelectField } from '../../components/ui/MultiSelectField'
 import { Stepper } from '../../components/ui/Stepper'
 
+import { hojeNoCalendario } from '../../data/datas'
 import { opcoes } from '../../data/mock'
 import { criarInspecao } from '../../services/inspecaoService'
 
@@ -37,21 +38,12 @@ const nivelOptions: { value: Nivel; label: string }[] = [
   { value: 'alto', label: 'Alto' }
 ]
 
-function obterDataAtual(): string {
-  const agora = new Date()
-  const ano = agora.getFullYear()
-  const mes = String(agora.getMonth() + 1).padStart(2, '0')
-  const dia = String(agora.getDate()).padStart(2, '0')
-
-  return `${ano}-${mes}-${dia}`
-}
-
 /** Tela de Nova Inspeção */
 export function NovaInspecao() {
   const { id } = useParams()
   const navigate = useNavigate()
 
-  const [data, setData] = useState(obterDataAtual())
+  const [data, setData] = useState(hojeNoCalendario)
   const [forca, setForca] = useState<Forca>('fraca')
   const [postura, setPostura] = useState<Postura>('ruim')
   const [nivel, setNivel] = useState<Nivel>('baixo')

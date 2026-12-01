@@ -4,3 +4,9 @@
   min-height: 100dvh;
   background: var(--color-bg);
 }
+
+@media (min-width: 840px) {
+  .frame {
+    display: flow-root;
+  }
+}

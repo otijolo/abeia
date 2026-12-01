@@ -1,14 +1,16 @@
-import { useState, type FormEvent } from 'react'
+import { lazy, Suspense, useCallback, useState, type FormEvent } from 'react'
 import { Columns, Stack } from '../../components/layout/Screen'
 import { Button } from '../../components/ui/Button'
 import { Checkbox } from '../../components/ui/Checkbox'
 import { AlertBanner } from '../../components/ui/AlertBanner'
 import { Field, SelectField, TextField } from '../../components/ui/Field'
-import { MapPreview } from '../../components/ui/MapPreview'
+import mapStyles from '../../components/ui/MapPreview.module.css'
 import { LocateIcon, MapPinIcon } from '../../components/icons'
 import { opcoes } from '../../data/mock'
-import { opcoesEstados, cidadesSugeridasCE } from '../../data/estados'
+import { opcoesEstados, municipiosDaUf } from '../../data/estados'
 import type { Apiario } from '../../data/types'
+
+const MapaLocalizacao = lazy(() => import('./MapaLocalizacao'))
 
 interface Props {
   /** Valores iniciais para edição; vazio para cadastro */
@@ -29,7 +31,8 @@ export function ApiarioForm({
 }: Props) {
   const [nome, setNome] = useState(apiario?.nome ?? '')
   const [cidade, setCidade] = useState(apiario?.cidade ?? '')
-  const [uf, setUf] = useState(apiario?.uf ?? (apiario ? '' : 'CE'))
+  const ufOriginal = apiario?.uf?.trim().toUpperCase() ?? ''
+  const [uf, setUf] = useState(apiario ? ufOriginal : 'CE')
   const [descricao, setDescricao] = useState(apiario?.descricao ?? '')
   const [vegetacao, setVegetacao] = useState(apiario?.vegetacao ?? '')
   const [fonteAgua, setFonteAgua] = useState(apiario?.fonteAgua ?? false)
@@ -39,6 +42,18 @@ export function ApiarioForm({
   const [erro, setErro] = useState('')
   const [obtendoGps, setObtendoGps] = useState(false)
   const [feedbackGps, setFeedbackGps] = useState<{ tipo: 'success' | 'warning'; texto: string } | null>(null)
+  const municipios = municipiosDaUf(uf)
+  // Mantém acessíveis os nomes livres salvos antes de existir o seletor.
+  const cidadeAntiga = uf === ufOriginal ? apiario?.cidade : undefined
+  const opcoesCidades = cidadeAntiga && !municipios.includes(cidadeAntiga)
+    ? [cidadeAntiga, ...municipios]
+    : municipios
+
+  const atualizarPonto = useCallback((lat: string, lng: string) => {
+    setLatitude(lat)
+    setLongitude(lng)
+    setFeedbackGps(null)
+  }, [])
 
   function handleObterLocalizacao() {
     if (!navigator.geolocation) {
@@ -77,8 +92,8 @@ export function ApiarioForm({
       return
     }
 
-    if (!cidade.trim() || !uf.trim()) {
-      setErro('Informe a cidade e o estado do apiário.')
+    if (!uf || !opcoesCidades.includes(cidade)) {
+      setErro('Selecione o estado e uma cidade desse estado.')
       return
     }
 
@@ -115,31 +130,30 @@ export function ApiarioForm({
         />
 
         <Columns gap={12}>
-          <div>
-            <TextField
-              label="Cidade"
-              placeholder="Ex: Aquiraz"
-              value={cidade}
-              onChange={(e) => setCidade(e.target.value)}
-              list="cidades-sugeridas"
-              required
-              disabled={desabilitado}
-            />
-            <datalist id="cidades-sugeridas">
-              {cidadesSugeridasCE.map((c) => (
-                <option key={c} value={c} />
-              ))}
-            </datalist>
-          </div>
-
           <SelectField
             label="Estado (UF)"
             options={opcoesEstados}
             value={uf}
-            onChange={(e) => setUf(e.target.value)}
+            onChange={(e) => {
+              setUf(e.target.value)
+              setCidade('')
+              atualizarPonto('', '')
+            }}
             placeholder="Selecione o estado..."
             required
             disabled={desabilitado}
+          />
+          <SelectField
+            label="Cidade"
+            options={opcoesCidades}
+            value={cidade}
+            onChange={(e) => {
+              setCidade(e.target.value)
+              atualizarPonto('', '')
+            }}
+            placeholder={uf ? 'Selecione a cidade...' : 'Selecione o estado primeiro'}
+            required
+            disabled={desabilitado || !uf}
           />
         </Columns>
 
@@ -153,7 +167,17 @@ export function ApiarioForm({
         />
 
         <Field label="Localização no mapa" optional>
-          {() => <MapPreview />}
+          {() => (
+            <Suspense fallback={<div className={mapStyles.map} role="status">Carregando mapa…</div>}>
+              <MapaLocalizacao
+                uf={uf}
+                cidade={cidade}
+                latitude={latitude}
+                longitude={longitude}
+                onMover={atualizarPonto}
+              />
+            </Suspense>
+          )}
         </Field>
 
         <div>

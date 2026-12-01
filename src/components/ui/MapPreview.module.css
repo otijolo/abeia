@@ -1,4 +1,5 @@
-.map {
+.map,
+.liveMap {
   height: 141px;
   overflow: hidden;
   border: 1px solid #c9c9c9;
@@ -11,4 +12,32 @@
   height: 100%;
   object-fit: cover;
   object-position: 58% 44%;
+}
+
+.preview {
+  margin: 0;
+}
+
+.liveMap {
+  isolation: isolate;
+}
+
+.mapFrame {
+  position: relative;
+}
+
+.centerPin {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 25px;
+  height: 31px;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
+
+.caption {
+  margin-top: 4px;
+  font-size: 12px;
 }
