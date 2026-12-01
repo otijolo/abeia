@@ -113,10 +113,15 @@
   gap: 10px;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
-  background: rgba(239, 68, 68, 0.08);
-  color: var(--status-critical-fg);
+  background: var(--color-bg);
+  color: var(--color-text);
   font-size: 14px;
   font-weight: 600;
+}
+
+.problemTag.critico {
+  background: rgba(239, 68, 68, 0.08);
+  color: var(--status-critical-fg);
 }
 
 .problemTag.atencao {

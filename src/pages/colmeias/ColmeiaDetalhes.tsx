@@ -16,7 +16,8 @@ import {
 } from '../../services/colmeiaService'
 import { listarInspecoesDaColmeia } from '../../services/inspecaoService'
 
-import type { Apiario, Colmeia } from '../../data/types'
+import { compararDatasDecrescente } from '../../data/datas'
+import type { Apiario, Colmeia, Inspecao } from '../../data/types'
 import { NotFound } from '../NotFound'
 import { DetailHeading } from '../shared/DetailHeading'
 
@@ -28,6 +29,7 @@ export function ColmeiaDetalhes() {
   const navigate = useNavigate()
 
   const [colmeia, setColmeia] = useState<Colmeia | null>(null)
+  const [ultimaInspecao, setUltimaInspecao] = useState<Inspecao | null>(null)
   const [apiario, setApiario] = useState<Apiario | null>(null)
   const [carregando, setCarregando] = useState(true)
   const [confirmando, setConfirmando] = useState(false)
@@ -61,30 +63,8 @@ export function ColmeiaDetalhes() {
           return
         }
 
-        // Garante que problemas seja sempre um array seguro
-        if (!Array.isArray(colmeiaEncontrada.problemas)) {
-          colmeiaEncontrada.problemas = []
-        }
-
-        if (!colmeiaEncontrada.ultimaInspecao && inspecoes.length > 0) {
-          const ult = inspecoes[0]
-          colmeiaEncontrada.ultimaInspecao = {
-            resumo: ult.resumo,
-            detalhes: [
-              `${ult.quadrosCria} quadros com cria`,
-              ...(Array.isArray(ult.pragas) && ult.pragas.length > 0
-                ? ult.pragas
-                : ['Sem sinais de pragas'])
-            ],
-            saude:
-              ult.status === 'normal'
-                ? 'Saudável'
-                : ult.status === 'atencao'
-                  ? 'Atenção'
-                  : 'Crítico'
-          }
-        }
-
+        const ordenadas = [...inspecoes].sort((a, b) => compararDatasDecrescente(a.data, b.data))
+        setUltimaInspecao(ordenadas[0] ?? null)
         setColmeia(colmeiaEncontrada)
 
         const apiarioEncontrado = await buscarApiario(
@@ -169,8 +149,12 @@ export function ColmeiaDetalhes() {
     return <NotFound />
   }
 
-  const inspecao = colmeia.ultimaInspecao
-  const problemas = Array.isArray(colmeia.problemas) ? colmeia.problemas : []
+  const inspecao = ultimaInspecao
+    ? { resumo: ultimaInspecao.resumo, detalhes: [`${ultimaInspecao.quadrosCria} quadros com cria`], saude: undefined }
+    : colmeia.ultimaInspecao
+  const sintomas = ultimaInspecao ? ultimaInspecao.pragas : colmeia.problemas
+  const problemas = Array.isArray(sintomas) ? [...new Set(sintomas)] : []
+  const statusInspecao = ultimaInspecao?.status ?? colmeia.status
 
   return (
     <Screen
@@ -246,7 +230,7 @@ export function ColmeiaDetalhes() {
                 <div className={styles.cardHeader}>
                   <h3 className={styles.cardTitle}>{inspecao.resumo}</h3>
                   <StatusBadge
-                    status={colmeia.status}
+                    status={statusInspecao}
                     label={inspecao.saude}
                   />
                 </div>
@@ -262,29 +246,30 @@ export function ColmeiaDetalhes() {
             </Stack>
           )}
 
-          {/* Principais Problemas Sanitários */}
-          <Stack gap={14}>
-            <SectionTitle>Principais problemas</SectionTitle>
-            <div className={styles.cardBox}>
-              {problemas.length === 0 ? (
-                <PositiveNote>
-                  Nenhum problema sanitário identificado na colmeia.
-                </PositiveNote>
-              ) : (
-                <div className={styles.problemList}>
-                  {problemas.map((prob) => (
-                    <div
-                      key={prob}
-                      className={`${styles.problemTag} ${styles[colmeia.status] || ''}`}
-                    >
-                      <span className={styles.problemDot} />
-                      <span>{prob}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </Stack>
+          {(ultimaInspecao || problemas.length > 0) && (
+            <Stack gap={14}>
+              <SectionTitle>{ultimaInspecao ? 'Sintomas da última inspeção' : 'Problemas registrados'}</SectionTitle>
+              <div className={styles.cardBox}>
+                {problemas.length === 0 ? (
+                  <PositiveNote>
+                    Nenhum sintoma registrado nesta inspeção.
+                  </PositiveNote>
+                ) : (
+                  <div className={styles.problemList}>
+                    {problemas.map((prob) => (
+                      <div
+                        key={prob}
+                        className={`${styles.problemTag} ${styles[statusInspecao] || ''}`}
+                      >
+                        <span className={styles.problemDot} />
+                        <span>{prob}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </Stack>
+          )}
         </div>
 
         {/* Ações após as informações da colmeia */}
