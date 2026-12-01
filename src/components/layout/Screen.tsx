@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { AppHeader } from './AppHeader'
 import { BottomNav, type NavSection } from './BottomNav'
+import { AvisoSincronizacao } from './AvisoSincronizacao'
 import styles from './Screen.module.css'
 
 interface Props {
@@ -25,6 +26,7 @@ export function Screen({ children, title, avatar = true, backTo, nav, padding = 
     <div className={[styles.screen, fullMap ? styles.mapScreen : ''].filter(Boolean).join(' ')}>
       <div className={styles.mainArea}>
         <AppHeader title={title} avatar={avatar} backTo={backTo} />
+        <AvisoSincronizacao />
         <main className={`${styles.content} ${styles[padding]} ${styles[contentWidth] || ''}`}>
           <div className={styles.innerContainer}>{children}</div>
         </main>

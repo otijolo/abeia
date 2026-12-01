@@ -78,7 +78,9 @@ export function Cadastro() {
     } catch (err: unknown) {
       console.error(err)
 
-      if (err instanceof Error) {
+      if ((err as { code?: string } | null)?.code === 'auth/network-request-failed') {
+        setErro('Sem conexão com a internet. Conecte-se para criar sua conta.')
+      } else if (err instanceof Error) {
         setErro(`Erro ao cadastrar: ${err.message}`)
       } else {
         setErro('Ocorreu um erro ao cadastrar.')

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Columns, Screen, Stack } from '../../components/layout/Screen'
+import { AlertBanner } from '../../components/ui/AlertBanner'
 import { DesignIcon } from '../../components/ui/DesignIcon'
 import { EmptyState } from '../../components/ui/EmptyState'
 import { ListCard, ListStack } from '../../components/ui/ListCard'
@@ -32,21 +33,26 @@ export function Inicio() {
   const [totalAlertas, setTotalAlertas] = useState(0)
   const [colmeiasPendentes, setColmeiasPendentes] = useState<Colmeia[]>([])
   const [apiariosMap, setApiariosMap] = useState<Map<string, string>>(new Map())
+  const [falhaCarga, setFalhaCarga] = useState(false)
 
   useEffect(() => {
     let ativo = true
 
     async function carregarDados() {
       try {
+        // Sem internet as listas falham: marca a falha para não exibir "0" como se a conta estivesse vazia.
+        let falhou = false
+        const vazio = <T,>(valor: T) => () => { falhou = true; return valor }
         const [apiarios, colmeias, producoes, alertas, perfil] = await Promise.all([
-          listarApiarios().catch(() => []),
-          listarColmeias().catch(() => []),
-          listarProducoes().catch(() => []),
-          listarAlertas().catch(() => []),
+          listarApiarios().catch(vazio<Apiario[]>([])),
+          listarColmeias().catch(vazio<Colmeia[]>([])),
+          listarProducoes().catch(vazio([] as Awaited<ReturnType<typeof listarProducoes>>)),
+          listarAlertas().catch(vazio([] as Awaited<ReturnType<typeof listarAlertas>>)),
           buscarPerfil().catch(() => null)
         ])
 
         if (!ativo) return
+        setFalhaCarga(falhou)
 
         if (perfil?.nome) {
           setNome(perfil.nome)
@@ -95,9 +101,13 @@ export function Inicio() {
     }
 
     void carregarDados()
+    // Quando a internet volta, recarrega o resumo sozinho.
+    const aoReconectar = () => void carregarDados()
+    window.addEventListener('online', aoReconectar)
 
     return () => {
       ativo = false
+      window.removeEventListener('online', aoReconectar)
     }
   }, [])
 
@@ -110,6 +120,14 @@ export function Inicio() {
           <h1>Olá, {primeiroNome}!</h1>
           <p>Resumo do seu apiário hoje.</p>
         </hgroup>
+
+        {falhaCarga && (
+          <AlertBanner variant="warning" title="Não foi possível carregar seus dados">
+            {navigator.onLine
+              ? 'O servidor não respondeu. Os números abaixo podem estar incompletos.'
+              : 'Você está sem internet. Os números abaixo serão atualizados quando a conexão voltar.'}
+          </AlertBanner>
+        )}
 
         <div className={styles.stats}>
           <Columns gap={20} rowGap={16} desktopCount={4}>

@@ -1,0 +1,13 @@
+/* Fica no fluxo da tela, entre o cabeçalho e o conteúdo, para nunca cobrir botões. */
+.aviso {
+  flex-shrink: 0;
+  display: grid;
+  gap: 8px;
+  padding: 10px 14px 0;
+}
+
+@media (min-width: 840px) {
+  .aviso {
+    padding: 16px 24px 0;
+  }
+}
