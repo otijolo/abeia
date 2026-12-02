@@ -264,6 +264,27 @@ export async function handleLocalMockRequest<T>(
                   ? 'Atenção'
                   : 'Crítico'
           }
+
+          // Alerta inteligente (mesma regra do AlertaInteligenteService.java)
+          const idAlerta = `auto-${c.id}`
+          const existente = store.alertas.findIndex((a) => a.id === idAlerta)
+          if (nova.status === 'critico' || nova.status === 'atencao') {
+            const critico = nova.status === 'critico'
+            const titulo = `${critico ? 'Problema crítico' : 'Ponto de atenção'} na ${c.nome}`
+            const sinais = nova.pragas.length > 0
+              ? `sinais observados: ${nova.pragas.join(', ')}`
+              : 'sem sintomas específicos marcados'
+            const alerta: Alerta = {
+              id: idAlerta, titulo, tituloDetalhe: titulo, origem: c.nome, quando: 'Agora',
+              data: nova.data, status: nova.status, estado: 'ativo', afetados: [c.nome], colmeiaId: c.id,
+              motivo: `Gerado automaticamente pela inspeção de ${nova.data.replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3/$2/$1')} (${sinais}). ` +
+                (critico ? 'Revise a colmeia o quanto antes.' : 'Acompanhe na próxima visita.')
+            }
+            if (existente >= 0) store.alertas[existente] = alerta
+            else store.alertas.unshift(alerta)
+          } else if (existente >= 0 && store.alertas[existente].estado === 'ativo') {
+            store.alertas[existente] = { ...store.alertas[existente], estado: 'resolvido' }
+          }
         }
 
         salvarStore(store)
