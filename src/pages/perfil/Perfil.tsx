@@ -4,10 +4,10 @@ import { signOut } from 'firebase/auth'
 import { Avatar } from '../../components/brand/Avatar'
 import { Wordmark } from '../../components/brand/Brand'
 import beeUrl from '../../assets/figma/abelha.png'
-import { Screen, Stack } from '../../components/layout/Screen'
+import { Screen } from '../../components/layout/Screen'
+import { ActionBar } from '../../components/ui/ActionBar'
 import { Button } from '../../components/ui/Button'
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
-import { Divider } from '../../components/ui/Divider'
 import { AlertBanner } from '../../components/ui/AlertBanner'
 import { TextField } from '../../components/ui/Field'
 import { auth } from '../../services/firebase'
@@ -169,16 +169,20 @@ export function Perfil() {
             placeholder="(00) 00000-0000"
             onChange={(e) => setTelefone(formatarTelefone(e.target.value))} autoComplete="tel" optional />
         </fieldset>
-        <Stack gap={12} className={styles.actions}>
+        <ActionBar
+          inicio={
+            <>
+              <Button variant="dangerGhost" type="button" onClick={() => void handleSair()} disabled={ocupado}>Sair</Button>
+              {cadastrado && <Button variant="dangerGhost" type="button" disabled={ocupado || falhaCarga}
+                onClick={() => setConfirmandoExclusao(true)}>Excluir dados</Button>}
+            </>
+          }
+        >
+          <Button variant="secondary" to="/perfil/senha">Alterar senha</Button>
           <Button type="submit" disabled={ocupado || falhaCarga}>
             {salvando ? 'Salvando...' : cadastrado ? 'Salvar alterações' : 'Criar perfil'}
           </Button>
-          <Button variant="secondary" to="/perfil/senha">Alterar senha</Button>
-          {cadastrado && <Button variant="danger" type="button" disabled={ocupado || falhaCarga}
-            onClick={() => setConfirmandoExclusao(true)}>Excluir dados do perfil</Button>}
-          <Divider />
-          <Button variant="danger" type="button" onClick={() => void handleSair()} disabled={ocupado}>Sair</Button>
-        </Stack>
+        </ActionBar>
       </form>
       <ConfirmDialog open={confirmandoExclusao} title="Excluir dados do perfil?"
         description="Remove seu nome, e-mail de contato e telefone cadastrados. Sua conta de acesso e os registros de apiários e colmeias serão mantidos."

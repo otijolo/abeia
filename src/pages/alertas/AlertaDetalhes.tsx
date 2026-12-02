@@ -10,6 +10,7 @@ import type { Alerta } from '../../data/types'
 import { NotFound } from '../NotFound'
 import { DetailHeading } from '../shared/DetailHeading'
 import styles from './AlertaDetalhes.module.css'
+import { Loading } from '../../components/ui/Loading'
 
 /** Tela de Detalhes do Alerta */
 export function AlertaDetalhes() {
@@ -95,9 +96,7 @@ export function AlertaDetalhes() {
   if (carregando) {
     return (
       <Screen title="Detalhes do Alerta">
-        <p style={{ color: 'var(--color-text-muted)', padding: '20px 0' }}>
-          Carregando alerta...
-        </p>
+        <Loading variante="detalhe" rotulo="Carregando alerta" />
       </Screen>
     )
   }
@@ -118,7 +117,23 @@ export function AlertaDetalhes() {
   const afetados = Array.isArray(alerta.afetados) ? alerta.afetados : []
 
   return (
-    <Screen title="Detalhes do Alerta" backTo="/alertas">
+    <Screen
+      actions={
+        <>
+          <Button variant="dangerGhost" onClick={() => setConfirmandoExclusao(true)} disabled={excluindo}>
+          Excluir
+          </Button>
+          {alerta.colmeiaId && (
+          <Button variant="secondary" to={`/colmeias/${alerta.colmeiaId}`}>Ir para a colmeia</Button>
+          )}
+          <Button variant="secondary" to={`/alertas/${alerta.id}/editar`}>Editar</Button>
+          {alerta.estado === 'ativo' && (
+          <Button onClick={handleResolverAlerta} disabled={atualizando}>
+          {atualizando ? 'Resolvendo...' : '✓ Marcar como resolvido'}
+          </Button>
+          )}
+        </>
+      } title="Detalhes do Alerta" backTo="/alertas">
       <div className={styles.layout}>
         {/* Coluna Principal: Informações do Alerta */}
         <div className={styles.mainCol}>
@@ -158,41 +173,6 @@ export function AlertaDetalhes() {
           </Stack>
         </div>
 
-        {/* Ações após as informações do alerta */}
-        <aside className={styles.sideCol}>
-          <div className={styles.actionPanel}>
-            <div className={styles.actionList}>
-              {alerta.estado === 'ativo' && (
-                <Button onClick={handleResolverAlerta} disabled={atualizando}>
-                  {atualizando ? 'Resolvendo...' : '✓ Marcar como Resolvido'}
-                </Button>
-              )}
-
-              <div className={styles.secondaryActions}>
-              {alerta.colmeiaId && (
-                <Button variant="secondary" to={`/colmeias/${alerta.colmeiaId}`}>
-                  Ir para a Colmeia
-                </Button>
-              )}
-
-              <Button variant="secondary" to={`/alertas/${alerta.id}/editar`}>
-                Editar Alerta
-              </Button>
-              </div>
-
-              <div className={styles.actionDivider} />
-
-              <Button
-                variant="danger"
-                onClick={() => setConfirmandoExclusao(true)}
-                disabled={excluindo}
-              >
-                Excluir Alerta
-              </Button>
-            </div>
-          </div>
-
-        </aside>
       </div>
 
       <ConfirmDialog

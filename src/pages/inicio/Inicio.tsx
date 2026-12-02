@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { Bloco, Loading } from '../../components/ui/Loading'
 import { Columns, Screen, Stack } from '../../components/layout/Screen'
 import { DesignIcon } from '../../components/ui/DesignIcon'
 import { EmptyState } from '../../components/ui/EmptyState'
@@ -31,6 +32,7 @@ export function Inicio() {
   const [totalProducaoKg, setTotalProducaoKg] = useState(0)
   const [totalAlertas, setTotalAlertas] = useState(0)
   const [colmeiasPendentes, setColmeiasPendentes] = useState<Colmeia[]>([])
+  const [carregando, setCarregando] = useState(true)
   const [apiariosMap, setApiariosMap] = useState<Map<string, string>>(new Map())
 
   useEffect(() => {
@@ -91,6 +93,8 @@ export function Inicio() {
         setTotalAlertas(ativos)
       } catch (err) {
         console.error('Erro ao sincronizar dashboard de início:', err)
+      } finally {
+        if (ativo) setCarregando(false)
       }
     }
 
@@ -100,6 +104,9 @@ export function Inicio() {
       ativo = false
     }
   }, [])
+
+  // Enquanto carrega, mostra um bloco animado no lugar do número (evita exibir "0" falso).
+  const valor = (v: ReactNode) => (carregando ? <Bloco w="56px" h={28} /> : v)
 
   const primeiroNome = (nome || 'Produtor').split(' ')[0]
 
@@ -117,26 +124,26 @@ export function Inicio() {
               to="/apiarios"
               icon={<DesignIcon name="resumo-apiarios" />}
               label="Apiários"
-              value={totalApiarios}
+              value={valor(totalApiarios)}
             />
             <StatCard
               to="/colmeias"
               icon={<DesignIcon name="resumo-colmeias" />}
               label="Colmeias"
-              value={totalColmeias}
+              value={valor(totalColmeias)}
             />
             <StatCard
               to="/producao"
               icon={<DesignIcon name="resumo-producao" />}
               label="Produção"
-              indicator={<DesignIcon name="tendencia" className={styles.trend} />}
-              value={`${totalProducaoKg.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} kg`}
+              indicator={carregando ? undefined : <DesignIcon name="tendencia" className={styles.trend} />}
+              value={valor(`${totalProducaoKg.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} kg`)}
             />
             <StatCard
               to="/alertas"
               icon={<DesignIcon name="resumo-alertas" />}
               label="Alertas"
-              value={totalAlertas}
+              value={valor(totalAlertas)}
             />
           </Columns>
         </div>
@@ -146,7 +153,9 @@ export function Inicio() {
             Inspeções pendentes
           </SectionTitle>
           <ListStack gap={9}>
-            {colmeiasPendentes.length > 0 ? (
+            {carregando ? (
+              <Loading variante="lista" rotulo="Carregando inspeções pendentes" />
+            ) : colmeiasPendentes.length > 0 ? (
               colmeiasPendentes.map((c) => {
                 const nomeApiario =
                   apiariosMap.get(c.apiarioId) ||
