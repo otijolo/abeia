@@ -14,6 +14,7 @@ import type { Colmeia, Inspecao } from '../../data/types'
 import { compararDatasDecrescente, formatarData } from '../../data/datas'
 
 import { NotFound } from '../NotFound'
+import { Loading } from '../../components/ui/Loading'
 
 /** Tela de Histórico de Inspeções */
 export function HistoricoInspecoes() {
@@ -82,7 +83,7 @@ export function HistoricoInspecoes() {
   if (carregando) {
     return (
       <Screen title="Histórico de Inspeções" nav="colmeias">
-        <p>Carregando histórico de inspeções...</p>
+        <Loading variante="lista" rotulo="Carregando histórico de inspeções" />
       </Screen>
     )
   }

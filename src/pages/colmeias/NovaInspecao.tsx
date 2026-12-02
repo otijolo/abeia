@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 
 import { Columns, Screen, Stack } from '../../components/layout/Screen'
+import { ActionBar } from '../../components/ui/ActionBar'
 import { Button } from '../../components/ui/Button'
 import { Checkbox } from '../../components/ui/Checkbox'
 import { ChipGroup } from '../../components/ui/ChipGroup'
@@ -61,6 +62,12 @@ export function NovaInspecao() {
 
     if (!id) {
       setErro('Não foi possível identificar a colmeia desta inspeção.')
+      return
+    }
+
+    // Nível Médio/Alto precisa de justificativa: sem isso a colmeia fica crítica "sem motivo".
+    if (nivel !== 'baixo' && sintomas.length === 0 && !observacoes.trim()) {
+      setErro('Para nível Médio ou Alto, marque ao menos um sintoma ou descreva nas observações.')
       return
     }
 
@@ -198,11 +205,11 @@ export function NovaInspecao() {
 
           {erro && <AlertBanner variant="error">{erro}</AlertBanner>}
 
-          <div style={{ marginTop: 8 }}>
+          <ActionBar cancelar>
             <Button type="submit" disabled={salvando}>
               {salvando ? 'Salvando inspeção...' : 'Finalizar inspeção'}
             </Button>
-          </div>
+          </ActionBar>
         </Stack>
       </form>
     </Screen>

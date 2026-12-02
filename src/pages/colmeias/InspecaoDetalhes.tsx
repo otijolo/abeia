@@ -20,6 +20,7 @@ import { formatarData } from '../../data/datas'
 import { NotFound } from '../NotFound'
 import { DetailHeading } from '../shared/DetailHeading'
 import styles from './InspecaoDetalhes.module.css'
+import { Loading } from '../../components/ui/Loading'
 
 const forcaLabel: Record<string, string> = { fraca: 'Fraca', media: 'Média', forte: 'Forte' }
 const posturaLabel: Record<string, string> = { ruim: 'Ruim', padrao: 'Padrão', boa: 'Boa' }
@@ -98,9 +99,7 @@ export function InspecaoDetalhes() {
   if (carregando) {
     return (
       <Screen title="Detalhes da Inspeção">
-        <p style={{ color: 'var(--color-text-muted)', padding: '20px 0' }}>
-          Carregando detalhes da inspeção...
-        </p>
+        <Loading variante="detalhe" rotulo="Carregando detalhes da inspeção" />
       </Screen>
     )
   }
@@ -126,6 +125,13 @@ export function InspecaoDetalhes() {
 
   return (
     <Screen
+      actions={
+        <>
+          <Button variant="secondary" to={`/colmeias/${colmeia.id}/inspecoes`}>Histórico</Button>
+          <Button variant="secondary" to={`/producao/registrar?colmeiaId=${colmeia.id}`}>Registrar produção</Button>
+          <Button to={`/colmeias/${colmeia.id}`}>Ver colmeia</Button>
+        </>
+      }
       title="Detalhes da Inspeção"
       backTo={`/colmeias/${colmeia.id}/inspecoes`}
     >
@@ -172,33 +178,6 @@ export function InspecaoDetalhes() {
           </Stack>
         </div>
 
-        {/* Coluna Lateral: Ações e Resumo */}
-        <aside className={styles.sideCol}>
-          <div className={styles.actionPanel}>
-            <div className={styles.actionList}>
-              <Button to={`/colmeias/${colmeia.id}`}>
-                Ver Colmeia
-              </Button>
-
-              <div className={styles.secondaryActions}>
-              <Button
-                variant="secondary"
-                to={`/colmeias/${colmeia.id}/inspecoes`}
-              >
-                Histórico de Inspeções
-              </Button>
-
-              <Button
-                variant="secondary"
-                to={`/producao/registrar?colmeiaId=${colmeia.id}`}
-              >
-                Registrar Produção
-              </Button>
-              </div>
-            </div>
-          </div>
-
-        </aside>
       </div>
     </Screen>
   )
