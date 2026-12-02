@@ -17,16 +17,21 @@ interface Props {
   /** Mapa ocupa o desktop por trás da navegação flutuante. */
   fullMap?: boolean
   contentWidth?: 'default' | 'full' | 'centered'
+  /** Ações principais da tela: no cabeçalho (desktop) e no topo do conteúdo (celular) */
+  actions?: ReactNode
 }
 
 /** Estrutura padrão das telas autenticadas: cabeçalho + conteúdo rolável + navegação */
-export function Screen({ children, title, avatar = true, backTo, nav, padding = 'list', fullMap = false, contentWidth = 'default' }: Props) {
+export function Screen({ children, title, avatar = true, backTo, nav, padding = 'list', fullMap = false, contentWidth = 'default', actions }: Props) {
   return (
     <div className={[styles.screen, fullMap ? styles.mapScreen : ''].filter(Boolean).join(' ')}>
       <div className={styles.mainArea}>
-        <AppHeader title={title} avatar={avatar} backTo={backTo} />
+        <AppHeader title={title} avatar={avatar} backTo={backTo} actions={actions} />
         <main className={`${styles.content} ${styles[padding]} ${styles[contentWidth] || ''}`}>
-          <div className={styles.innerContainer}>{children}</div>
+          <div className={styles.innerContainer}>
+            {actions && <div className={styles.mobileActions}>{actions}</div>}
+            {children}
+          </div>
         </main>
         {nav && <BottomNav active={nav} />}
       </div>

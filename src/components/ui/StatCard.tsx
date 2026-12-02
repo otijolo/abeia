@@ -5,7 +5,7 @@ import styles from './StatCard.module.css'
 interface Props {
   icon: ReactNode
   label: string
-  value: string | number
+  value: ReactNode
   to: string
   indicator?: ReactNode
 }

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { DesignIcon } from '../ui/DesignIcon'
 import { Wordmark } from '../brand/Brand'
@@ -11,9 +12,11 @@ interface Props {
   avatar?: boolean
   /** Rota de retorno; por padrão volta no histórico */
   backTo?: string
+  /** Botões de ação mostrados à direita do título (desktop) */
+  actions?: ReactNode
 }
 
-export function AppHeader({ title, avatar = true, backTo }: Props) {
+export function AppHeader({ title, avatar = true, backTo, actions }: Props) {
   const navigate = useNavigate()
   const goBack = () => {
     if (backTo) navigate(backTo)
@@ -31,7 +34,9 @@ export function AppHeader({ title, avatar = true, backTo }: Props) {
             </button>
             <h1 className={styles.title}>{title}</h1>
           </div>
-        ) : (
+        ) : null}
+        {title && actions ? <div className={styles.actions}>{actions}</div> : null}
+        {title ? null : (
           <div className={styles.brandWrapper}>
             <div className={styles.brandMobile}>
               <Wordmark width={79} />

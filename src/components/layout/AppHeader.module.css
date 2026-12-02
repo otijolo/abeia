@@ -104,3 +104,21 @@
   .contextDesktop { display: flex; align-items: center; }
   .avatar { display: none; }
 }
+
+/* Ações principais da tela, à direita do título (só desktop). */
+.actions { display: none; }
+@media (min-width: 840px) {
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+  .actions :is(a, button) {
+    width: auto;
+    height: 42px;
+    padding: 0 18px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}

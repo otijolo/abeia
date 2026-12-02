@@ -137,3 +137,22 @@
     overscroll-behavior-y: contain;
   }
 }
+
+/* Ações da tela no celular: linha compacta acima do conteúdo (no desktop vão para o cabeçalho). */
+.mobileActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.mobileActions :is(a, button) {
+  width: auto;
+  flex: 1 1 auto;
+  height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+@media (min-width: 840px) {
+  .mobileActions { display: none; }
+}

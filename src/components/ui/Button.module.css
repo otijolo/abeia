@@ -61,3 +61,14 @@
 .danger:active {
   background: var(--color-danger-hover);
 }
+
+/* Destrutivo discreto: usado em barras de ação para não competir com a ação principal. */
+.dangerGhost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-danger);
+}
+.dangerGhost:hover,
+.dangerGhost:active {
+  background: rgba(220, 38, 38, 0.08);
+}
