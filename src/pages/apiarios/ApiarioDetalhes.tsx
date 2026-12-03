@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Screen, Stack } from '../../components/layout/Screen'
 import { Button } from '../../components/ui/Button'
+import { ActionBar } from '../../components/ui/ActionBar'
 import { AlertBanner } from '../../components/ui/AlertBanner'
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
 import { ListCard, ListStack } from '../../components/ui/ListCard'
@@ -161,14 +162,13 @@ export function ApiarioDetalhes() {
             </div>
           </div>
       }
-      actions={
-        <>
-          <Button variant="dangerGhost" onClick={() => setConfirmando(true)} disabled={excluindo}>
-          Excluir
-          </Button>
+      desktopActions={
+        <ActionBar inicio={
+          <Button variant="danger" onClick={() => setConfirmando(true)} disabled={excluindo}>Excluir</Button>
+        }>
           <Button variant="secondary" to={`/apiarios/${apiario.id}/editar`}>Editar</Button>
           <Button to={`/colmeias/nova?apiarioId=${apiario.id}`}>+ Adicionar colmeia</Button>
-        </>
+        </ActionBar>
       } title="Detalhes do Apiário" backTo="/apiarios">
       <div className={styles.layout}>
         {/* Coluna Principal: Informações e Lista de Colmeias */}

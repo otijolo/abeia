@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { AvisoAnalytics } from '../components/layout/AvisoAnalytics'
 import { Screen, Stack } from '../components/layout/Screen'
 import { Button } from '../components/ui/Button'
@@ -7,6 +8,8 @@ import styles from './Legal.module.css'
 
 /** Política de Privacidade (LGPD), acessível com ou sem login. */
 export function Privacidade() {
+  const [revisoes, setRevisoes] = useState(0)
+
   return (
     <Screen title="Política de Privacidade" avatar={false} padding="form" contentWidth="centered">
       <Stack gap={16} className={styles.document}>
@@ -56,9 +59,12 @@ export function Privacidade() {
           <p>Você pode mudar sua escolha a qualquer momento. O aviso aparece de novo e o Analytics fica desligado
             até você responder.</p>
           <div>
-            <Button variant="secondary" onClick={() => salvarConsentimento(null)}>Rever escolha</Button>
+            <Button variant="secondary" onClick={() => {
+              salvarConsentimento(null)
+              setRevisoes((valor) => valor + 1)
+            }}>Rever escolha</Button>
           </div>
-          <AvisoAnalytics />
+          {revisoes > 0 && <AvisoAnalytics key={revisoes} mostrarLink={false} />}
         </section>
 
         <section>

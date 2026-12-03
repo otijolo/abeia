@@ -20,22 +20,23 @@ interface Props {
   /** Mapa ocupa o desktop por trás da navegação flutuante. */
   fullMap?: boolean
   contentWidth?: 'default' | 'full' | 'centered'
-  /** Ações no cabeçalho do desktop. */
-  actions?: ReactNode
+  /** Ações no rodapé do conteúdo no desktop. */
+  desktopActions?: ReactNode
   /** Ações no final do conteúdo no celular. */
   mobileActions?: ReactNode
 }
 
 /** Estrutura padrão das telas autenticadas: cabeçalho + conteúdo rolável + navegação */
-export function Screen({ children, title, titleBadge, avatar, settings, backTo, nav, padding = 'list', fullMap = false, contentWidth = 'default', actions, mobileActions }: Props) {
+export function Screen({ children, title, titleBadge, avatar, settings, backTo, nav, padding = 'list', fullMap = false, contentWidth = 'default', desktopActions, mobileActions }: Props) {
   return (
     <div className={[styles.screen, fullMap ? styles.mapScreen : ''].filter(Boolean).join(' ')}>
       <div className={styles.mainArea}>
-        <AppHeader title={title} titleBadge={titleBadge} avatar={avatar ?? Boolean(nav && !fullMap)} settings={settings} backTo={backTo} actions={actions} />
+        <AppHeader title={title} titleBadge={titleBadge} avatar={avatar ?? Boolean(nav && !fullMap)} settings={settings} backTo={backTo} />
         <AvisoSincronizacao />
         <main className={`${styles.content} ${styles[padding]} ${styles[contentWidth] || ''}`}>
           <div className={styles.innerContainer}>
             {children}
+            {desktopActions && <div className={styles.desktopActions}>{desktopActions}</div>}
             {mobileActions && <div className={styles.mobileActions}>{mobileActions}</div>}
           </div>
         </main>

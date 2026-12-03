@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 
 import { Screen, Stack } from '../../components/layout/Screen'
 import { Button } from '../../components/ui/Button'
+import { ActionBar } from '../../components/ui/ActionBar'
 import { AlertBanner } from '../../components/ui/AlertBanner'
 import {
   BodyText,
@@ -150,12 +151,12 @@ export function InspecaoDetalhes() {
             </div>
           </div>
       }
-      actions={
-        <>
+      desktopActions={
+        <ActionBar>
           <Button variant="secondary" to={`/colmeias/${colmeia.id}/inspecoes`}>Histórico</Button>
           <Button variant="secondary" to={`/producao/registrar?colmeiaId=${colmeia.id}`}>Registrar produção</Button>
           <Button to={`/colmeias/${colmeia.id}`}>Ver colmeia</Button>
-        </>
+        </ActionBar>
       }
       title="Detalhes da Inspeção"
       backTo={`/colmeias/${colmeia.id}/inspecoes`}

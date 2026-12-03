@@ -1,6 +1,7 @@
 import { useCallback, useState, type ReactNode } from 'react'
 import { Splash } from '../../pages/auth/Splash'
 import { useLocation } from 'react-router-dom'
+import { AvisoAnalytics } from './AvisoAnalytics'
 import { Sidebar } from './Sidebar'
 import styles from './AppFrame.module.css'
 
@@ -16,6 +17,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
     <div className={styles.frame}>
       {!autenticacao && <Sidebar />}
       {children}
+      {pathname !== '/' && pathname !== '/privacidade' && pathname !== '/termos' && <AvisoAnalytics />}
     </div>
   )
 }

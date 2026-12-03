@@ -18,7 +18,7 @@ interface Props {
   actions?: ReactNode
 }
 
-export function AppHeader({ title, titleBadge, avatar = true, settings = avatar, backTo, actions }: Props) {
+export function AppHeader({ title, titleBadge, avatar = true, settings = avatar, backTo }: Props) {
   const navigate = useNavigate()
   const goBack = () => {
     if (backTo) navigate(backTo)
@@ -38,7 +38,6 @@ export function AppHeader({ title, titleBadge, avatar = true, settings = avatar,
             {titleBadge && <div className={styles.titleBadge}>{titleBadge}</div>}
           </div>
         ) : null}
-        {title && actions ? <div className={styles.actions}>{actions}</div> : null}
         {title ? null : (
           <div className={styles.brandWrapper}>
             <div className={styles.brandMobile}>
