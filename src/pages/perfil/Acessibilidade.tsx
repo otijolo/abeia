@@ -149,10 +149,10 @@ export function Acessibilidade({ antesDoLogin = false }: { antesDoLogin?: boolea
           </Stack>
         </section>
         {!antesDoLogin && (
-          <div>
+          <nav className={styles.legalLinks} aria-label="Documentos do Abeia">
             <TextLink to="/termos">Termos de Uso</TextLink>
             <TextLink to="/privacidade">Política de Privacidade</TextLink>
-          </div>
+          </nav>
         )}
       </Stack>
     </Screen>

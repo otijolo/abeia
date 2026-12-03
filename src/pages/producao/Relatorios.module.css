@@ -42,3 +42,14 @@
   margin-top: 18px;
   font-size: 0.875rem;
 }
+
+.exportActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.exportActions > button {
+  flex: 1 1 9rem;
+  width: auto;
+}

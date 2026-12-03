@@ -5,7 +5,7 @@ import { TextLink } from '../ui/TextLink'
 import styles from './AvisoAnalytics.module.css'
 
 /** Pergunta sobre o Google Analytics; some depois da resposta. */
-export function AvisoAnalytics() {
+export function AvisoAnalytics({ className }: { className?: string }) {
   const [escolha, setEscolha] = useState(lerConsentimento)
 
   useEffect(() => {
@@ -16,12 +16,13 @@ export function AvisoAnalytics() {
 
   if (escolha) return null
   return (
-    <section className={styles.aviso}
+    <section className={[styles.aviso, className].filter(Boolean).join(' ')}
       aria-label="Aviso de privacidade">
-      <p>
-        Podemos usar o Google Analytics para entender o uso do site? O Abeia funciona igual se você recusar.{' '}
+      <div className={styles.copy}>
+        <h2>Dados de uso</h2>
+        <p>Ajude a entender o uso do Abeia permitindo o Google Analytics. A escolha é opcional.</p>
         <TextLink to="/privacidade">Saiba mais</TextLink>
-      </p>
+      </div>
       <div className={styles.botoes}>
         <Button variant="secondary" onClick={() => salvarConsentimento('recusado')}>Recusar</Button>
         <Button variant="secondary" onClick={() => salvarConsentimento('aceito')}>Aceitar</Button>

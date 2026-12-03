@@ -5,6 +5,7 @@ import { auth } from '../../services/firebase'
 import { criarPerfil } from '../../services/perfilService'
 import { AuthLayout } from '../../components/layout/AuthLayout'
 import { Button } from '../../components/ui/Button'
+import { Checkbox } from '../../components/ui/Checkbox'
 import { AlertBanner } from '../../components/ui/AlertBanner'
 import { TextField } from '../../components/ui/Field'
 import { TextLink } from '../../components/ui/TextLink'
@@ -171,17 +172,12 @@ export function Cadastro() {
 
       {/* Os textos abrem em outra aba para não perder o que já foi digitado. */}
       <div className={styles.aceite}>
-        <input
-          id="aceite-termos"
-          type="checkbox"
-          checked={aceite}
-          onChange={(e: ChangeEvent<HTMLInputElement>) => setAceite(e.target.checked)}
-          required
-        />
-        <label htmlFor="aceite-termos">
-          Li e aceito os <Link to="/termos" target="_blank" rel="noopener">Termos de Uso</Link> e a{' '}
-          <Link to="/privacidade" target="_blank" rel="noopener">Política de Privacidade</Link>.
-        </label>
+        <div className={styles.legalLinks}>
+          <Link to="/termos" target="_blank" rel="noopener">Termos de Uso</Link>
+          <Link to="/privacidade" target="_blank" rel="noopener">Política de Privacidade</Link>
+        </div>
+        <Checkbox role="checkbox" label="Li e aceito os Termos de Uso e a Política de Privacidade."
+          checked={aceite} onChange={(e) => setAceite(e.target.checked)} required />
       </div>
     </AuthLayout>
   )
