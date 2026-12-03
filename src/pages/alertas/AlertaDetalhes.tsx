@@ -118,6 +118,39 @@ export function AlertaDetalhes() {
 
   return (
     <Screen
+      mobileActions={
+          <div className={styles.actionPanel}>
+            <div className={styles.actionList}>
+              {alerta.estado === 'ativo' && (
+                <Button onClick={handleResolverAlerta} disabled={atualizando}>
+                  {atualizando ? 'Resolvendo...' : '✓ Marcar como Resolvido'}
+                </Button>
+              )}
+
+              <div className={styles.secondaryActions}>
+              {alerta.colmeiaId && (
+                <Button variant="secondary" to={`/colmeias/${alerta.colmeiaId}`}>
+                  Ir para a Colmeia
+                </Button>
+              )}
+
+              <Button variant="secondary" to={`/alertas/${alerta.id}/editar`}>
+                Editar Alerta
+              </Button>
+              </div>
+
+              <div className={styles.actionDivider} />
+
+              <Button
+                variant="danger"
+                onClick={() => setConfirmandoExclusao(true)}
+                disabled={excluindo}
+              >
+                Excluir Alerta
+              </Button>
+            </div>
+          </div>
+      }
       actions={
         <>
           <Button variant="dangerGhost" onClick={() => setConfirmandoExclusao(true)} disabled={excluindo}>

@@ -1,4 +1,4 @@
-import { createBrowserRouter, Outlet, ScrollRestoration } from 'react-router-dom'
+import { createBrowserRouter, Navigate, Outlet, ScrollRestoration } from 'react-router-dom'
 import { AppFrame } from './components/layout/AppFrame'
 import { RootErrorBoundary } from './pages/RootErrorBoundary'
 import { AlertaDetalhes } from './pages/alertas/AlertaDetalhes'
@@ -84,7 +84,8 @@ export const router = createBrowserRouter([
       { path: '/relatorios', element: <Relatorios /> },
 
       // Perfil
-      { path: '/configuracoes/acessibilidade', element: <Acessibilidade /> },
+      { path: '/configuracoes', element: <Acessibilidade /> },
+      { path: '/configuracoes/acessibilidade', element: <Navigate to="/configuracoes" replace /> },
       { path: '/login/acessibilidade', element: <Acessibilidade antesDoLogin /> },
       { path: '/perfil', element: <Perfil /> },
       { path: '/perfil/senha', element: <AlterarSenha /> },

@@ -132,6 +132,32 @@ export function ApiarioDetalhes() {
 
   return (
     <Screen
+      mobileActions={
+          <div className={styles.actionPanel}>
+            <div className={styles.actionList}>
+              <Button to={`/colmeias/nova?apiarioId=${apiario.id}`}>
+                + Adicionar Colmeia
+              </Button>
+
+              <Button
+                variant="secondary"
+                to={`/apiarios/${apiario.id}/editar`}
+              >
+                Editar Apiário
+              </Button>
+
+              <div className={styles.actionDivider} />
+
+              <Button
+                variant="danger"
+                onClick={() => setConfirmando(true)}
+                disabled={excluindo}
+              >
+                Excluir Apiário
+              </Button>
+            </div>
+          </div>
+      }
       actions={
         <>
           <Button variant="dangerGhost" onClick={() => setConfirmando(true)} disabled={excluindo}>

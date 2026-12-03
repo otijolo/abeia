@@ -36,9 +36,11 @@ export function ControlesAcessibilidade() {
 
 export function Acessibilidade({ antesDoLogin = false }: { antesDoLogin?: boolean }) {
   return (
-    <Screen title="Acessibilidade" avatar={false} backTo={antesDoLogin ? '/login' : '/perfil'}
+    <Screen title={antesDoLogin ? "Acessibilidade" : "Configurações"} avatar={false}
+      backTo={antesDoLogin ? '/login' : undefined}
       padding="form" contentWidth="centered">
       <Stack gap={24}>
+        {!antesDoLogin && <h2>Acessibilidade</h2>}
         <p>As mudanças aparecem na hora e ficam salvas neste navegador.</p>
         <ControlesAcessibilidade />
         <section className={styles.preview} aria-labelledby="titulo-previa">

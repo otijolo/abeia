@@ -21,6 +21,13 @@ function Svg({ size = 24, children, ...props }: IconProps) {
   )
 }
 
+export const SettingsIcon = (p: IconProps) => (
+  <Svg strokeWidth={2.35} {...p}>
+    <circle cx="12" cy="12" r="3" />
+    <path d="M9 4.5 10 2h4l1 2.5 2 .9 2.5-.9 2 3.5-1.7 2.1v2.8l1.7 2.1-2 3.5-2.5-.9-2 .9-1 2.5h-4l-1-2.5-2-.9-2.5.9-2-3.5 1.7-2.1v-2.8L2.5 8l2-3.5 2.5.9z" />
+  </Svg>
+)
+
 export const ChevronLeftIcon = (p: IconProps) => (
   <Svg strokeWidth={3} {...p}>
     <path d="m15 5-7 7 7 7" />

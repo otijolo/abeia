@@ -9,6 +9,7 @@ interface Props {
   title?: string
   /** Mostra o avatar no cabeçalho */
   avatar?: boolean
+  settings?: boolean
   backTo?: string
   /** Aba ativa na navegação inferior; omitido = sem navegação inferior */
   nav?: NavSection
@@ -17,20 +18,22 @@ interface Props {
   /** Mapa ocupa o desktop por trás da navegação flutuante. */
   fullMap?: boolean
   contentWidth?: 'default' | 'full' | 'centered'
-  /** Ações principais da tela: no cabeçalho (desktop) e no topo do conteúdo (celular) */
+  /** Ações no cabeçalho do desktop. */
   actions?: ReactNode
+  /** Ações no final do conteúdo no celular. */
+  mobileActions?: ReactNode
 }
 
 /** Estrutura padrão das telas autenticadas: cabeçalho + conteúdo rolável + navegação */
-export function Screen({ children, title, avatar = true, backTo, nav, padding = 'list', fullMap = false, contentWidth = 'default', actions }: Props) {
+export function Screen({ children, title, avatar = true, settings, backTo, nav, padding = 'list', fullMap = false, contentWidth = 'default', actions, mobileActions }: Props) {
   return (
     <div className={[styles.screen, fullMap ? styles.mapScreen : ''].filter(Boolean).join(' ')}>
       <div className={styles.mainArea}>
-        <AppHeader title={title} avatar={avatar} backTo={backTo} actions={actions} />
+        <AppHeader title={title} avatar={avatar} settings={settings} backTo={backTo} actions={actions} />
         <main className={`${styles.content} ${styles[padding]} ${styles[contentWidth] || ''}`}>
           <div className={styles.innerContainer}>
-            {actions && <div className={styles.mobileActions}>{actions}</div>}
             {children}
+            {mobileActions && <div className={styles.mobileActions}>{mobileActions}</div>}
           </div>
         </main>
         {nav && <BottomNav active={nav} />}

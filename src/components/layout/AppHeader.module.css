@@ -68,12 +68,16 @@
 }
 
 .avatar {
-  align-self: flex-end;
-  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-bottom: 4px;
 }
 
 .avatarLink {
   display: flex;
+  width: 44px;
+  height: 44px;
   align-items: center;
   justify-content: center;
   border-radius: 50%;

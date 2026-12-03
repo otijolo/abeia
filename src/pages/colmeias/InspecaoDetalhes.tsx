@@ -125,6 +125,31 @@ export function InspecaoDetalhes() {
 
   return (
     <Screen
+      mobileActions={
+          <div className={styles.actionPanel}>
+            <div className={styles.actionList}>
+              <Button to={`/colmeias/${colmeia.id}`}>
+                Ver Colmeia
+              </Button>
+
+              <div className={styles.secondaryActions}>
+              <Button
+                variant="secondary"
+                to={`/colmeias/${colmeia.id}/inspecoes`}
+              >
+                Histórico de Inspeções
+              </Button>
+
+              <Button
+                variant="secondary"
+                to={`/producao/registrar?colmeiaId=${colmeia.id}`}
+              >
+                Registrar Produção
+              </Button>
+              </div>
+            </div>
+          </div>
+      }
       actions={
         <>
           <Button variant="secondary" to={`/colmeias/${colmeia.id}/inspecoes`}>Histórico</Button>

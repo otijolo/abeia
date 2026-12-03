@@ -139,7 +139,7 @@ export function Perfil() {
 
   const ocupado = carregando || salvando || excluindo
   return (
-    <Screen title="Perfil" avatar={false} padding="form" contentWidth="centered">
+    <Screen title="Perfil" avatar={false} settings padding="form" contentWidth="centered">
       <div className={styles.identity}>
         <div className={styles.portrait}>
           <Avatar size="lg" iniciais={iniciais || 'U'} />
@@ -178,7 +178,6 @@ export function Perfil() {
             </>
           }
         >
-          <Button variant="secondary" to="/configuracoes/acessibilidade">Acessibilidade</Button>
           <Button variant="secondary" to="/perfil/senha">Alterar senha</Button>
           <Button type="submit" disabled={ocupado || falhaCarga}>
             {salvando ? 'Salvando...' : cadastrado ? 'Salvar alterações' : 'Criar perfil'}

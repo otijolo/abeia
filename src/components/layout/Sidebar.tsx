@@ -6,6 +6,7 @@ import { BeeButton } from '../brand/BeeButton'
 import { DesignIcon } from '../ui/DesignIcon'
 import { NavigationIcon } from '../ui/NavigationIcon'
 import type { NavSection } from './BottomNav'
+import { SettingsLink } from './SettingsLink'
 import styles from './Sidebar.module.css'
 
 interface Props {
@@ -73,6 +74,7 @@ export function Sidebar({ active }: Props) {
       </nav>
 
       <div className={styles.footer}>
+        <SettingsLink />
         <Link to="/perfil" className={styles.profileCard} aria-label="Abrir perfil" title="Meu perfil">
           <DesignIcon name="perfil" />
           <span className={styles.profileName}>{nome}</span>

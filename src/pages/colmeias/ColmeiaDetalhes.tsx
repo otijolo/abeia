@@ -175,6 +175,55 @@ export function ColmeiaDetalhes() {
 
   return (
     <Screen
+      mobileActions={
+          <div className={styles.actionPanel}>
+            <div className={styles.actionList}>
+              <div className={styles.primaryActions}>
+              <Button to={`/colmeias/${colmeia.id}/inspecoes/nova`}>
+                + Nova Inspeção
+              </Button>
+
+              <Button to={`/alertas/novo?colmeiaId=${colmeia.id}`}>
+                + Novo Alerta
+              </Button>
+              </div>
+
+              <div className={styles.actionGrid}>
+                <Button
+                  variant="secondary"
+                  to={`/colmeias/${colmeia.id}/inspecoes`}
+                >
+                  Histórico
+                </Button>
+
+                <Button
+                  variant="secondary"
+                  to={`/producao/registrar?colmeiaId=${colmeia.id}`}
+                >
+                  Produção
+                </Button>
+
+
+                <Button
+                  variant="secondary"
+                  to={`/colmeias/${colmeia.id}/editar`}
+                >
+                  Editar
+                </Button>
+              </div>
+
+              <div className={styles.actionDivider} />
+
+              <Button
+                variant="danger"
+                disabled={excluindo}
+                onClick={() => setConfirmando(true)}
+              >
+                Excluir Colmeia
+              </Button>
+            </div>
+          </div>
+      }
       actions={
         <>
           <Button variant="dangerGhost" disabled={excluindo} onClick={() => setConfirmando(true)}>
