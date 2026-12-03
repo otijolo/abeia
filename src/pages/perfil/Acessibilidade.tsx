@@ -148,7 +148,12 @@ export function Acessibilidade({ antesDoLogin = false }: { antesDoLogin?: boolea
             <p>Dois sintomas foram registrados na última inspeção.</p>
           </Stack>
         </section>
-        {!antesDoLogin && <TextLink to="/privacidade">Política de Privacidade</TextLink>}
+        {!antesDoLogin && (
+          <div>
+            <TextLink to="/termos">Termos de Uso</TextLink>
+            <TextLink to="/privacidade">Política de Privacidade</TextLink>
+          </div>
+        )}
       </Stack>
     </Screen>
   )

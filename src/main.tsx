@@ -7,12 +7,14 @@ import { iniciarSincronizacaoOffline } from './services/sincronizacao'
 import { aplicarPreferencias, lerPreferencias } from './services/acessibilidade'
 import { aplicarConfiguracoes, tocarCliques } from './services/configuracoes'
 import { iniciarLembretes } from './services/lembretesAlertas'
+import { iniciarAnalyticsComConsentimento } from './services/analytics'
 import './styles/global.css'
 
 aplicarPreferencias(lerPreferencias())
 aplicarConfiguracoes()
 document.addEventListener('click', tocarCliques, { capture: true })
 iniciarLembretes()
+iniciarAnalyticsComConsentimento()
 
 let atualizacaoPendente = false
 

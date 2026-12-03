@@ -23,6 +23,7 @@ import { NovaColmeia } from './pages/colmeias/NovaColmeia'
 import { NovaInspecao } from './pages/colmeias/NovaInspecao'
 import { Inicio } from './pages/inicio/Inicio'
 import { Privacidade } from './pages/Privacidade'
+import { Termos } from './pages/Termos'
 import { NotFound } from './pages/NotFound'
 import { AlterarSenha } from './pages/perfil/AlterarSenha'
 import { Acessibilidade } from './pages/perfil/Acessibilidade'
@@ -92,6 +93,7 @@ export const router = createBrowserRouter([
       { path: '/perfil/senha', element: <AlterarSenha /> },
 
       { path: '/privacidade', element: <Privacidade /> },
+      { path: '/termos', element: <Termos /> },
       { path: '*', element: <NotFound /> },
     ],
   },

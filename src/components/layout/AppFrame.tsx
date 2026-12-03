@@ -1,6 +1,7 @@
 import { useCallback, useState, type ReactNode } from 'react'
 import { Splash } from '../../pages/auth/Splash'
 import { useLocation } from 'react-router-dom'
+import { AvisoAnalytics } from './AvisoAnalytics'
 import { Sidebar } from './Sidebar'
 import styles from './AppFrame.module.css'
 
@@ -10,12 +11,13 @@ export function AppFrame({ children }: { children: ReactNode }) {
   // A PWA pode reabrir diretamente na última rota, sem passar por '/'.
   const [abertura, setAbertura] = useState(() => pathname !== '/' && window.matchMedia('(max-width: 839px)').matches)
   const concluirAbertura = useCallback(() => setAbertura(false), [])
-  const autenticacao = ['/', '/login', '/cadastro', '/recuperar-senha', '/login/acessibilidade', '/privacidade'].includes(pathname)
+  const autenticacao = ['/', '/login', '/cadastro', '/recuperar-senha', '/login/acessibilidade', '/privacidade', '/termos'].includes(pathname)
   if (abertura) return <Splash onComplete={concluirAbertura} />
   return (
     <div className={styles.frame}>
       {!autenticacao && <Sidebar />}
       {children}
+      {pathname !== '/' && <AvisoAnalytics comNavegacao={!autenticacao} />}
     </div>
   )
 }

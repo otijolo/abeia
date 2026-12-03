@@ -1,0 +1,42 @@
+/* sticky: ocupa espaço no fim da página e não cobre os campos do login/cadastro. */
+.aviso {
+  position: sticky;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+  font-size: 0.875rem;
+}
+
+.botoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.comNavegacao {
+  position: fixed;
+  inset-inline: 0;
+  bottom: calc(var(--nav-height) + env(safe-area-inset-bottom));
+  padding-bottom: 14px;
+}
+
+@media (min-width: 840px) {
+  .aviso {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+  .comNavegacao { bottom: 0; }
+  .botoes { grid-template-columns: 150px 150px; }
+}
+
+@media print {
+  .aviso { display: none; }
+}
