@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router-dom'
 import { registerSW } from 'virtual:pwa-register'
 import { router } from './routes'
+import { iniciarSincronizacaoOffline } from './services/sincronizacao'
 import { aplicarPreferencias, lerPreferencias } from './services/acessibilidade'
 import { aplicarConfiguracoes, tocarCliques } from './services/configuracoes'
 import { iniciarLembretes } from './services/lembretesAlertas'
@@ -42,6 +43,7 @@ registerSW({
 })
 
 router.subscribe(aplicarAtualizacao)
+iniciarSincronizacaoOffline()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

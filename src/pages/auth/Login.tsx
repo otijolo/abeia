@@ -47,7 +47,15 @@ export function Login() {
       navigate('/inicio')
     } catch (err: unknown) {
       console.error(err)
-      setErro('E-mail ou senha inválidos. Verifique seus dados.')
+      const codigo = (err as { code?: string } | null)?.code
+      if (codigo === 'auth/network-request-failed') {
+        // A senha só pode ser conferida pelo Firebase; sem internet não há como entrar.
+        setErro('Sem conexão com a internet. Conecte-se para entrar na sua conta.')
+      } else if (codigo === 'auth/too-many-requests') {
+        setErro('Muitas tentativas seguidas. Aguarde alguns minutos e tente novamente.')
+      } else {
+        setErro('E-mail ou senha inválidos. Verifique seus dados.')
+      }
     } finally {
       setCarregando(false)
     }
