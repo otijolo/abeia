@@ -109,6 +109,9 @@ export function Login() {
               Demonstração
             </button>
           </div>
+          <div className={styles.recovery}>
+            <TextLink to="/privacidade">Política de Privacidade</TextLink>
+          </div>
         </>
       }
     >

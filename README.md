@@ -43,6 +43,7 @@ src/
 | Produção / Registrar / Relatórios | `/producao`, `/producao/registrar`, `/relatorios` |
 | Editar produção | `/producao/:id/editar` |
 | Perfil / Alterar senha | `/perfil`, `/perfil/senha` |
+| Configurações / Privacidade | `/configuracoes`, `/privacidade` |
 
 O app usa rotas de histórico (BrowserRouter): ao hospedar, configure o servidor para
 redirecionar rotas desconhecidas para `index.html`.
@@ -50,6 +51,24 @@ redirecionar rotas desconhecidas para `index.html`.
 O mapa usa Leaflet e OpenStreetMap, com marcadores a partir das coordenadas dos
 apiários retornados pela API. Coordenadas incompletas não geram marcadores.
 O carregamento do mapa precisa de conexão com a internet.
+
+## Principais recursos
+
+- **Offline:** cópia local dos dados e fila de gravações, enviada quando a internet volta.
+- **Alertas automáticos:** inspeção crítica ou de atenção abre o alerta da colmeia; inspeção normal o resolve.
+- **Relatórios:** exportação em CSV e PDF.
+- **Segurança:** Firebase Authentication, verificação de e-mail e regras do banco por usuário.
+- **POA:** tempo, erros e auditoria dos Services com Spring AOP.
+- **Acessibilidade:** tamanho do texto, contraste, paletas para daltonismo, tema escuro e redução de animações.
+
+Documentação: [arquitetura](docs/arquitetura.md) e [LGPD](docs/lgpd.md).
+
+## Testes
+
+```bash
+node --test tests/*.mjs   # frontend e modo offline (Node 22.13 ou superior)
+cd backend && ./mvnw test # API (JDK 17 ou superior)
+```
 
 ## Integração e CRUD
 
@@ -78,7 +97,8 @@ dependências. Para testar o backend: `cd backend` e `.\mvnw.cmd test`.
 O login usa Firebase Authentication. O frontend envia o token da sessão para a
 API Java, que valida o usuário e salva os cadastros no Firebase Realtime Database.
 Os dados ficam separados em `usuarios/{uid}` e não são perdidos ao reiniciar a API.
-Sem login, o modo de demonstração usa somente o armazenamento local.
+O modo de demonstração precisa ser escolhido na tela de login e usa somente o
+armazenamento local.
 
 Aplicativo: https://abeia.web.app
 Swagger: https://abeia-api.onrender.com/swagger-ui.html

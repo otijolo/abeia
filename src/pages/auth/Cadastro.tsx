@@ -113,6 +113,9 @@ export function Cadastro() {
           <div style={{ marginTop: 20 }}>
             <TextLink to="/login">Já possui uma conta?</TextLink>
           </div>
+          <div style={{ marginTop: 20 }}>
+            <TextLink to="/privacidade">Política de Privacidade</TextLink>
+          </div>
         </>
       }
     >
