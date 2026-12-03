@@ -1,6 +1,8 @@
 package br.unifor.abeia.controller;
 
-import br.unifor.abeia.model.Alerta;
+import br.unifor.abeia.dto.AlertaEstadoRequest;
+import br.unifor.abeia.dto.AlertaRequest;
+import br.unifor.abeia.dto.AlertaResponse;
 import br.unifor.abeia.service.AlertaService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -9,7 +11,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 import jakarta.validation.Valid;
 
 /**
@@ -32,8 +33,8 @@ public class AlertaController {
      */
     @GetMapping
     @Operation(summary = "Listar alertas", description = "Retorna todos os alertas cadastrados no sistema.")
-    public ResponseEntity<List<Alerta>> listar() {
-        return ResponseEntity.ok(alertaService.listarTodos());
+    public ResponseEntity<List<AlertaResponse>> listar() {
+        return ResponseEntity.ok(alertaService.listarTodos().stream().map(AlertaResponse::de).toList());
     }
 
     /**
@@ -41,9 +42,9 @@ public class AlertaController {
      */
     @GetMapping("/{id}")
     @Operation(summary = "Buscar alerta por ID", description = "Retorna os detalhes de um alerta específico.")
-    public ResponseEntity<Alerta> buscarPorId(@PathVariable String id) {
+    public ResponseEntity<AlertaResponse> buscarPorId(@PathVariable String id) {
         return alertaService.buscarPorId(id)
-                .map(ResponseEntity::ok)
+                .map(AlertaResponse::de).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
@@ -52,8 +53,8 @@ public class AlertaController {
      */
     @PostMapping
     @Operation(summary = "Criar alerta", description = "Cadastra um novo alerta para monitoramento.")
-    public ResponseEntity<Alerta> criar(@Valid @RequestBody Alerta alerta) {
-        Alerta criado = alertaService.criar(alerta);
+    public ResponseEntity<AlertaResponse> criar(@Valid @RequestBody AlertaRequest alerta) {
+        AlertaResponse criado = AlertaResponse.de(alertaService.criar(alerta.paraModelo()));
         return ResponseEntity.status(HttpStatus.CREATED).body(criado);
     }
 
@@ -62,9 +63,9 @@ public class AlertaController {
      */
     @PutMapping("/{id}")
     @Operation(summary = "Atualizar alerta", description = "Atualiza os dados completos de um alerta existente.")
-    public ResponseEntity<Alerta> atualizar(@PathVariable String id, @Valid @RequestBody Alerta dados) {
-        return alertaService.atualizar(id, dados)
-                .map(ResponseEntity::ok)
+    public ResponseEntity<AlertaResponse> atualizar(@PathVariable String id, @Valid @RequestBody AlertaRequest dados) {
+        return alertaService.atualizar(id, dados.paraModelo())
+                .map(AlertaResponse::de).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
@@ -73,13 +74,9 @@ public class AlertaController {
      */
     @PatchMapping("/{id}/estado")
     @Operation(summary = "Atualizar estado do alerta", description = "Altera o estado do alerta (ex.: ativo, resolvido, ignorado).")
-    public ResponseEntity<Alerta> atualizarEstado(@PathVariable String id, @RequestBody Map<String, String> payload) {
-        String novoEstado = payload.get("estado");
-        if (novoEstado == null || !List.of("ativo", "resolvido", "ignorado").contains(novoEstado)) {
-            return ResponseEntity.badRequest().build();
-        }
-        return alertaService.atualizarEstado(id, novoEstado)
-                .map(ResponseEntity::ok)
+    public ResponseEntity<AlertaResponse> atualizarEstado(@PathVariable String id, @Valid @RequestBody AlertaEstadoRequest dados) {
+        return alertaService.atualizarEstado(id, dados.estado())
+                .map(AlertaResponse::de).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 

@@ -28,6 +28,7 @@ public class ApiarioService {
     }
 
     public Apiario criar(Apiario apiario) {
+        apiario.setTotalColmeias(0);
         return repository.salvar(apiario);
     }
 

@@ -1,6 +1,7 @@
 package br.unifor.abeia.controller;
 
-import br.unifor.abeia.model.Apiario;
+import br.unifor.abeia.dto.ApiarioRequest;
+import br.unifor.abeia.dto.ApiarioResponse;
 import br.unifor.abeia.service.ApiarioService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -30,8 +31,8 @@ public class ApiarioController {
      */
     @GetMapping
     @Operation(summary = "Listar apiários", description = "Retorna todos os apiários cadastrados.")
-    public ResponseEntity<List<Apiario>> listar() {
-        return ResponseEntity.ok(apiarioService.listarTodos());
+    public ResponseEntity<List<ApiarioResponse>> listar() {
+        return ResponseEntity.ok(apiarioService.listarTodos().stream().map(ApiarioResponse::de).toList());
     }
 
     /**
@@ -39,9 +40,9 @@ public class ApiarioController {
      */
     @GetMapping("/{id}")
     @Operation(summary = "Buscar apiário por ID", description = "Retorna os detalhes de um apiário específico.")
-    public ResponseEntity<Apiario> buscarPorId(@PathVariable String id) {
+    public ResponseEntity<ApiarioResponse> buscarPorId(@PathVariable String id) {
         return apiarioService.buscarPorId(id)
-                .map(ResponseEntity::ok)
+                .map(ApiarioResponse::de).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
@@ -50,8 +51,8 @@ public class ApiarioController {
      */
     @PostMapping
     @Operation(summary = "Cadastrar apiário", description = "Cria um novo apiário no sistema.")
-    public ResponseEntity<Apiario> criar(@RequestBody Apiario apiario) {
-        Apiario criado = apiarioService.criar(apiario);
+    public ResponseEntity<ApiarioResponse> criar(@RequestBody ApiarioRequest apiario) {
+        ApiarioResponse criado = ApiarioResponse.de(apiarioService.criar(apiario.paraModelo()));
         return ResponseEntity.status(HttpStatus.CREATED).body(criado);
     }
 
@@ -60,9 +61,9 @@ public class ApiarioController {
      */
     @PutMapping("/{id}")
     @Operation(summary = "Atualizar apiário", description = "Atualiza os dados de um apiário existente.")
-    public ResponseEntity<Apiario> atualizar(@PathVariable String id, @RequestBody Apiario dados) {
-        return apiarioService.atualizar(id, dados)
-                .map(ResponseEntity::ok)
+    public ResponseEntity<ApiarioResponse> atualizar(@PathVariable String id, @RequestBody ApiarioRequest dados) {
+        return apiarioService.atualizar(id, dados.paraModelo())
+                .map(ApiarioResponse::de).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 

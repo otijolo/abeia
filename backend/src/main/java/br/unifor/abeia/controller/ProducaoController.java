@@ -1,6 +1,7 @@
 package br.unifor.abeia.controller;
 
-import br.unifor.abeia.model.Producao;
+import br.unifor.abeia.dto.ProducaoRequest;
+import br.unifor.abeia.dto.ProducaoResponse;
 import br.unifor.abeia.service.ProducaoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -32,8 +33,8 @@ public class ProducaoController {
      */
     @GetMapping
     @Operation(summary = "Listar produções", description = "Retorna todos os registros de colheita/produção.")
-    public ResponseEntity<List<Producao>> listar() {
-        return ResponseEntity.ok(producaoService.listarTodas());
+    public ResponseEntity<List<ProducaoResponse>> listar() {
+        return ResponseEntity.ok(producaoService.listarTodas().stream().map(ProducaoResponse::de).toList());
     }
 
     /**
@@ -41,9 +42,9 @@ public class ProducaoController {
      */
     @GetMapping("/{id}")
     @Operation(summary = "Buscar produção por ID", description = "Retorna os detalhes de um registro de produção específico.")
-    public ResponseEntity<Producao> buscarPorId(@PathVariable String id) {
+    public ResponseEntity<ProducaoResponse> buscarPorId(@PathVariable String id) {
         return producaoService.buscarPorId(id)
-                .map(ResponseEntity::ok)
+                .map(ProducaoResponse::de).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
@@ -52,10 +53,10 @@ public class ProducaoController {
      */
     @GetMapping("/colmeia/{colmeiaId}")
     @Operation(summary = "Listar produções por colmeia", description = "Retorna o histórico de colheitas de uma colmeia específica.")
-    public ResponseEntity<List<Producao>> listarPorColmeia(
+    public ResponseEntity<List<ProducaoResponse>> listarPorColmeia(
             @Parameter(description = "ID da colmeia")
             @PathVariable String colmeiaId) {
-        return ResponseEntity.ok(producaoService.listarPorColmeia(colmeiaId));
+        return ResponseEntity.ok(producaoService.listarPorColmeia(colmeiaId).stream().map(ProducaoResponse::de).toList());
     }
 
     /**
@@ -63,8 +64,8 @@ public class ProducaoController {
      */
     @PostMapping
     @Operation(summary = "Registrar colheita", description = "Cadastra uma nova colheita de mel ou produto apícola.")
-    public ResponseEntity<Producao> criar(@Valid @RequestBody Producao producao) {
-        Producao criada = producaoService.criar(producao);
+    public ResponseEntity<ProducaoResponse> criar(@Valid @RequestBody ProducaoRequest producao) {
+        ProducaoResponse criada = ProducaoResponse.de(producaoService.criar(producao.paraModelo()));
         return ResponseEntity.status(HttpStatus.CREATED).body(criada);
     }
 
@@ -73,9 +74,9 @@ public class ProducaoController {
      */
     @PutMapping("/{id}")
     @Operation(summary = "Atualizar produção", description = "Atualiza os dados de um registro de colheita existente.")
-    public ResponseEntity<Producao> atualizar(@PathVariable String id, @Valid @RequestBody Producao dados) {
-        return producaoService.atualizar(id, dados)
-                .map(ResponseEntity::ok)
+    public ResponseEntity<ProducaoResponse> atualizar(@PathVariable String id, @Valid @RequestBody ProducaoRequest dados) {
+        return producaoService.atualizar(id, dados.paraModelo())
+                .map(ProducaoResponse::de).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 

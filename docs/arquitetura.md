@@ -21,7 +21,7 @@ flowchart LR
 ```mermaid
 flowchart TB
   R[Requisição] --> F[FirebaseAuthFilter<br>autenticação]
-  F --> C[Controller<br>rotas e validação]
+  F --> C[Controller<br>rotas, validação e DTOs]
   C --> AOP{{MonitoramentoAspect<br>tempo, erros e auditoria}}
   AOP --> S[Service<br>regras de negócio]
   S --> RP[Repository]
@@ -78,6 +78,7 @@ recusados. Tempo esgotado não entra na fila, para não duplicar o registro.
 | Padrão | Onde |
 | --- | --- |
 | Repository | `backend/.../repository` |
+| DTO | `backend/.../dto` (records de pedido e resposta) |
 | Injeção de dependência | Construtores dos Controllers, Services e Repositories |
 | Proxy (POA) | `MonitoramentoAspect`, aplicado pelo Spring aos Services |
 | Filtro (Chain of Responsibility) | `FirebaseAuthFilter` |
@@ -89,7 +90,8 @@ recusados. Tempo esgotado não entra na fila, para não duplicar o registro.
 - **Realtime Database:** consultas simples, por ID e por usuário, cabem na árvore JSON.
 - **Monolito:** o domínio é pequeno; separar em serviços traria custo sem ganho agora.
 - **localStorage:** simples e suficiente para textos; o limite é de cerca de 5 MB.
-- **Modelos sem DTO separado:** o JSON da API e o do banco têm quase o mesmo formato.
+- **DTOs (`backend/.../dto`):** os pedidos e as respostas da API são separados dos modelos do banco. O cliente
+  não define o `id`, a contagem de colmeias nem o resumo da última inspeção.
 
 ## Limitações conhecidas
 

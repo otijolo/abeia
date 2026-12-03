@@ -296,4 +296,21 @@ class CrudIntegrationTest {
         mvc.perform(get("/api/alertas/auto-" + id).header("Authorization", "Bearer token-a"))
                 .andExpect(jsonPath("$.estado").value("resolvido"));
     }
+
+    @Test
+    void camposDoServidorNaoPodemSerEnviadosPeloCliente() throws Exception {
+        dados.put("usuario-a/apiarios/sabia", fixtureJson.readTree("{\"id\":\"sabia\",\"nome\":\"Sabiá\",\"totalColmeias\":3}"));
+        mvc.perform(post("/api/apiarios").header("Authorization", "Bearer token-a").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"id\":\"sabia\",\"nome\":\"Outro\",\"totalColmeias\":99}"))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.totalColmeias").value(0))
+                .andExpect(jsonPath("$.id").value(org.hamcrest.Matchers.not("sabia")));
+        mvc.perform(put("/api/apiarios/sabia").header("Authorization", "Bearer token-a").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nome\":\"Sabiá 2\",\"totalColmeias\":99}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.nome").value("Sabiá 2")).andExpect(jsonPath("$.totalColmeias").value(3));
+        mvc.perform(post("/api/colmeias").header("Authorization", "Bearer token-a").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nome\":\"C\",\"apiarioId\":\"sabia\",\"ultimaInspecao\":{\"resumo\":\"falso\"}}"))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.ultimaInspecao").isEmpty());
+        mvc.perform(patch("/api/alertas/x/estado").header("Authorization", "Bearer token-a").contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isBadRequest());
+    }
 }

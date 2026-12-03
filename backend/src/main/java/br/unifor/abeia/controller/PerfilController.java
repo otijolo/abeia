@@ -1,6 +1,7 @@
 package br.unifor.abeia.controller;
 
-import br.unifor.abeia.model.Perfil;
+import br.unifor.abeia.dto.PerfilRequest;
+import br.unifor.abeia.dto.PerfilResponse;
 import br.unifor.abeia.service.PerfilService;
 import br.unifor.abeia.repository.FirebaseDatabase;
 import io.swagger.v3.oas.annotations.Operation;
@@ -32,9 +33,9 @@ public class PerfilController {
      */
     @GetMapping({"", "/{id}"})
     @Operation(summary = "Obter perfil", description = "Retorna os dados do perfil do usuário logado (ou 204 se ainda não cadastrado).")
-    public ResponseEntity<Perfil> obter(@PathVariable(required = false) String id) {
+    public ResponseEntity<PerfilResponse> obter(@PathVariable(required = false) String id) {
         return perfilService.obterPerfil(id == null ? database.usuarioId() : id)
-                .map(ResponseEntity::ok)
+                .map(PerfilResponse::de).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.noContent().build());
     }
 
@@ -43,9 +44,10 @@ public class PerfilController {
      */
     @PostMapping({"", "/{id}"})
     @Operation(summary = "Criar perfil", description = "Cria o perfil do identificador informado. Retorna 409 se já existir.")
-    public ResponseEntity<Perfil> salvar(@PathVariable(required = false) String id, @Valid @RequestBody Perfil perfil) {
+    public ResponseEntity<PerfilResponse> salvar(@PathVariable(required = false) String id, @Valid @RequestBody PerfilRequest perfil) {
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(perfilService.criarPerfil(id == null ? database.usuarioId() : id, perfil));
+                .body(PerfilResponse.de(perfilService.criarPerfil(
+                        id == null ? database.usuarioId() : id, perfil.paraModelo())));
     }
 
     /**
@@ -53,9 +55,9 @@ public class PerfilController {
      */
     @PutMapping({"", "/{id}"})
     @Operation(summary = "Atualizar perfil", description = "Atualiza os dados cadastrais do perfil do usuário.")
-    public ResponseEntity<Perfil> atualizar(@PathVariable(required = false) String id, @Valid @RequestBody Perfil perfil) {
-        return perfilService.atualizarPerfil(id == null ? database.usuarioId() : id, perfil)
-                .map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<PerfilResponse> atualizar(@PathVariable(required = false) String id, @Valid @RequestBody PerfilRequest perfil) {
+        return perfilService.atualizarPerfil(id == null ? database.usuarioId() : id, perfil.paraModelo())
+                .map(PerfilResponse::de).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
     /**

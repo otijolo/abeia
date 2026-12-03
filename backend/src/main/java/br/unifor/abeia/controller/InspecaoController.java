@@ -1,6 +1,7 @@
 package br.unifor.abeia.controller;
 
-import br.unifor.abeia.model.Inspecao;
+import br.unifor.abeia.dto.InspecaoRequest;
+import br.unifor.abeia.dto.InspecaoResponse;
 import br.unifor.abeia.service.InspecaoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -31,13 +32,13 @@ public class InspecaoController {
      */
     @GetMapping
     @Operation(summary = "Listar inspeções", description = "Retorna o histórico de inspeções, com filtro opcional por colmeia.")
-    public ResponseEntity<List<Inspecao>> listar(
+    public ResponseEntity<List<InspecaoResponse>> listar(
             @Parameter(description = "ID da colmeia para filtrar o histórico de inspeções")
             @RequestParam(required = false) String colmeiaId) {
         if (colmeiaId != null && !colmeiaId.isBlank()) {
-            return ResponseEntity.ok(inspecaoService.listarPorColmeia(colmeiaId));
+            return ResponseEntity.ok(inspecaoService.listarPorColmeia(colmeiaId).stream().map(InspecaoResponse::de).toList());
         }
-        return ResponseEntity.ok(inspecaoService.listarTodas());
+        return ResponseEntity.ok(inspecaoService.listarTodas().stream().map(InspecaoResponse::de).toList());
     }
 
     /**
@@ -45,9 +46,9 @@ public class InspecaoController {
      */
     @GetMapping("/{id}")
     @Operation(summary = "Buscar inspeção por ID", description = "Retorna os detalhes de uma inspeção específica.")
-    public ResponseEntity<Inspecao> buscarPorId(@PathVariable String id) {
+    public ResponseEntity<InspecaoResponse> buscarPorId(@PathVariable String id) {
         return inspecaoService.buscarPorId(id)
-                .map(ResponseEntity::ok)
+                .map(InspecaoResponse::de).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
@@ -56,8 +57,8 @@ public class InspecaoController {
      */
     @PostMapping
     @Operation(summary = "Registrar inspeção", description = "Cadastra uma nova ficha de inspeção técnica de colmeia.")
-    public ResponseEntity<Inspecao> criar(@RequestBody Inspecao inspecao) {
-        Inspecao criada = inspecaoService.criar(inspecao);
+    public ResponseEntity<InspecaoResponse> criar(@RequestBody InspecaoRequest inspecao) {
+        InspecaoResponse criada = InspecaoResponse.de(inspecaoService.criar(inspecao.paraModelo()));
         return ResponseEntity.status(HttpStatus.CREATED).body(criada);
     }
 

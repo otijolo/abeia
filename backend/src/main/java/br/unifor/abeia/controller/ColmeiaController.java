@@ -1,6 +1,7 @@
 package br.unifor.abeia.controller;
 
-import br.unifor.abeia.model.Colmeia;
+import br.unifor.abeia.dto.ColmeiaRequest;
+import br.unifor.abeia.dto.ColmeiaResponse;
 import br.unifor.abeia.service.ColmeiaService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -31,13 +32,13 @@ public class ColmeiaController {
      */
     @GetMapping
     @Operation(summary = "Listar colmeias", description = "Retorna todas as colmeias, permitindo filtrar por ID do apiário.")
-    public ResponseEntity<List<Colmeia>> listar(
+    public ResponseEntity<List<ColmeiaResponse>> listar(
             @Parameter(description = "ID do apiário para filtrar as colmeias pertencentes")
             @RequestParam(required = false) String apiarioId) {
         if (apiarioId != null && !apiarioId.isBlank()) {
-            return ResponseEntity.ok(colmeiaService.listarPorApiario(apiarioId));
+            return ResponseEntity.ok(colmeiaService.listarPorApiario(apiarioId).stream().map(ColmeiaResponse::de).toList());
         }
-        return ResponseEntity.ok(colmeiaService.listarTodas());
+        return ResponseEntity.ok(colmeiaService.listarTodas().stream().map(ColmeiaResponse::de).toList());
     }
 
     /**
@@ -45,9 +46,9 @@ public class ColmeiaController {
      */
     @GetMapping("/{id}")
     @Operation(summary = "Buscar colmeia por ID", description = "Retorna os detalhes de uma colmeia específica.")
-    public ResponseEntity<Colmeia> buscarPorId(@PathVariable String id) {
+    public ResponseEntity<ColmeiaResponse> buscarPorId(@PathVariable String id) {
         return colmeiaService.buscarPorId(id)
-                .map(ResponseEntity::ok)
+                .map(ColmeiaResponse::de).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
@@ -56,8 +57,8 @@ public class ColmeiaController {
      */
     @PostMapping
     @Operation(summary = "Cadastrar colmeia", description = "Cria uma nova colmeia no apiário selecionado.")
-    public ResponseEntity<Colmeia> criar(@RequestBody Colmeia colmeia) {
-        Colmeia criada = colmeiaService.criar(colmeia);
+    public ResponseEntity<ColmeiaResponse> criar(@RequestBody ColmeiaRequest colmeia) {
+        ColmeiaResponse criada = ColmeiaResponse.de(colmeiaService.criar(colmeia.paraModelo()));
         return ResponseEntity.status(HttpStatus.CREATED).body(criada);
     }
 
@@ -66,9 +67,9 @@ public class ColmeiaController {
      */
     @PutMapping("/{id}")
     @Operation(summary = "Atualizar colmeia", description = "Atualiza os dados de uma colmeia existente.")
-    public ResponseEntity<Colmeia> atualizar(@PathVariable String id, @RequestBody Colmeia dados) {
-        return colmeiaService.atualizar(id, dados)
-                .map(ResponseEntity::ok)
+    public ResponseEntity<ColmeiaResponse> atualizar(@PathVariable String id, @RequestBody ColmeiaRequest dados) {
+        return colmeiaService.atualizar(id, dados.paraModelo())
+                .map(ColmeiaResponse::de).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
