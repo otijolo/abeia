@@ -106,9 +106,7 @@ export function Apiarios() {
               <AlertBanner variant="error" title="Erro ao carregar apiários">
                 {erro}
               </AlertBanner>
-              <div style={{ marginTop: 12 }}>
-                <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
-              </div>
+              <Button className="retry-action" onClick={() => window.location.reload()}>Tentar novamente</Button>
             </div>
           )}
 

@@ -145,9 +145,7 @@ export function AlertaForm() {
     return (
       <Screen title={tituloTela} avatar={false}>
         <AlertBanner variant="error">{erro}</AlertBanner>
-        <div style={{ marginTop: 16 }}>
-          <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
-        </div>
+        <Button className="retry-action" onClick={() => window.location.reload()}>Tentar novamente</Button>
       </Screen>
     )
   }
@@ -192,7 +190,7 @@ export function AlertaForm() {
               ]}
               placeholder=""
               disabled={salvando}
-              onChange={(e) => setEstado(e.target.value as AlertaEstado)}
+              onChange={(valor) => setEstado(valor as AlertaEstado)}
             />
           )}
 
@@ -202,8 +200,8 @@ export function AlertaForm() {
               options={colmeias.map((c) => ({ value: c.id, label: c.nome }))}
               value={colmeiaId}
               disabled={salvando}
-              onChange={(e) => {
-                const achada = colmeias.find((c) => c.id === e.target.value)
+              onChange={(valor) => {
+                const achada = colmeias.find((c) => c.id === valor)
                 setColmeiaId(achada?.id || '')
                 if (achada) {
                   setOrigem(achada.nome)

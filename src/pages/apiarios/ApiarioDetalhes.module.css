@@ -100,7 +100,7 @@
   .actionPanel { padding: 0 8px; }
 }
 
-.mapPreview { height: 220px; }
+.sideCol .mapPreview { height: 220px; }
 @media (min-width: 840px) {
-  .mapPreview { height: 340px; }
+  .sideCol .mapPreview { height: 340px; }
 }

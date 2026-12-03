@@ -4,7 +4,7 @@ import { Button } from '../../components/ui/Button'
 import { AlertBanner } from '../../components/ui/AlertBanner'
 import { ChipGroup } from '../../components/ui/ChipGroup'
 import { ListCard, ListStack } from '../../components/ui/ListCard'
-import { listarAlertas } from '../../services/alertaService'
+import { listarAlertas, origemDoAlerta } from '../../services/alertaService'
 import type { Alerta, AlertaEstado } from '../../data/types'
 import styles from '../shared/ListPage.module.css'
 import { Loading } from '../../components/ui/Loading'
@@ -66,7 +66,7 @@ export function Alertas() {
   return (
     <Screen title="Alertas" nav="alertas">
       <div className={styles.topBar}>
-        <div style={{ maxWidth: 440 }}>
+        <div className={styles.alertFilters}>
           <ChipGroup label="Situação dos alertas" options={abas} value={aba} onChange={setAba} gap={12} size="lg" />
         </div>
 
@@ -77,7 +77,7 @@ export function Alertas() {
         </div>
       </div>
 
-      <div style={{ marginTop: 26 }}>
+      <div className={styles.results}>
         <ListStack gap={15}>
           {carregando && (
             <Loading variante="lista" rotulo="Carregando alertas" />
@@ -88,9 +88,7 @@ export function Alertas() {
               <AlertBanner variant="error" title="Erro ao carregar alertas">
                 {erro}
               </AlertBanner>
-              <div style={{ marginTop: 12 }}>
-                <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
-              </div>
+              <Button className="retry-action" onClick={() => window.location.reload()}>Tentar novamente</Button>
             </div>
           )}
 
@@ -102,6 +100,7 @@ export function Alertas() {
                   to={`/alertas/${a.id}`}
                   title={a.titulo}
                   subtitle={`${a.origem} • ${a.quando || a.data}`}
+                  note={origemDoAlerta(a)}
                   status={a.status}
                 />
               ))}
@@ -109,7 +108,7 @@ export function Alertas() {
           )}
         </ListStack>
 
-        <div className={styles.cta} style={{ marginTop: 28 }}>
+        <div className={`${styles.cta} ${styles.alertCta}`}>
           <Button to="/alertas/novo">+ Novo Alerta</Button>
         </div>
       </div>

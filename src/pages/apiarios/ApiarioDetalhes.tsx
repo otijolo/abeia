@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Screen, Stack } from '../../components/layout/Screen'
 import { Button } from '../../components/ui/Button'
@@ -17,6 +17,8 @@ import { NotFound } from '../NotFound'
 import { DetailHeading } from '../shared/DetailHeading'
 import styles from './ApiarioDetalhes.module.css'
 import { Loading } from '../../components/ui/Loading'
+
+const MapaLocalizacao = lazy(() => import('./MapaLocalizacao'))
 
 /** 7 - Tela de Detalhes do Apiário */
 export function ApiarioDetalhes() {
@@ -126,6 +128,7 @@ export function ApiarioDetalhes() {
     return <NotFound />
   }
 
+  const rotaMapa = `/mapa?apiario=${apiario.id}`
   const colmeiasEmAtencao = colmeias.filter(
     (c) => c.status === 'atencao' || c.status === 'critico'
   ).length
@@ -254,12 +257,16 @@ export function ApiarioDetalhes() {
         </div>
 
         <aside className={styles.sideCol}>
-          {/* Mapa de Localização */}
-          <div style={{ borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
-            <MapPreview className={styles.mapPreview} to={`/mapa?apiario=${apiario.id}`} />
-          </div>
-
-          {/* Painel de Gestão */}
+          <Suspense fallback={<MapPreview className={styles.mapPreview} to={rotaMapa} />}>
+            <MapaLocalizacao
+              uf={apiario.uf}
+              cidade={apiario.cidade}
+              latitude={apiario.latitude}
+              longitude={apiario.longitude}
+              className={styles.mapPreview}
+              to={rotaMapa}
+            />
+          </Suspense>
         </aside>
       </div>
 

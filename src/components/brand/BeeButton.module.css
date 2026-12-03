@@ -1,12 +1,28 @@
 /* A marca é um pequeno detalhe interativo, sem navegação. */
-.beeButton {
+.display {
   display: grid;
   place-items: center;
+  width: 100%;
+  height: 100%;
+}
 
+.beeButton {
+  position: relative;
+  touch-action: manipulation;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
+}
+
+.beeButton::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
 }
 
 .beeButton:focus-visible {
@@ -18,7 +34,8 @@
 .bee {
   position: relative;
   display: block;
-
+  width: 52.94%;
+  height: 66.67%;
 }
 
 .bee img {
@@ -52,9 +69,4 @@
 }
 @keyframes lowerFlap {
   50% { transform: scaleX(0.3) rotate(12deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flapping .upperWing,
-  .flapping .lowerWing { animation-duration: 1ms; animation-iteration-count: 1; }
 }

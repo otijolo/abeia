@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 import titleUrl from '../../assets/abeia-titulo.png'
 import { auth } from '../../services/firebase'
 import { BeeButton } from '../brand/BeeButton'
-import { DesignIcon } from '../ui/DesignIcon'
+import { ProfileIcon } from '../icons'
 import { NavigationIcon } from '../ui/NavigationIcon'
 import type { NavSection } from './BottomNav'
 import { SettingsLink } from './SettingsLink'
@@ -76,7 +76,7 @@ export function Sidebar({ active }: Props) {
       <div className={styles.footer}>
         <SettingsLink />
         <Link to="/perfil" className={styles.profileCard} aria-label="Abrir perfil" title="Meu perfil">
-          <DesignIcon name="perfil" />
+          <ProfileIcon size={26} />
           <span className={styles.profileName}>{nome}</span>
         </Link>
       </div>

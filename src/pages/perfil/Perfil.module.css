@@ -11,8 +11,8 @@
   font-weight: 700;
 }
 
-.actions {
-  margin-top: 38px;
+.fields + .actions {
+  margin-top: 20px;
 }
 
 .portrait {
@@ -30,6 +30,8 @@
   animation: flutuar 1s ease-in-out infinite alternate;
 }
 
+:global(:root[data-tema="escuro"]) .bee { display: none; }
+
 .wordmark {
   display: flex;
   justify-content: center;
@@ -41,9 +43,6 @@
   to { transform: translateY(-6px) rotate(-17deg); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .bee { animation: none; }
-}
 .fields {
   display: flex;
   flex-direction: column;

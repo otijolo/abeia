@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useState, type FormEvent } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Columns, Stack } from '../../components/layout/Screen'
 import { ActionBar } from '../../components/ui/ActionBar'
 import { Button } from '../../components/ui/Button'
@@ -9,6 +9,8 @@ import mapStyles from '../../components/ui/MapPreview.module.css'
 import { LocateIcon, MapPinIcon } from '../../components/icons'
 import { opcoes } from '../../data/mock'
 import { opcoesEstados, municipiosDaUf } from '../../data/estados'
+import { coordenadasDoApiario } from '../../data/coordenadas'
+import { municipioNoMapa } from '../../data/municipioNoMapa'
 import type { Apiario } from '../../data/types'
 import { Spinner } from '../../components/ui/Loading'
 
@@ -44,6 +46,12 @@ export function ApiarioForm({
   const [erro, setErro] = useState('')
   const [obtendoGps, setObtendoGps] = useState(false)
   const [feedbackGps, setFeedbackGps] = useState<{ tipo: 'success' | 'warning'; texto: string } | null>(null)
+  const [verificarPonto, setVerificarPonto] = useState(false)
+  const [localizacao, setLocalizacao] = useState<{ ponto: string; erro?: string } | null>(null)
+  const pontoAtual = latitude.trim() || longitude.trim() ? `${latitude.trim()};${longitude.trim()}` : ''
+  const consultandoLocalizacao = verificarPonto && !!pontoAtual &&
+    localizacao?.ponto !== pontoAtual && !!coordenadasDoApiario({ latitude, longitude })
+  const erroLocalizacao = localizacao?.ponto === pontoAtual ? localizacao.erro : undefined
   const municipios = municipiosDaUf(uf)
   // Mantém acessíveis os nomes livres salvos antes de existir o seletor.
   const cidadeAntiga = uf === ufOriginal ? apiario?.cidade : undefined
@@ -52,10 +60,42 @@ export function ApiarioForm({
     : municipios
 
   const atualizarPonto = useCallback((lat: string, lng: string) => {
+    setVerificarPonto(true)
     setLatitude(lat)
     setLongitude(lng)
     setFeedbackGps(null)
   }, [])
+
+  useEffect(() => {
+    const coordenadas = coordenadasDoApiario({ latitude, longitude })
+    if (!verificarPonto || !coordenadas) return
+
+    let ativo = true
+    const timer = window.setTimeout(async () => {
+      try {
+        const municipio = await municipioNoMapa(...coordenadas)
+        if (!ativo) return
+        if (municipio) {
+          setUf(municipio.uf)
+          setCidade(municipio.cidade)
+          setLocalizacao({ ponto: pontoAtual })
+        } else {
+          setUf('')
+          setCidade('')
+          setLocalizacao({ ponto: pontoAtual, erro: 'O ponto não está dentro de um município identificado. Ajuste o pino ou limpe as coordenadas.' })
+        }
+      } catch {
+        if (ativo) {
+          setLocalizacao({ ponto: pontoAtual, erro: 'Não foi possível identificar a cidade agora. Mova o pino para tentar de novo ou limpe as coordenadas.' })
+        }
+      }
+    }, 350)
+
+    return () => {
+      ativo = false
+      window.clearTimeout(timer)
+    }
+  }, [latitude, longitude, pontoAtual, verificarPonto])
 
   function handleObterLocalizacao() {
     if (!navigator.geolocation) {
@@ -68,8 +108,7 @@ export function ApiarioForm({
 
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        setLatitude(pos.coords.latitude.toFixed(5))
-        setLongitude(pos.coords.longitude.toFixed(5))
+        atualizarPonto(pos.coords.latitude.toFixed(5), pos.coords.longitude.toFixed(5))
         setObtendoGps(false)
         setFeedbackGps({ tipo: 'success', texto: 'Coordenadas obtidas com sucesso via GPS!' })
       },
@@ -92,6 +131,17 @@ export function ApiarioForm({
     if (!nome.trim()) {
       setErro('Informe o nome do apiário.')
       return
+    }
+
+    if (verificarPonto && pontoAtual) {
+      if (!coordenadasDoApiario({ latitude, longitude })) {
+        setErro('Preencha latitude e longitude válidas ou limpe os dois campos.')
+        return
+      }
+      if (consultandoLocalizacao || erroLocalizacao) {
+        setErro(erroLocalizacao ?? 'Aguarde a identificação do estado e da cidade.')
+        return
+      }
     }
 
     if (!uf || !opcoesCidades.includes(cidade)) {
@@ -136,9 +186,10 @@ export function ApiarioForm({
             label="Estado (UF)"
             options={opcoesEstados}
             value={uf}
-            onChange={(e) => {
-              setUf(e.target.value)
+            onChange={(valor) => {
+              setUf(valor)
               setCidade('')
+              setLocalizacao(null)
               atualizarPonto('', '')
             }}
             placeholder="Selecione o estado..."
@@ -149,8 +200,9 @@ export function ApiarioForm({
             label="Cidade"
             options={opcoesCidades}
             value={cidade}
-            onChange={(e) => {
-              setCidade(e.target.value)
+            onChange={(valor) => {
+              setCidade(valor)
+              setLocalizacao(null)
               atualizarPonto('', '')
             }}
             placeholder={uf ? 'Selecione a cidade...' : 'Selecione o estado primeiro'}
@@ -177,6 +229,7 @@ export function ApiarioForm({
                 latitude={latitude}
                 longitude={longitude}
                 onMover={atualizarPonto}
+                statusLegenda={consultandoLocalizacao ? "Identificando estado e cidade…" : ""}
               />
             </Suspense>
           )}
@@ -188,7 +241,7 @@ export function ApiarioForm({
               label="Latitude"
               placeholder="Ex: -3.8907"
               value={latitude}
-              onChange={(e) => setLatitude(e.target.value)}
+              onChange={(e) => atualizarPonto(e.target.value, longitude)}
               inputMode="decimal"
               disabled={desabilitado}
               startAdornment={<MapPinIcon size={16} />}
@@ -199,13 +252,19 @@ export function ApiarioForm({
               label="Longitude"
               placeholder="Ex: -38.3905"
               value={longitude}
-              onChange={(e) => setLongitude(e.target.value)}
+              onChange={(e) => atualizarPonto(latitude, e.target.value)}
               inputMode="decimal"
               disabled={desabilitado}
               startAdornment={<MapPinIcon size={16} />}
               optional
             />
           </Columns>
+
+          {erroLocalizacao && (
+            <div style={{ marginBlock: 12 }}>
+              <AlertBanner variant="warning">{erroLocalizacao}</AlertBanner>
+            </div>
+          )}
 
           <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
             <button
@@ -246,7 +305,7 @@ export function ApiarioForm({
           label="Tipo de vegetação"
           options={opcoes.vegetacao}
           value={vegetacao}
-          onChange={(e) => setVegetacao(e.target.value)}
+          onChange={setVegetacao}
           placeholder="Selecione o bioma/vegetação..."
           disabled={desabilitado}
           optional
@@ -269,7 +328,7 @@ export function ApiarioForm({
         />
 
         <ActionBar cancelar>
-          <Button type="submit" disabled={desabilitado}>
+          <Button type="submit" disabled={desabilitado || obtendoGps || consultandoLocalizacao}>
             {submitLabel}
           </Button>
         </ActionBar>

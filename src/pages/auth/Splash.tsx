@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { AppIcon, Wordmark } from '../../components/brand/Brand'
+import { BrandWithBee } from '../../components/brand/Brand'
 import styles from './Splash.module.css'
 
 import { auth } from '../../services/firebase'
@@ -18,8 +18,7 @@ function Hexagon({ className }: { className: string }) {
 /** 0 - Tela de Título: logo + loader de hexágonos, depois segue para o cadastro ou início */
 export function Splash({ onComplete }: { onComplete?: () => void } = {}) {
   const navigate = useNavigate()
-  const reduzirMovimento = document.documentElement.hasAttribute('data-reduzir-movimento') ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const reduzirMovimento = document.documentElement.hasAttribute('data-reduzir-movimento')
   const [estagio, setEstagio] = useState(reduzirMovimento ? 'honeycomb' : 'joined')
 
   useEffect(() => {
@@ -47,15 +46,10 @@ export function Splash({ onComplete }: { onComplete?: () => void } = {}) {
     }
   }, [navigate, onComplete, reduzirMovimento])
 
-  const temUsuario = Boolean(auth.currentUser || sessionStorage.getItem('abeia_modo_demo') === '1')
-
   return (
-    <main className={styles.splash} onClick={() => onComplete ? onComplete() : navigate(temUsuario ? '/inicio' : '/login', { replace: true, viewTransition: !temUsuario })}>
-      <div className={styles.brandIcon}>
-        <AppIcon size={178} />
-      </div>
+    <main className={styles.splash}>
       <div className={styles.wordmark}>
-        <Wordmark width={326} />
+        <BrandWithBee width={326} interactive={false} />
       </div>
       <div className={styles.loader} data-stage={estagio} role="progressbar" aria-label="Carregando">
         <Hexagon className={styles.top} />

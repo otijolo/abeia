@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { DesignIcon, type DesignIconName } from '../ui/DesignIcon'
+import { NavigationIcon } from '../ui/NavigationIcon'
 import styles from './BottomNav.module.css'
 
 export type NavSection = 'inicio' | 'apiarios' | 'colmeias' | 'alertas' | 'producao'
@@ -24,7 +24,7 @@ export function BottomNav({ active }: { active: NavSection }) {
           aria-current={key === active ? 'page' : undefined}
         >
           <span className={styles.icon}>
-            <DesignIcon name={(key === active ? `${key}-ativo` : key) as DesignIconName} />
+            <NavigationIcon name={key} />
           </span>
           <span>{label}</span>
         </NavLink>

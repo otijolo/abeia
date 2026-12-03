@@ -2,24 +2,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   min-height: 100dvh;
-  padding-top: calc(184px + env(safe-area-inset-top));
+  padding-block: calc(48px + env(safe-area-inset-top)) calc(40px + env(safe-area-inset-bottom));
   background: var(--color-bg);
-  cursor: pointer;
 }
 
 .wordmark {
-  margin-top: 52px;
   width: min(326px, calc(100% - 48px));
   animation: revelar 0.35s ease-out 0.2s both;
-}
-
-.brandIcon {
-  animation: revelar 0.2s ease-out both;
-}
-
-.brandIcon img {
-  animation: revelar 0.3s ease-out 0.1s both;
 }
 
 .loader {

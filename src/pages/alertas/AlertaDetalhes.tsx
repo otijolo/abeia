@@ -5,7 +5,7 @@ import { Button } from '../../components/ui/Button'
 import { AlertBanner } from '../../components/ui/AlertBanner'
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
 import { SectionTitle } from '../../components/ui/SectionTitle'
-import { buscarAlerta, atualizarEstadoAlerta, excluirAlerta } from '../../services/alertaService'
+import { buscarAlerta, atualizarEstadoAlerta, excluirAlerta, origemDoAlerta } from '../../services/alertaService'
 import type { Alerta } from '../../data/types'
 import { NotFound } from '../NotFound'
 import { DetailHeading } from '../shared/DetailHeading'
@@ -105,9 +105,7 @@ export function AlertaDetalhes() {
     return (
       <Screen title="Detalhes do Alerta">
         <AlertBanner variant="error">{erro}</AlertBanner>
-        <div style={{ marginTop: 16 }}>
-          <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
-        </div>
+        <Button className="retry-action" onClick={() => window.location.reload()}>Tentar novamente</Button>
       </Screen>
     )
   }
@@ -115,6 +113,7 @@ export function AlertaDetalhes() {
   if (!alerta) return <NotFound />
 
   const afetados = Array.isArray(alerta.afetados) ? alerta.afetados : []
+  const situacao = alerta.estado === 'ativo' ? 'Ativo' : alerta.estado === 'ignorado' ? 'Ignorado' : 'Resolvido'
 
   return (
     <Screen
@@ -176,10 +175,12 @@ export function AlertaDetalhes() {
             title={alerta.tituloDetalhe || alerta.titulo}
             date={alerta.data}
             status={alerta.status}
-          />
-          <p className={styles.situation}>
-            Situação: <strong>{alerta.estado === 'ativo' ? 'Ativo' : alerta.estado === 'ignorado' ? 'Ignorado' : 'Resolvido'}</strong>
-          </p>
+          >
+            <p className={styles.situation}>
+              Situação: <strong>{situacao}</strong>
+            </p>
+          </DetailHeading>
+          <p>{origemDoAlerta(alerta)}</p>
 
           <Stack gap={14}>
             <SectionTitle>Motivo do alerta</SectionTitle>

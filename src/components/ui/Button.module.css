@@ -21,7 +21,7 @@
 
 .primary {
   background: var(--color-primary);
-  color: var(--color-text);
+  color: var(--color-action-text);
 }
 
 .button:disabled {
@@ -44,22 +44,22 @@
 }
 
 .muted {
-  background: #e8e8e8;
-  border-color: #cfcfcf;
+  background: var(--color-chip);
+  border-color: var(--color-border);
   color: var(--color-text);
 }
 .muted:hover,
 .muted:active {
-  background: #dcdcdc;
+  background: var(--color-surface-pressed);
 }
 
 .danger {
-  background: var(--color-danger);
-  color: #fff;
+  background: var(--color-danger-fill, var(--color-danger));
+  color: var(--color-danger-text);
 }
 .danger:hover,
 .danger:active {
-  background: var(--color-danger-hover);
+  background: var(--color-danger-fill-hover, var(--color-danger-hover));
 }
 
 /* Destrutivo discreto: usado em barras de ação para não competir com a ação principal. */

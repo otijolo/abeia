@@ -15,12 +15,17 @@ export function Wordmark({ width = 159 }: { width?: number }) {
   return <img src={wordmarkUrl} alt="Abeia" className={styles.wordmark} style={{ width }} />
 }
 
-/** Logo empilhado (ícone + nome), usado nas telas de autenticação */
-export function StackedLogo() {
+/** A abelha se inclina em direção ao ponto do i. */
+export function BrandWithBee({
+  width = 159,
+  interactive = true,
+}: { width?: number; interactive?: boolean }) {
   return (
-    <div className={styles.stacked}>
-      <AppIcon />
-      <Wordmark />
+    <div className={styles.brandWithBee}>
+      <Wordmark width={width} />
+      <div className={styles.pollinatingBee}>
+        <BeeButton proportional interactive={interactive} />
+      </div>
     </div>
   )
 }

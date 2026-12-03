@@ -1,8 +1,8 @@
 import { useState, type FormEvent, type ChangeEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { signInWithEmailAndPassword, signOut } from 'firebase/auth'
 import { auth } from '../../services/firebase'
-import { buscarPerfil } from '../../services/perfilService'
+import { AccessibilityIcon } from '../../components/icons'
 import { AuthLayout } from '../../components/layout/AuthLayout'
 import { Button } from '../../components/ui/Button'
 import { AlertBanner } from '../../components/ui/AlertBanner'
@@ -29,19 +29,7 @@ export function Login() {
       sessionStorage.removeItem('abeia_modo_demo')
       const usuario = cred.user
 
-      let nomeUsuario = usuario.displayName || ''
-      try {
-        const perfil = await buscarPerfil()
-        if (perfil?.nome) {
-          nomeUsuario = perfil.nome
-        }
-      } catch {
-        // O login continua disponível quando a API de perfil está fora do ar.
-      }
-
-      if (!nomeUsuario && usuario.email) {
-        nomeUsuario = usuario.email.split('@')[0]
-      }
+      const nomeUsuario = usuario.displayName?.trim() || usuario.email?.split('@')[0] || ''
 
       const iniciais = nomeUsuario
         ? nomeUsuario
@@ -83,7 +71,7 @@ export function Login() {
 
   return (
     <AuthLayout
-      title="Bem-vindo de volta"
+      title="Bem-vindo de volta!"
       subtitle="Entre para acompanhar suas colmeias."
       onSubmit={handleLogin}
       actions={
@@ -99,22 +87,19 @@ export function Login() {
           <div className={styles.recovery}>
             <TextLink to="/recuperar-senha">Esqueci minha senha</TextLink>
           </div>
-          <div className={styles.recovery}>
-            <TextLink to="/login/acessibilidade">Acessibilidade</TextLink>
-          </div>
+          <Link to="/login/acessibilidade" className={styles.accessibility}
+            aria-label="Acessibilidade" title="Acessibilidade">
+            <AccessibilityIcon size={26} />
+          </Link>
           <div className={styles.separator}>ou</div>
           <Button variant="secondary" to="/cadastro">
             Criar conta
           </Button>
-          <div style={{ marginTop: '10px', width: '100%' }}>
-            <Button
-              type="button"
-              variant="muted"
-              disabled={carregando}
-              onClick={() => void handleDemonstracao()}
-            >
-              Acessar modo de demonstração
-            </Button>
+          <div className={styles.recovery}>
+            <button type="button" className={styles.demo} disabled={carregando}
+              onClick={() => void handleDemonstracao()}>
+              Demonstração
+            </button>
           </div>
         </>
       }

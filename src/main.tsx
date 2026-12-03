@@ -4,9 +4,14 @@ import { RouterProvider } from 'react-router-dom'
 import { registerSW } from 'virtual:pwa-register'
 import { router } from './routes'
 import { aplicarPreferencias, lerPreferencias } from './services/acessibilidade'
+import { aplicarConfiguracoes, tocarCliques } from './services/configuracoes'
+import { iniciarLembretes } from './services/lembretesAlertas'
 import './styles/global.css'
 
 aplicarPreferencias(lerPreferencias())
+aplicarConfiguracoes()
+document.addEventListener('click', tocarCliques, { capture: true })
+iniciarLembretes()
 
 let atualizacaoPendente = false
 

@@ -8,13 +8,14 @@ import { SectionTitle } from '../../components/ui/SectionTitle'
 import { StatCard } from '../../components/ui/StatCard'
 import { findApiario } from '../../data/mock'
 import { auth } from '../../services/firebase'
-import { quantidadeEmKg } from '../../data/producao'
+import { quantidadeEmKg, tendenciaDaProducao } from '../../data/producao'
 import { listarApiarios } from '../../services/apiarioService'
 import { listarColmeias } from '../../services/colmeiaService'
 import { listarProducoes } from '../../services/producaoService'
 import { listarAlertas } from '../../services/alertaService'
 import { buscarPerfil } from '../../services/perfilService'
 import type { Apiario, Colmeia } from '../../data/types'
+import setaUrl from '../../assets/figma/tendencia.svg'
 import styles from './Inicio.module.css'
 
 /** 4 - Tela de Início */
@@ -30,6 +31,7 @@ export function Inicio() {
   const [totalApiarios, setTotalApiarios] = useState(0)
   const [totalColmeias, setTotalColmeias] = useState(0)
   const [totalProducaoKg, setTotalProducaoKg] = useState(0)
+  const [tendencia, setTendencia] = useState<ReturnType<typeof tendenciaDaProducao>>(null)
   const [totalAlertas, setTotalAlertas] = useState(0)
   const [colmeiasPendentes, setColmeiasPendentes] = useState<Colmeia[]>([])
   const [carregando, setCarregando] = useState(true)
@@ -87,6 +89,7 @@ export function Inicio() {
           0
         )
         setTotalProducaoKg(somaKg)
+        setTendencia(tendenciaDaProducao(producoes))
 
         // Alertas ativos
         const ativos = alertas.filter((a) => a.estado === 'ativo').length
@@ -136,7 +139,15 @@ export function Inicio() {
               to="/producao"
               icon={<DesignIcon name="resumo-producao" />}
               label="Produção"
-              indicator={carregando ? undefined : <DesignIcon name="tendencia" className={styles.trend} />}
+              indicator={!carregando && tendencia && (
+                <span
+                  role="img"
+                  aria-label={tendencia === 'subiu' ? 'Produção em alta nos últimos 30 dias' : 'Produção em queda nos últimos 30 dias'}
+                  className={tendencia === 'caiu' ? styles.trendDown : styles.trendUp}
+                >
+                  <span className={styles.trend} style={{ maskImage: `url("${setaUrl}")` }} />
+                </span>
+              )}
               value={valor(`${totalProducaoKg.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} kg`)}
             />
             <StatCard
@@ -173,6 +184,7 @@ export function Inicio() {
               })
             ) : (
               <EmptyState
+                className={styles.empty}
                 icon={null}
                 description="Não há colmeias com inspeções pendentes ou sob atenção no momento."
               />

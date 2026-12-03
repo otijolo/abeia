@@ -1,16 +1,13 @@
 import type { InputHTMLAttributes } from 'react'
-import { CheckIcon } from '../icons'
 import styles from './Checkbox.module.css'
 
 type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & { label: string }
 
-export function Checkbox({ label, className, ...input }: Props) {
+export function Checkbox({ label, className, role = 'switch', ...input }: Props) {
   return (
     <label className={[styles.checkbox, className].filter(Boolean).join(' ')}>
-      <input type="checkbox" className={styles.input} {...input} />
-      <span className={styles.box}>
-        <CheckIcon size={14} className={styles.tick} />
-      </span>
+      <input type="checkbox" role={role} className={styles.input} {...input} />
+      <span className={styles.track} aria-hidden="true" />
       {label}
     </label>
   )

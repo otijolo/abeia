@@ -100,7 +100,7 @@ export function Mapa() {
               `${selecionado.totalColmeias} colmeias cadastradas`,
             ]}>
               <div className={styles.actions}>
-                <StatusBadge status={selecionado.status} />
+                <StatusBadge status={selecionado.status} className={styles.mapStatus} />
               </div>
               <Button to={`/apiarios/${selecionado.id}`}>Ver detalhes</Button>
             </InfoCard>

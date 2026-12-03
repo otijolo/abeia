@@ -8,7 +8,7 @@
 .bloco {
   display: block;
   border-radius: 6px;
-  background: linear-gradient(90deg, #ececea 0%, #f6f6f4 50%, #ececea 100%);
+  background: linear-gradient(90deg, var(--color-chip) 0%, var(--color-surface-pressed) 50%, var(--color-chip) 100%);
   background-size: 200% 100%;
   animation: brilho 1.4s ease-in-out infinite;
 }
@@ -93,8 +93,4 @@
 
 @keyframes girar {
   to { transform: rotate(360deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bloco, .spinner { animation-duration: 3s; }
 }

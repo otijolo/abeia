@@ -4,6 +4,8 @@ import { ActionBar } from '../../components/ui/ActionBar'
 import { Button } from '../../components/ui/Button'
 import { AlertBanner } from '../../components/ui/AlertBanner'
 import { SelectField, TextArea, TextField } from '../../components/ui/Field'
+import { DateField } from '../../components/ui/DateField'
+import styles from './ColmeiaForm.module.css'
 import { dataParaCalendario, formatarData, hojeNoCalendario } from '../../data/datas'
 import { opcoes } from '../../data/mock'
 import type { Apiario, Colmeia } from '../../data/types'
@@ -101,7 +103,7 @@ export function ColmeiaForm({
           label="Apiário"
           options={opcoesApiario}
           value={apiarioId}
-          onChange={(e) => setApiarioId(e.target.value)}
+          onChange={setApiarioId}
           placeholder="Selecione o apiário..."
           required
           disabled={desabilitado}
@@ -115,12 +117,12 @@ export function ColmeiaForm({
               : opcoes.tipoColmeia
           }
           value={tipo}
-          onChange={(e) => setTipo(e.target.value)}
+          onChange={setTipo}
           required
           disabled={desabilitado}
         />
 
-        <Columns gap={12}>
+        <Columns gap={12} className={styles.installation}>
           <TextField
             label="Posição"
             placeholder="Ex: 07"
@@ -131,11 +133,10 @@ export function ColmeiaForm({
             optional
           />
 
-          <TextField
+          <DateField
             label="Data de instalação"
-            type="date"
             value={instaladaEm}
-            onChange={(e) => setInstaladaEm(e.target.value)}
+            onChange={setInstaladaEm}
             helperText={dataLegada && !instaladaEm ? `Data cadastrada: ${dataLegada}` : undefined}
             disabled={desabilitado}
             optional

@@ -1,0 +1,82 @@
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+}
+
+.trigger svg { flex-shrink: 0; color: var(--color-text-muted); }
+.trigger[aria-invalid="true"] { border-color: var(--color-danger); }
+.placeholder { color: var(--color-placeholder); }
+
+.validacao {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.calendar {
+  width: min(350px, calc(100% - 24px));
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.calendar::backdrop { background: #0007; }
+
+.panel { padding: 14px; }
+.panel h2 { margin-bottom: 12px; font-size: 1rem; }
+
+.navigation {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto 32px;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.navigation > button,
+.days button {
+  min-height: 34px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.navigation > button { display: grid; place-items: center; }
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+
+.days span { color: var(--color-text-muted); font-size: 0.75rem; }
+.days button { padding: 0; font-size: 0.875rem; }
+.days button:hover { background: var(--color-chip); }
+.days button[aria-current="date"] { border-color: var(--color-primary); }
+.days button[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-action-text);
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.actions button {
+  width: auto;
+  min-height: 36px;
+  padding-inline: 14px;
+}

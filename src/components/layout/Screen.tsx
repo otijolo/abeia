@@ -7,6 +7,7 @@ interface Props {
   children: ReactNode
   /** Título do cabeçalho; omitido = cabeçalho com a marca (tela de início) */
   title?: string
+  titleBadge?: ReactNode
   /** Mostra o avatar no cabeçalho */
   avatar?: boolean
   settings?: boolean
@@ -25,11 +26,11 @@ interface Props {
 }
 
 /** Estrutura padrão das telas autenticadas: cabeçalho + conteúdo rolável + navegação */
-export function Screen({ children, title, avatar = true, settings, backTo, nav, padding = 'list', fullMap = false, contentWidth = 'default', actions, mobileActions }: Props) {
+export function Screen({ children, title, titleBadge, avatar, settings, backTo, nav, padding = 'list', fullMap = false, contentWidth = 'default', actions, mobileActions }: Props) {
   return (
     <div className={[styles.screen, fullMap ? styles.mapScreen : ''].filter(Boolean).join(' ')}>
       <div className={styles.mainArea}>
-        <AppHeader title={title} avatar={avatar} settings={settings} backTo={backTo} actions={actions} />
+        <AppHeader title={title} titleBadge={titleBadge} avatar={avatar ?? Boolean(nav && !fullMap)} settings={settings} backTo={backTo} actions={actions} />
         <main className={`${styles.content} ${styles[padding]} ${styles[contentWidth] || ''}`}>
           <div className={styles.innerContainer}>
             {children}

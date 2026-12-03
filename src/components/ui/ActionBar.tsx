@@ -11,16 +11,17 @@ interface Props {
   /** Mostra "Cancelar", que volta para a tela anterior. */
   cancelar?: boolean
   desabilitado?: boolean
+  className?: string
 }
 
 /**
  * Barra de ações em uma linha: destrutiva à esquerda, secundárias e principal à direita.
  * No celular os botões empilham com a ação principal em cima.
  */
-export function ActionBar({ children, inicio, cancelar, desabilitado }: Props) {
+export function ActionBar({ children, inicio, cancelar, desabilitado, className }: Props) {
   const navigate = useNavigate()
   return (
-    <div className={styles.bar}>
+    <div className={[styles.bar, className].filter(Boolean).join(' ')}>
       {inicio && <div className={styles.inicio}>{inicio}</div>}
       <div className={styles.fim}>
         {cancelar && (

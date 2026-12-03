@@ -5,6 +5,7 @@ import { ActionBar } from '../../components/ui/ActionBar'
 import { Button } from '../../components/ui/Button'
 import { AlertBanner } from '../../components/ui/AlertBanner'
 import { SelectField, TextArea, TextField } from '../../components/ui/Field'
+import { DateField } from '../../components/ui/DateField'
 import { opcoes } from '../../data/mock'
 import { listarColmeias } from '../../services/colmeiaService'
 import { listarApiarios } from '../../services/apiarioService'
@@ -131,9 +132,7 @@ export function ProducaoForm() {
     return (
       <Screen title={tituloTela} avatar={false}>
         <AlertBanner variant="error">{erro}</AlertBanner>
-        <div style={{ marginTop: 16 }}>
-          <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
-        </div>
+        <Button className="retry-action" onClick={() => window.location.reload()}>Tentar novamente</Button>
       </Screen>
     )
   }
@@ -153,11 +152,10 @@ export function ProducaoForm() {
               </AlertBanner>
             )}
 
-            <TextField
+            <DateField
               label="Data da colheita"
-              type="date"
               value={data}
-              onChange={(e) => setData(e.target.value)}
+              onChange={setData}
               required
             />
 
@@ -165,7 +163,7 @@ export function ProducaoForm() {
               label="Colmeia de origem"
               options={opcoesColmeia}
               value={colmeiaId}
-              onChange={(e) => setColmeiaId(e.target.value)}
+              onChange={setColmeiaId}
               placeholder="Selecione a colmeia..."
               required
             />
@@ -183,7 +181,7 @@ export function ProducaoForm() {
                 label="Unidade"
                 options={opcoes.unidades}
                 value={unidade}
-                onChange={(e) => setUnidade(e.target.value)}
+                onChange={setUnidade}
               />
             </div>
 

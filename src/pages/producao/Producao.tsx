@@ -106,8 +106,20 @@ export function Producao() {
     }
   }
 
+  const acoesProducao = (
+    <>
+      <Button variant="secondary" to="/relatorios" className={styles.topActionSecondary}>
+        Relatórios
+      </Button>
+      <Button to="/producao/registrar" className={styles.topActionPrimary}>
+        + Registrar Produção
+      </Button>
+    </>
+  )
+
   return (
-    <Screen title="Produção" nav="producao">
+    <Screen title="Produção" nav="producao"
+      mobileActions={<div className={styles.bottomActions}>{acoesProducao}</div>}>
       {/* Barra Superior com Filtros e Ações Padronizadas */}
       <div className={styles.topBar}>
         <div className={styles.filters}>
@@ -131,14 +143,7 @@ export function Producao() {
           </Columns>
         </div>
 
-        <div className={styles.topActions}>
-          <Button variant="secondary" to="/relatorios" className={styles.topActionSecondary}>
-            Relatórios
-          </Button>
-          <Button to="/producao/registrar" className={styles.topActionPrimary}>
-            + Registrar Produção
-          </Button>
-        </div>
+        <div className={styles.topActions}>{acoesProducao}</div>
       </div>
 
       {erro && (

@@ -7,7 +7,7 @@
   grid-template-columns: repeat(5, 1fr);
   height: calc(var(--nav-height) + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
-  background: rgba(255, 255, 255, 0.95);
+  background: color-mix(in srgb, var(--color-surface) 95%, transparent);
   backdrop-filter: blur(8px);
   border-top: 1px solid var(--color-border);
 }
@@ -24,7 +24,7 @@
 }
 
 .item:hover {
-  color: #000;
+  color: var(--color-text);
 }
 
 .icon {
@@ -32,6 +32,8 @@
   place-items: center;
   height: 27px;
 }
+
+.active .icon { color: var(--color-primary); }
 
 .active,
 .active:hover {

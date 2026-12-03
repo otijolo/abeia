@@ -157,9 +157,7 @@ export function Colmeias() {
               <AlertBanner variant="error" title="Erro ao carregar colmeias">
                 {erro}
               </AlertBanner>
-              <div style={{ marginTop: 12 }}>
-                <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
-              </div>
+              <Button className="retry-action" onClick={() => window.location.reload()}>Tentar novamente</Button>
             </div>
           )}
 

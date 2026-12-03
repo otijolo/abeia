@@ -3,7 +3,8 @@ import { Columns, Screen, Stack } from '../../components/layout/Screen'
 import { AlertBanner } from '../../components/ui/AlertBanner'
 import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
-import { SelectField, TextField } from '../../components/ui/Field'
+import { SelectField } from '../../components/ui/Field'
+import { DateField } from '../../components/ui/DateField'
 import { SectionTitle } from '../../components/ui/SectionTitle'
 import { opcoes } from '../../data/mock'
 import { dataNoIntervalo, formatarData } from '../../data/datas'
@@ -110,17 +111,17 @@ export function Relatorios() {
             label="Tipo de relatório"
             options={opcoes.tipoRelatorio}
             value={tipo}
-            onChange={(e) => setTipo(e.target.value)}
+            onChange={setTipo}
           />
           <Columns gap={12}>
-            <TextField label="Data inicial" type="date" value={dataInicial}
-              onChange={(e) => {
-                setDataInicial(e.target.value)
+            <DateField label="Data inicial" value={dataInicial}
+              onChange={(valor) => {
+                setDataInicial(valor)
                 setErroPeriodo('')
               }} optional />
-            <TextField label="Data final" type="date" value={dataFinal}
-              onChange={(e) => {
-                setDataFinal(e.target.value)
+            <DateField label="Data final" value={dataFinal}
+              onChange={(valor) => {
+                setDataFinal(valor)
                 setErroPeriodo('')
               }} optional />
           </Columns>
@@ -129,7 +130,7 @@ export function Relatorios() {
             options={apiarios.map((a) => ({ value: a.id, label: a.nome }))}
             placeholder="Todos os apiários"
             value={apiario}
-            onChange={(e) => setApiario(e.target.value)}
+            onChange={setApiario}
           />
 
           {(erroCarga || erroPeriodo) && <AlertBanner variant="error">{erroCarga || erroPeriodo}</AlertBanner>}

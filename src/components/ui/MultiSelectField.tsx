@@ -55,7 +55,7 @@ export function MultiSelectField({ label, options, value, onChange, disabled }: 
           {aberto && !disabled && (
             <div id={listId} className={styles.options} role="group" aria-label={label}>
               {options.map((option) => (
-                <Checkbox key={option} label={option} checked={value.includes(option)}
+                <Checkbox role="checkbox" key={option} label={option} checked={value.includes(option)}
                   className={styles.option}
                   onChange={(event) => onChange(event.target.checked
                     ? [...value, option] : value.filter((item) => item !== option))} />

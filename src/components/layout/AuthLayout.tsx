@@ -1,5 +1,5 @@
 import type { FormEvent, ReactNode } from 'react'
-import { StackedLogo } from '../brand/Brand'
+import { BrandWithBee } from '../brand/Brand'
 import styles from './AuthLayout.module.css'
 
 interface Props {
@@ -16,7 +16,7 @@ interface Props {
 export function AuthLayout({ title, subtitle, onSubmit, children, actions }: Props) {
   return (
     <main className={styles.screen}>
-      <StackedLogo />
+      <BrandWithBee />
       <form className={styles.form} onSubmit={onSubmit}>
         <hgroup className={styles.heading}>
           <h1>{title}</h1>

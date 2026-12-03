@@ -21,6 +21,26 @@ export function dentroDoPeriodo(valor: string, periodo: string, hoje = new Date(
   return data >= inicio && data <= fim
 }
 
+/** Compara duas janelas consecutivas de 30 dias, incluindo hoje. */
+export function tendenciaDaProducao(producoes: Producao[], hoje = new Date()) {
+  const fim = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + 1)
+  const inicio = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - 29)
+  const anterior = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - 59)
+  let atualKg = 0
+  let anteriorKg = 0
+
+  for (const producao of producoes) {
+    const data = dataDaProducao(producao.data)
+    if (!data || data < anterior || data >= fim) continue
+    if (data >= inicio) atualKg += quantidadeEmKg(producao)
+    else anteriorKg += quantidadeEmKg(producao)
+  }
+
+  if (atualKg === 0 && anteriorKg === 0) return null
+  const diferenca = Math.round((atualKg - anteriorKg) * 1000)
+  return diferenca > 0 ? 'subiu' : diferenca < 0 ? 'caiu' : null
+}
+
 /** Volume em litros permanece separado: não há conversão exata para massa. */
 export function quantidadeEmKg(producao: Producao): number {
   const quantidade = Number(producao.quantidade) || 0

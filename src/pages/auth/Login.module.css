@@ -3,6 +3,34 @@
   text-align: center;
 }
 
+.demo {
+  border: 0;
+  padding: 6px 8px;
+  background: none;
+  color: color-mix(in srgb, var(--color-link) 38%, var(--color-text));
+  font-size: 0.9375rem;
+  opacity: 0.66;
+}
+
+.demo:is(:hover, :focus-visible):not(:disabled) {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.demo:disabled { opacity: 0.45; cursor: wait; }
+
+.accessibility {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 12px;
+  border-radius: 50%;
+  color: var(--color-text);
+}
+
+.accessibility:hover { background: var(--color-chip); }
+
 .separator {
   display: flex;
   align-items: center;

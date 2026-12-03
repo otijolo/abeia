@@ -26,6 +26,22 @@
   position: relative;
 }
 
+/* O link cobre a prévia e fica abaixo dos créditos do Leaflet. */
+.mapFrame:has(.mapLink) {
+  isolation: isolate;
+}
+
+.mapFrame:has(.mapLink) .liveMap {
+  isolation: auto;
+}
+
+.mapLink {
+  position: absolute;
+  inset: 0;
+  z-index: 850;
+  border-radius: var(--radius-lg);
+}
+
 .centerPin {
   position: absolute;
   z-index: 1;

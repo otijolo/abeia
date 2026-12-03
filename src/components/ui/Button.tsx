@@ -16,7 +16,7 @@ export function Button({ variant = 'primary', to, className, children, type = 'b
   const cls = [styles.button, styles[variant], className].filter(Boolean).join(' ')
   if (to) {
     return (
-      <Link to={to} className={cls}>
+      <Link to={to} className={cls} data-som-clique>
         {children}
       </Link>
     )

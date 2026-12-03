@@ -82,7 +82,7 @@ export function HistoricoInspecoes() {
 
   if (carregando) {
     return (
-      <Screen title="Histórico de Inspeções" nav="colmeias">
+      <Screen title="Histórico de Inspeções" nav="colmeias" avatar={false}>
         <Loading variante="lista" rotulo="Carregando histórico de inspeções" />
       </Screen>
     )
@@ -93,7 +93,7 @@ export function HistoricoInspecoes() {
   }
 
   return (
-    <Screen title="Histórico de Inspeções" nav="colmeias">
+    <Screen title="Histórico de Inspeções" nav="colmeias" avatar={false}>
       {erro && (
         <div style={{ marginBottom: 16 }}>
           <AlertBanner variant="error">{erro}</AlertBanner>
@@ -102,23 +102,19 @@ export function HistoricoInspecoes() {
 
       {colmeia && (
         <Stack gap={37}>
-          <ListStack gap={15}>
-            {lista.map(inspecao => (
-              <ListCard
-                key={inspecao.id}
-                to={`/inspecoes/${inspecao.id}`}
-                title={formatarData(inspecao.data)}
-                subtitle={inspecao.resumo}
-                status={inspecao.status}
-              />
-            ))}
-
-            {lista.length === 0 && !erro && (
-              <p style={{ color: 'var(--color-text-muted)', padding: '16px 0' }}>
-                Nenhuma inspeção registrada.
-              </p>
-            )}
-          </ListStack>
+          {lista.length > 0 && (
+            <ListStack gap={15}>
+              {lista.map(inspecao => (
+                <ListCard
+                  key={inspecao.id}
+                  to={`/inspecoes/${inspecao.id}`}
+                  title={formatarData(inspecao.data)}
+                  subtitle={inspecao.resumo}
+                  status={inspecao.status}
+                />
+              ))}
+            </ListStack>
+          )}
 
           <div style={{ padding: '0 10px' }}>
             <Button to={`/colmeias/${colmeia.id}/inspecoes/nova`}>

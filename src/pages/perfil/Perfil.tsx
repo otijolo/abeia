@@ -138,17 +138,18 @@ export function Perfil() {
   }
 
   const ocupado = carregando || salvando || excluindo
+  const nomeExibido = nome || 'Meu perfil'
   return (
     <Screen title="Perfil" avatar={false} settings padding="form" contentWidth="centered">
       <div className={styles.identity}>
         <div className={styles.portrait}>
-          <Avatar size="lg" iniciais={iniciais || 'U'} />
+          <Avatar size="lg" iniciais={iniciais || iniciaisDoNome(nomeExibido)} />
           <img src={beeUrl} alt="" className={styles.bee} />
         </div>
-        <h2>{carregando ? 'Carregando...' : nome || 'Meu perfil'}</h2>
+        <h2>{carregando ? 'Carregando...' : nomeExibido}</h2>
       </div>
       {erro && (
-        <div style={{ marginBottom: 16 }}>
+        <div style={{ marginBottom: falhaCarga ? 0 : 16 }}>
           <AlertBanner variant="error">{erro}</AlertBanner>
         </div>
       )}
@@ -157,7 +158,7 @@ export function Perfil() {
           <AlertBanner variant="success">{sucesso}</AlertBanner>
         </div>
       )}
-      {falhaCarga && <Button onClick={() => setTentativa((valor) => valor + 1)}>Tentar novamente</Button>}
+      {falhaCarga && <Button className="retry-action" onClick={() => setTentativa((valor) => valor + 1)}>Tentar novamente</Button>}
       <form onSubmit={handleSubmit}>
         <fieldset disabled={ocupado || falhaCarga} className={styles.fields}>
           <TextField label="Nome completo" value={nome} onChange={(e) => setNome(e.target.value)}
@@ -169,11 +170,11 @@ export function Perfil() {
             placeholder="(00) 00000-0000"
             onChange={(e) => setTelefone(formatarTelefone(e.target.value))} autoComplete="tel" optional />
         </fieldset>
-        <ActionBar
+        <ActionBar className={styles.actions}
           inicio={
             <>
-              <Button variant="dangerGhost" type="button" onClick={() => void handleSair()} disabled={ocupado}>Sair</Button>
-              {cadastrado && <Button variant="dangerGhost" type="button" disabled={ocupado || falhaCarga}
+              <Button variant="danger" type="button" onClick={() => void handleSair()} disabled={ocupado}>Sair</Button>
+              {cadastrado && <Button variant="danger" type="button" disabled={ocupado || falhaCarga}
                 onClick={() => setConfirmandoExclusao(true)}>Excluir dados</Button>}
             </>
           }

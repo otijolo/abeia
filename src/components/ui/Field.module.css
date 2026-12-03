@@ -67,7 +67,7 @@
 }
 
 .control:disabled {
-  background: #f1f1ef;
+  background: var(--color-chip);
   color: var(--color-text-muted);
   cursor: not-allowed;
   opacity: 0.8;
@@ -134,40 +134,6 @@
   resize: vertical;
   min-height: 72px;
   line-height: 1.4;
-}
-
-.selectWrap {
-  position: relative;
-  width: 100%;
-}
-
-.select {
-  appearance: none;
-  padding-right: 40px;
-  cursor: pointer;
-}
-
-.placeholderActive {
-  color: var(--color-placeholder);
-}
-
-.select option {
-  color: var(--color-text);
-  background: var(--color-surface);
-}
-
-.selectIcon {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  color: var(--color-text-muted);
-  transition: transform 0.2s ease;
-}
-
-.selectWrap:focus-within .selectIcon {
-  color: var(--color-text);
 }
 
 /* Erros e mensagens */

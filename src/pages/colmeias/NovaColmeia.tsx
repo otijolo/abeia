@@ -94,6 +94,7 @@ export function NovaColmeia() {
         <Loading variante="form" rotulo="Carregando apiários" />
       ) : apiarios.length === 0 ? (
         <EmptyState
+          icon={null}
           title="Nenhum apiário cadastrado"
           description="Para cadastrar uma colmeia, você precisa ter pelo menos um apiário para vinculá-la."
           action={{

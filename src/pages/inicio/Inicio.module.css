@@ -14,6 +14,8 @@
   color: var(--color-text-muted);
 }
 
+.empty { grid-column: 1 / -1; }
+
 .stats {
   margin-top: 16px;
 }
@@ -25,17 +27,27 @@
   margin-top: 20px;
 }
 
+.trendUp { color: var(--color-success); }
+.trendDown {
+  color: var(--color-danger);
+  transform: scaleY(-1);
+}
+
+.trendUp, .trendDown { display: inline-flex; }
+
 .trend {
+  display: block;
+  width: 9px;
+  height: 21px;
+  background: currentColor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
   animation: subirDescer 0.8s ease-in-out infinite alternate;
 }
 
 @keyframes subirDescer {
   from { transform: translateY(0); }
   to { transform: translateY(-5px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .trend { animation: none; }
 }
 
 @media (min-width: 840px) {

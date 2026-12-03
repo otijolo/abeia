@@ -8,15 +8,15 @@ import { Button } from '../../components/ui/Button'
 import { Checkbox } from '../../components/ui/Checkbox'
 import { ChipGroup } from '../../components/ui/ChipGroup'
 import { AlertBanner } from '../../components/ui/AlertBanner'
-import { Field, TextArea, TextField } from '../../components/ui/Field'
+import { Field, TextArea } from '../../components/ui/Field'
+import { DateField } from '../../components/ui/DateField'
 import { MultiSelectField } from '../../components/ui/MultiSelectField'
 import { Stepper } from '../../components/ui/Stepper'
 
-import { hojeNoCalendario } from '../../data/datas'
+import { formatarData, hojeNoCalendario } from '../../data/datas'
 import { opcoes } from '../../data/mock'
 import { buscarColmeia } from '../../services/colmeiaService'
 import { buscarApiario } from '../../services/apiarioService'
-import { ControlesAcessibilidade } from '../perfil/Acessibilidade'
 import { criarInspecao } from '../../services/inspecaoService'
 
 type Forca = 'fraca' | 'media' | 'forte'
@@ -155,22 +155,29 @@ export function NovaInspecao() {
     }
   }
 
+  const itensRevisao = [
+    ['Data da inspeção', formatarData(data)],
+    ['Força da colônia', forcaOptions.find((opcao) => opcao.value === forca)?.label],
+    ['Qualidade da postura', posturaOptions.find((opcao) => opcao.value === postura)?.label],
+    ['Quadros com abelhas', abelhas],
+    ['Quadros com cria', cria],
+    ['Rainha observada', rainhaObservada ? 'Sim' : 'Não'],
+    ['Nível do problema', nivelOptions.find((opcao) => opcao.value === nivel)?.label],
+    ['Sintomas marcados', sintomas.join(', ') || 'Nenhum sintoma marcado'],
+  ]
+  if (observacoes.trim()) itensRevisao.push(['Observações', observacoes])
+
   return (
     <Screen title="Nova Inspeção" padding="form" contentWidth="full">
       <form onSubmit={handleSubmit}>
         <Stack gap={20}>
           <p><strong>{identificacao || (id ? 'Colmeia ' + id : 'Colmeia não identificada')}</strong></p>
-          <details>
-            <summary>Ajustar leitura e contraste</summary>
-            <div style={{ paddingBlock: 16 }}><ControlesAcessibilidade /></div>
-          </details>
           <div hidden={revisando}>
             <Stack gap={20}>
-              <TextField
+              <DateField
                 label="Data da inspeção"
-                type="date"
                 value={data}
-                onChange={(e) => setData(e.target.value)}
+                onChange={setData}
                 required
                 disabled={salvando}
               />
@@ -257,15 +264,9 @@ export function NovaInspecao() {
             <Stack gap={12}>
               <h2 ref={tituloRevisao} tabIndex={-1}>Revise antes de registrar</h2>
               <dl>
-                <dt>Data da inspeção</dt><dd>{data.split('-').reverse().join('/')}</dd>
-                <dt>Força da colônia</dt><dd>{forcaOptions.find((opcao) => opcao.value === forca)?.label}</dd>
-                <dt>Qualidade da postura</dt><dd>{posturaOptions.find((opcao) => opcao.value === postura)?.label}</dd>
-                <dt>Quadros com abelhas</dt><dd>{abelhas}</dd>
-                <dt>Quadros com cria</dt><dd>{cria}</dd>
-                <dt>Rainha observada</dt><dd>{rainhaObservada ? 'Sim' : 'Não'}</dd>
-                <dt>Nível do problema</dt><dd>{nivelOptions.find((opcao) => opcao.value === nivel)?.label}</dd>
-                <dt>Sintomas marcados</dt><dd>{sintomas.join(', ') || 'Nenhum sintoma marcado'}</dd>
-                {observacoes.trim() && <><dt>Observações</dt><dd>{observacoes}</dd></>}
+                {itensRevisao.map(([rotulo, valor]) => (
+                  <div key={rotulo}><dt>{rotulo}</dt><dd>{valor}</dd></div>
+                ))}
               </dl>
             </Stack>
           )}

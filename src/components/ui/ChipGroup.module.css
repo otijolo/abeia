@@ -38,7 +38,7 @@
 }
 
 .chip:hover {
-  background: #e4e4e4;
+  background: var(--color-surface-pressed);
 }
 
 .chip:active {

@@ -39,6 +39,11 @@
   margin-bottom: 8px;
 }
 
+:global(:root[data-tema="escuro"]) .mapStatus {
+  background: color-mix(in srgb, currentColor 18%, var(--color-card));
+  border: 1px solid currentColor;
+}
+
 @media (min-width: 840px) {
   .viewport { height: 100dvh; }
   .viewport :global(.leaflet-top) { top: 128px; }

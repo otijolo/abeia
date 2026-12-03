@@ -3,10 +3,10 @@ import {
   useState,
   type InputHTMLAttributes,
   type ReactNode,
-  type SelectHTMLAttributes,
   type TextareaHTMLAttributes
 } from 'react'
-import { ChevronDownIcon, EyeIcon, EyeOffIcon } from '../icons'
+import { EyeIcon, EyeOffIcon } from '../icons'
+import { SelectMenu, type SelectOption } from './SelectMenu'
 import styles from './Field.module.css'
 
 export interface FieldProps {
@@ -183,72 +183,23 @@ export function TextArea({
   )
 }
 
-export type SelectFieldProps = SelectHTMLAttributes<HTMLSelectElement> & {
-  label: string
-  options: (string | { value: string; label: string })[]
+export type SelectFieldProps = Omit<FieldProps, 'children'> & {
+  options: (string | SelectOption)[]
   placeholder?: string
-  helperText?: ReactNode
-  error?: ReactNode
-  optional?: boolean
+  value: string
+  onChange: (value: string) => void
+  disabled?: boolean
 }
 
 export function SelectField({
-  label,
-  options,
-  placeholder = 'Selecione...',
-  className,
-  helperText,
-  error,
-  required,
-  optional,
-  value,
-  ...select
+  options, placeholder = 'Selecione...', value, onChange, disabled, ...field
 }: SelectFieldProps) {
-  const isPlaceholderSelected = value === '' || value === undefined
-
   return (
-    <Field
-      label={label}
-      className={className}
-      helperText={helperText}
-      error={error}
-      required={required}
-      optional={optional}
-    >
+    <Field {...field}>
       {(id) => (
-        <div className={styles.selectWrap}>
-          <select
-            id={id}
-            value={value}
-            required={required}
-            aria-invalid={Boolean(error)}
-            className={[
-              styles.control,
-              styles.select,
-              isPlaceholderSelected ? styles.placeholderActive : '',
-              error ? styles.controlError : ''
-            ]
-              .filter(Boolean)
-              .join(' ')}
-            {...select}
-          >
-            {placeholder && (
-              <option value="" disabled={required}>
-                {placeholder}
-              </option>
-            )}
-            {options.map((o) => {
-              const val = typeof o === 'string' ? o : o.value
-              const text = typeof o === 'string' ? o : o.label
-              return (
-                <option key={val} value={val}>
-                  {text}
-                </option>
-              )
-            })}
-          </select>
-          <ChevronDownIcon size={16} className={styles.selectIcon} />
-        </div>
+        <SelectMenu id={id} label={field.label} value={value} onChange={onChange}
+          options={options.map((item) => typeof item === 'string' ? { value: item, label: item } : item)}
+          placeholder={placeholder} required={field.required} disabled={disabled} invalid={Boolean(field.error)} />
       )}
     </Field>
   )

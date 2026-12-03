@@ -31,6 +31,12 @@
   text-overflow: ellipsis;
 }
 
+.note {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
 .chevron {
   color: var(--color-text-muted);
   flex-shrink: 0;
@@ -48,11 +54,6 @@
 
 .item:is(:hover, :focus-visible, :active) .status {
   transform: translateX(24px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .chevron,
-  .status { transition: none; }
 }
 
 .stack {

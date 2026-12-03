@@ -21,6 +21,22 @@ function Svg({ size = 24, children, ...props }: IconProps) {
   )
 }
 
+export const ProfileIcon = (p: IconProps) => (
+  <Svg strokeWidth={2.35} {...p}>
+    <circle cx="12" cy="12" r="10" />
+    <circle cx="12" cy="9" r="3" />
+    <path d="M5.7 19.5a6.8 6.8 0 0 1 12.6 0" />
+  </Svg>
+)
+
+export const AccessibilityIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="10" />
+    <circle cx="12" cy="7" r="1.4" fill="currentColor" stroke="none" />
+    <path d="m7.4 10.3 4.6 1 4.6-1M12 11.3v3.3m0 0-2.6 3.1m2.6-3.1 2.6 3.1" />
+  </Svg>
+)
+
 export const SettingsIcon = (p: IconProps) => (
   <Svg strokeWidth={2.35} {...p}>
     <circle cx="12" cy="12" r="3" />

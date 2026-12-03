@@ -1,6 +1,11 @@
 import { ApiError, apiFetch } from './api'
 import type { Alerta, AlertaEstado } from '../data/types'
 
+/** A API e a demonstração usam auto-{colmeiaId} para alertas de inspeção. */
+export function origemDoAlerta({ id }: Pick<Alerta, 'id'>) {
+  return id.startsWith('auto-') ? 'Gerado pela inspeção' : 'Registrado manualmente'
+}
+
 type NovoAlerta = Omit<Alerta, 'id' | 'estado'> &
   Partial<Pick<Alerta, 'estado'>>
 

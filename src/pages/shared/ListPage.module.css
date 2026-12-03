@@ -12,6 +12,8 @@
   gap: 12px;
 }
 
+.alertFilters { width: min(100%, 440px); }
+
 .topActions {
   display: none;
 }
@@ -22,6 +24,14 @@
 
 .cta {
   padding: 0 14px;
+}
+
+@media (max-width: 839px) {
+  .alertFilters { align-self: center; }
+  .alertCta { margin-top: 28px; }
+  .results:has(> :empty + .cta) { margin-top: 20px; }
+  .results > :empty:has(+ .cta) { display: none; }
+  .results > :empty + .cta { margin-top: 0; }
 }
 
 .mapLink {
