@@ -3,7 +3,10 @@ import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router-dom'
 import { registerSW } from 'virtual:pwa-register'
 import { router } from './routes'
+import { aplicarPreferencias, lerPreferencias } from './services/acessibilidade'
 import './styles/global.css'
+
+aplicarPreferencias(lerPreferencias())
 
 let atualizacaoPendente = false
 

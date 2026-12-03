@@ -1,7 +1,7 @@
 .link {
   display: inline-block;
   padding: 6px 8px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--color-link);
 }
 

@@ -25,13 +25,13 @@
 }
 
 .heading h1 {
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 700;
 }
 
 .heading p {
   margin-top: 6px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 

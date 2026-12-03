@@ -150,7 +150,7 @@
   flex: 1 1 auto;
   height: 40px;
   padding: 0 16px;
-  font-size: 14px;
+  font-size: 0.875rem;
   white-space: nowrap;
 }
 @media (min-width: 840px) {

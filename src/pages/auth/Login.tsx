@@ -99,6 +99,9 @@ export function Login() {
           <div className={styles.recovery}>
             <TextLink to="/recuperar-senha">Esqueci minha senha</TextLink>
           </div>
+          <div className={styles.recovery}>
+            <TextLink to="/login/acessibilidade">Acessibilidade</TextLink>
+          </div>
           <div className={styles.separator}>ou</div>
           <Button variant="secondary" to="/cadastro">
             Criar conta

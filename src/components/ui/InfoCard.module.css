@@ -7,22 +7,22 @@
 }
 
 .title {
-  font-size: 14.5px;
+  font-size: 0.90625rem;
   font-weight: 600;
 }
 
 .line {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
 .positive {
-  font-size: 14.5px;
+  font-size: 0.90625rem;
   font-weight: 600;
   color: var(--status-normal-fg);
 }
 
 .body {
-  font-size: 14.5px;
+  font-size: 0.90625rem;
   line-height: 1.15;
 }

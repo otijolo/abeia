@@ -178,6 +178,7 @@ export function Perfil() {
             </>
           }
         >
+          <Button variant="secondary" to="/configuracoes/acessibilidade">Acessibilidade</Button>
           <Button variant="secondary" to="/perfil/senha">Alterar senha</Button>
           <Button type="submit" disabled={ocupado || falhaCarga}>
             {salvando ? 'Salvando...' : cadastrado ? 'Salvar alterações' : 'Criar perfil'}
