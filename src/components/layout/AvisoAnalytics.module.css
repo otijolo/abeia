@@ -1,0 +1,22 @@
+.aviso {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font-size: 0.875rem;
+}
+
+.botoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.botoes button {
+  min-height: 40px;
+  padding-inline: 8px;
+  font-size: 0.875rem;
+}

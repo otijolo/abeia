@@ -1,0 +1,19 @@
+.relatorio-impresso { display: none; }
+
+@media print {
+  /* Só troca a tela pelo relatório quando há um relatório gerado. */
+  body:has(> .relatorio-impresso) > *:not(.relatorio-impresso) { display: none !important; }
+  html:has(.relatorio-impresso),
+  body:has(> .relatorio-impresso) {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  .relatorio-impresso { display: block; padding: 8mm; color: #000; font-size: 11pt; }
+  .relatorio-impresso h1 { font-size: 16pt; margin-bottom: 4mm; }
+  .relatorio-impresso h2 { font-size: 13pt; margin: 6mm 0 2mm; }
+  .relatorio-impresso table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  .relatorio-impresso th,
+  .relatorio-impresso td { border: 1px solid #999; padding: 1.5mm 2mm; text-align: left; overflow-wrap: anywhere; }
+  .relatorio-impresso tr { break-inside: avoid; }
+}

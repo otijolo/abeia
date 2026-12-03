@@ -3,6 +3,7 @@ import { Screen, Stack } from '../../components/layout/Screen'
 import { Button } from '../../components/ui/Button'
 import { Checkbox } from '../../components/ui/Checkbox'
 import { SelectField } from '../../components/ui/Field'
+import { TextLink } from '../../components/ui/TextLink'
 import { StatusBadge } from '../../components/ui/StatusBadge'
 import { lerPreferencias, padrao, paletasDaltonismo, salvarPreferencias, type Preferencias } from '../../services/acessibilidade'
 import { eventoConfiguracoes, lerConfiguracoes, salvarConfiguracoes } from '../../services/configuracoes'
@@ -147,6 +148,12 @@ export function Acessibilidade({ antesDoLogin = false }: { antesDoLogin?: boolea
             <p>Dois sintomas foram registrados na última inspeção.</p>
           </Stack>
         </section>
+        {!antesDoLogin && (
+          <div>
+            <TextLink to="/termos">Termos de Uso</TextLink>
+            <TextLink to="/privacidade">Política de Privacidade</TextLink>
+          </div>
+        )}
       </Stack>
     </Screen>
   )

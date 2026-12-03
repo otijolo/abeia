@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ChangeEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth'
+import { Link, useNavigate } from 'react-router-dom'
+import { createUserWithEmailAndPassword, sendEmailVerification, updateProfile } from 'firebase/auth'
 import { auth } from '../../services/firebase'
 import { criarPerfil } from '../../services/perfilService'
 import { AuthLayout } from '../../components/layout/AuthLayout'
@@ -8,6 +8,7 @@ import { Button } from '../../components/ui/Button'
 import { AlertBanner } from '../../components/ui/AlertBanner'
 import { TextField } from '../../components/ui/Field'
 import { TextLink } from '../../components/ui/TextLink'
+import styles from './Cadastro.module.css'
 
 export function Cadastro() {
   const navigate = useNavigate()
@@ -15,6 +16,7 @@ export function Cadastro() {
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
   const [confirmaSenha, setConfirmaSenha] = useState('')
+  const [aceite, setAceite] = useState(false)
   const [erro, setErro] = useState('')
   const [carregando, setCarregando] = useState(false)
 
@@ -32,6 +34,11 @@ export function Cadastro() {
       return
     }
 
+    if (!aceite) {
+      setErro('Para criar a conta, aceite os Termos de Uso e a Política de Privacidade.')
+      return
+    }
+
     try {
       setCarregando(true)
 
@@ -44,6 +51,9 @@ export function Cadastro() {
 
       sessionStorage.removeItem('abeia_modo_demo')
       const usuario = credencial.user
+
+      // Se o envio falhar, a conta continua criada; dá para reenviar pelo aviso do início.
+      void sendEmailVerification(usuario).catch((err) => console.warn('E-mail de verificação não enviado:', err))
 
       // 2. Atualiza o perfil no Firebase Auth com o nome
       await updateProfile(usuario, { displayName: nome.trim() })
@@ -158,6 +168,21 @@ export function Cadastro() {
         }
         required
       />
+
+      {/* Os textos abrem em outra aba para não perder o que já foi digitado. */}
+      <div className={styles.aceite}>
+        <input
+          id="aceite-termos"
+          type="checkbox"
+          checked={aceite}
+          onChange={(e: ChangeEvent<HTMLInputElement>) => setAceite(e.target.checked)}
+          required
+        />
+        <label htmlFor="aceite-termos">
+          Li e aceito os <Link to="/termos" target="_blank" rel="noopener">Termos de Uso</Link> e a{' '}
+          <Link to="/privacidade" target="_blank" rel="noopener">Política de Privacidade</Link>.
+        </label>
+      </div>
     </AuthLayout>
   )
 }

@@ -10,7 +10,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
   // A PWA pode reabrir diretamente na última rota, sem passar por '/'.
   const [abertura, setAbertura] = useState(() => pathname !== '/' && window.matchMedia('(max-width: 839px)').matches)
   const concluirAbertura = useCallback(() => setAbertura(false), [])
-  const autenticacao = ['/', '/login', '/cadastro', '/recuperar-senha', '/login/acessibilidade'].includes(pathname)
+  const autenticacao = ['/', '/login', '/cadastro', '/recuperar-senha', '/login/acessibilidade', '/privacidade', '/termos'].includes(pathname)
   if (abertura) return <Splash onComplete={concluirAbertura} />
   return (
     <div className={styles.frame}>

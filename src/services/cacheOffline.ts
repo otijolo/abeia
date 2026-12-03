@@ -87,6 +87,14 @@ function ehItem(valor: unknown): valor is Item {
   return typeof valor === 'object' && valor !== null && typeof (valor as Item).id === 'string'
 }
 
+/** O servidor apaga junto os registros da colmeia; a cópia do aparelho acompanha. */
+function removerRegistrosDaColmeia(espelho: Espelho, colmeiaId: string) {
+  for (const nome of ['inspecoes', 'producoes', 'alertas']) {
+    const itens = espelho.colecoes[nome] ?? {}
+    for (const item of Object.values(itens)) if (item.colmeiaId === colmeiaId) delete itens[item.id]
+  }
+}
+
 /** Aplica uma gravação (feita ou pendente) sobre o espelho. */
 function aplicar(espelho: Espelho, gravacao: GravacaoPendente, resposta?: unknown) {
   const consulta = interpretarEndpoint(gravacao.endpoint)
@@ -112,7 +120,10 @@ function aplicar(espelho: Espelho, gravacao: GravacaoPendente, resposta?: unknow
       : { ...corpo, id: gravacao.idTemporario ?? String(corpo.id ?? '') } as Item
     if (novo.id) colecao[novo.id] = novo
   } else if (consulta.tipo === 'item') {
-    if (method === 'DELETE' && !consulta.sufixo) delete colecao[consulta.id]
+    if (method === 'DELETE' && !consulta.sufixo) {
+      delete colecao[consulta.id]
+      if (consulta.colecao === 'colmeias') removerRegistrosDaColmeia(espelho, consulta.id)
+    }
     else if (colecao[consulta.id]) colecao[consulta.id] = { ...colecao[consulta.id], ...corpo, id: consulta.id }
   }
 }
