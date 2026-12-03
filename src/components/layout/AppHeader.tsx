@@ -1,7 +1,9 @@
+import type { ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { DesignIcon } from '../ui/DesignIcon'
 import { Wordmark } from '../brand/Brand'
 import { ChevronLeftIcon } from '../icons'
+import { SettingsLink } from './SettingsLink'
 import styles from './AppHeader.module.css'
 
 interface Props {
@@ -9,11 +11,14 @@ interface Props {
   title?: string
   /** Mostra o avatar do usuário à direita (padrão: true) */
   avatar?: boolean
+  settings?: boolean
   /** Rota de retorno; por padrão volta no histórico */
   backTo?: string
+  /** Botões de ação mostrados à direita do título (desktop) */
+  actions?: ReactNode
 }
 
-export function AppHeader({ title, avatar = true, backTo }: Props) {
+export function AppHeader({ title, avatar = true, settings = avatar, backTo, actions }: Props) {
   const navigate = useNavigate()
   const goBack = () => {
     if (backTo) navigate(backTo)
@@ -31,7 +36,9 @@ export function AppHeader({ title, avatar = true, backTo }: Props) {
             </button>
             <h1 className={styles.title}>{title}</h1>
           </div>
-        ) : (
+        ) : null}
+        {title && actions ? <div className={styles.actions}>{actions}</div> : null}
+        {title ? null : (
           <div className={styles.brandWrapper}>
             <div className={styles.brandMobile}>
               <Wordmark width={79} />
@@ -41,11 +48,14 @@ export function AppHeader({ title, avatar = true, backTo }: Props) {
             </div>
           </div>
         )}
-        {avatar && (
+        {(avatar || settings) && (
           <div className={styles.avatar}>
-            <Link to="/perfil" aria-label="Abrir perfil" className={styles.avatarLink}>
-              <DesignIcon name="perfil" />
-            </Link>
+            {settings && <SettingsLink />}
+            {avatar && (
+              <Link to="/perfil" aria-label="Abrir perfil" className={styles.avatarLink}>
+                <DesignIcon name="perfil" />
+              </Link>
+            )}
           </div>
         )}
       </div>

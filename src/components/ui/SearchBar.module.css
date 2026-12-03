@@ -27,7 +27,7 @@
   border: 0;
   outline: none;
   background: transparent;
-  font-size: 14.5px;
+  font-size: 0.90625rem;
 }
 
 .input::placeholder {

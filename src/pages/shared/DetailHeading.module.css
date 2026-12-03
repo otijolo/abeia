@@ -17,20 +17,20 @@
 }
 
 .title {
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 30px;
 }
 
 .date {
   margin-top: 6px;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
 @media (min-width: 840px) {
   .title {
-    font-size: 26px;
+    font-size: 1.625rem;
     line-height: 32px;
   }
 }

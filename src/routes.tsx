@@ -1,4 +1,4 @@
-import { createBrowserRouter, Outlet, ScrollRestoration } from 'react-router-dom'
+import { createBrowserRouter, Navigate, Outlet, ScrollRestoration } from 'react-router-dom'
 import { AppFrame } from './components/layout/AppFrame'
 import { RootErrorBoundary } from './pages/RootErrorBoundary'
 import { AlertaDetalhes } from './pages/alertas/AlertaDetalhes'
@@ -24,6 +24,7 @@ import { NovaInspecao } from './pages/colmeias/NovaInspecao'
 import { Inicio } from './pages/inicio/Inicio'
 import { NotFound } from './pages/NotFound'
 import { AlterarSenha } from './pages/perfil/AlterarSenha'
+import { Acessibilidade } from './pages/perfil/Acessibilidade'
 import { Perfil } from './pages/perfil/Perfil'
 import { Producao } from './pages/producao/Producao'
 import { RegistrarProducao } from './pages/producao/RegistrarProducao'
@@ -83,6 +84,9 @@ export const router = createBrowserRouter([
       { path: '/relatorios', element: <Relatorios /> },
 
       // Perfil
+      { path: '/configuracoes', element: <Acessibilidade /> },
+      { path: '/configuracoes/acessibilidade', element: <Navigate to="/configuracoes" replace /> },
+      { path: '/login/acessibilidade', element: <Acessibilidade antesDoLogin /> },
       { path: '/perfil', element: <Perfil /> },
       { path: '/perfil/senha', element: <AlterarSenha /> },
 

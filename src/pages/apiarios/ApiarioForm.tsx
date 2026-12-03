@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useState, type FormEvent } from 'react'
 import { Columns, Stack } from '../../components/layout/Screen'
+import { ActionBar } from '../../components/ui/ActionBar'
 import { Button } from '../../components/ui/Button'
 import { Checkbox } from '../../components/ui/Checkbox'
 import { AlertBanner } from '../../components/ui/AlertBanner'
@@ -9,6 +10,7 @@ import { LocateIcon, MapPinIcon } from '../../components/icons'
 import { opcoes } from '../../data/mock'
 import { opcoesEstados, municipiosDaUf } from '../../data/estados'
 import type { Apiario } from '../../data/types'
+import { Spinner } from '../../components/ui/Loading'
 
 const MapaLocalizacao = lazy(() => import('./MapaLocalizacao'))
 
@@ -168,7 +170,7 @@ export function ApiarioForm({
 
         <Field label="Localização no mapa" optional>
           {() => (
-            <Suspense fallback={<div className={mapStyles.map} role="status">Carregando mapa…</div>}>
+            <Suspense fallback={<div className={mapStyles.map}><Spinner rotulo="Carregando mapa" /></div>}>
               <MapaLocalizacao
                 uf={uf}
                 cidade={cidade}
@@ -266,11 +268,11 @@ export function ApiarioForm({
           optional
         />
 
-        <div style={{ marginTop: 12 }}>
+        <ActionBar cancelar>
           <Button type="submit" disabled={desabilitado}>
             {submitLabel}
           </Button>
-        </div>
+        </ActionBar>
       </Stack>
     </form>
   )

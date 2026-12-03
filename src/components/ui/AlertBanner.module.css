@@ -4,7 +4,7 @@
   gap: 12px;
   padding: 12px 14px;
   border-radius: var(--radius-sm);
-  font-size: 13.5px;
+  font-size: 0.84375rem;
   line-height: 1.4;
   border: 1px solid transparent;
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -40,7 +40,7 @@
 
 .title {
   font-weight: 700;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .message {
@@ -53,7 +53,7 @@
   border: 1px solid currentColor;
   border-radius: var(--radius-full);
   background: transparent;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;

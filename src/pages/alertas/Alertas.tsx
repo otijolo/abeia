@@ -7,6 +7,7 @@ import { ListCard, ListStack } from '../../components/ui/ListCard'
 import { listarAlertas } from '../../services/alertaService'
 import type { Alerta, AlertaEstado } from '../../data/types'
 import styles from '../shared/ListPage.module.css'
+import { Loading } from '../../components/ui/Loading'
 
 const abas: { value: AlertaEstado; label: string }[] = [
   { value: 'ativo', label: 'Ativos' },
@@ -79,9 +80,7 @@ export function Alertas() {
       <div style={{ marginTop: 26 }}>
         <ListStack gap={15}>
           {carregando && (
-            <p style={{ textAlign: 'center', color: 'var(--color-text-muted)', padding: '24px 0' }}>
-              Carregando alertas...
-            </p>
+            <Loading variante="lista" rotulo="Carregando alertas" />
           )}
 
           {!carregando && erro && (

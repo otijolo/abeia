@@ -29,14 +29,14 @@
 }
 
 .cardTitle {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--color-text);
   margin: 0;
 }
 
 .bodyText {
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--color-text);
   margin: 0;
@@ -53,7 +53,7 @@
   background: var(--color-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
@@ -86,7 +86,7 @@
 .situation {
   margin: -10px 0 0;
   color: var(--color-text-muted);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .secondaryActions {

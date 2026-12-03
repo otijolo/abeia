@@ -1,5 +1,17 @@
 {
   "projects": {
     "default": "abeia-cc22d"
+  },
+  "targets": {
+    "abeia-cc22d": {
+      "hosting": {
+        "original": [
+          "abeia-cc22d"
+        ],
+        "curto": [
+          "abeia"
+        ]
+      }
+    }
   }
 }

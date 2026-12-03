@@ -3,11 +3,11 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 54px;
-  padding: 0 16px;
+  min-height: 54px;
+  padding: 8px 16px;
   border: 1px solid transparent;
   border-radius: var(--radius-full);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1;
   text-align: center;
@@ -60,4 +60,15 @@
 .danger:hover,
 .danger:active {
   background: var(--color-danger-hover);
+}
+
+/* Destrutivo discreto: usado em barras de ação para não competir com a ação principal. */
+.dangerGhost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-danger);
+}
+.dangerGhost:hover,
+.dangerGhost:active {
+  background: rgba(220, 38, 38, 0.08);
 }

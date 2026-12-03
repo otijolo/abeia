@@ -16,10 +16,13 @@ public class InspecaoService {
 
     private final InspecaoRepository inspecaoRepository;
     private final ColmeiaRepository colmeiaRepository;
+    private final AlertaInteligenteService alertaInteligenteService;
 
-    public InspecaoService(InspecaoRepository inspecaoRepository, ColmeiaRepository colmeiaRepository) {
+    public InspecaoService(InspecaoRepository inspecaoRepository, ColmeiaRepository colmeiaRepository,
+                           AlertaInteligenteService alertaInteligenteService) {
         this.inspecaoRepository = inspecaoRepository;
         this.colmeiaRepository = colmeiaRepository;
+        this.alertaInteligenteService = alertaInteligenteService;
     }
 
     public List<Inspecao> listarTodas() {
@@ -57,6 +60,9 @@ public class InspecaoService {
                 else salva.getPragas().forEach(detalhes::add);
                 colmeia.setUltimaInspecao(resumo);
                 colmeiaRepository.salvar(colmeia);
+
+                // Alerta inteligente: abre ou resolve o alerta da colmeia conforme a inspeção.
+                alertaInteligenteService.avaliarInspecao(salva, colmeia);
             });
         }
 

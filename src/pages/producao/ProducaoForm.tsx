@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Screen, Stack } from '../../components/layout/Screen'
+import { ActionBar } from '../../components/ui/ActionBar'
 import { Button } from '../../components/ui/Button'
 import { AlertBanner } from '../../components/ui/AlertBanner'
 import { SelectField, TextArea, TextField } from '../../components/ui/Field'
@@ -13,6 +14,7 @@ import { dataDaProducao } from '../../data/producao'
 import { dataParaCalendario, formatarData, hojeNoCalendario } from '../../data/datas'
 import { NotFound } from '../NotFound'
 import styles from './RegistrarProducao.module.css'
+import { Loading } from '../../components/ui/Loading'
 
 /** Formulário compartilhado pelo registro e edição de colheitas. */
 export function ProducaoForm() {
@@ -120,9 +122,7 @@ export function ProducaoForm() {
   if (carregando) {
     return (
       <Screen title={tituloTela} avatar={false}>
-        <p style={{ textAlign: 'center', color: 'var(--color-text-muted)', padding: '32px 0' }}>
-          Carregando dados...
-        </p>
+        <Loading variante="form" rotulo="Carregando dados" />
       </Screen>
     )
   }
@@ -196,11 +196,11 @@ export function ProducaoForm() {
             />
           </fieldset>
 
-          <div style={{ marginTop: 16 }}>
+          <ActionBar cancelar>
             <Button type="submit" disabled={salvando || colmeias.length === 0}>
               {salvando ? 'Salvando...' : id ? 'Salvar alterações' : 'Registrar colheita'}
             </Button>
-          </div>
+          </ActionBar>
         </Stack>
       </form>
     </Screen>

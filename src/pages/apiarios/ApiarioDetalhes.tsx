@@ -16,6 +16,7 @@ import type { Apiario, Colmeia } from '../../data/types'
 import { NotFound } from '../NotFound'
 import { DetailHeading } from '../shared/DetailHeading'
 import styles from './ApiarioDetalhes.module.css'
+import { Loading } from '../../components/ui/Loading'
 
 /** 7 - Tela de Detalhes do Apiário */
 export function ApiarioDetalhes() {
@@ -103,9 +104,7 @@ export function ApiarioDetalhes() {
   if (carregando) {
     return (
       <Screen title="Detalhes do Apiário">
-        <p style={{ color: 'var(--color-text-muted)', padding: '20px 0' }}>
-          Carregando dados do apiário...
-        </p>
+        <Loading variante="detalhe" rotulo="Carregando dados do apiário" />
       </Screen>
     )
   }
@@ -132,7 +131,42 @@ export function ApiarioDetalhes() {
   ).length
 
   return (
-    <Screen title="Detalhes do Apiário" backTo="/apiarios">
+    <Screen
+      mobileActions={
+          <div className={styles.actionPanel}>
+            <div className={styles.actionList}>
+              <Button to={`/colmeias/nova?apiarioId=${apiario.id}`}>
+                + Adicionar Colmeia
+              </Button>
+
+              <Button
+                variant="secondary"
+                to={`/apiarios/${apiario.id}/editar`}
+              >
+                Editar Apiário
+              </Button>
+
+              <div className={styles.actionDivider} />
+
+              <Button
+                variant="danger"
+                onClick={() => setConfirmando(true)}
+                disabled={excluindo}
+              >
+                Excluir Apiário
+              </Button>
+            </div>
+          </div>
+      }
+      actions={
+        <>
+          <Button variant="dangerGhost" onClick={() => setConfirmando(true)} disabled={excluindo}>
+          Excluir
+          </Button>
+          <Button variant="secondary" to={`/apiarios/${apiario.id}/editar`}>Editar</Button>
+          <Button to={`/colmeias/nova?apiarioId=${apiario.id}`}>+ Adicionar colmeia</Button>
+        </>
+      } title="Detalhes do Apiário" backTo="/apiarios">
       <div className={styles.layout}>
         {/* Coluna Principal: Informações e Lista de Colmeias */}
         <div className={styles.mainCol}>
@@ -219,7 +253,6 @@ export function ApiarioDetalhes() {
           </Stack>
         </div>
 
-        {/* Mapa e ações após as informações do apiário */}
         <aside className={styles.sideCol}>
           {/* Mapa de Localização */}
           <div style={{ borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
@@ -227,31 +260,6 @@ export function ApiarioDetalhes() {
           </div>
 
           {/* Painel de Gestão */}
-          <div className={styles.actionPanel}>
-            <div className={styles.actionList}>
-              <Button to={`/colmeias/nova?apiarioId=${apiario.id}`}>
-                + Adicionar Colmeia
-              </Button>
-
-              <Button
-                variant="secondary"
-                to={`/apiarios/${apiario.id}/editar`}
-              >
-                Editar Apiário
-              </Button>
-
-              <div className={styles.actionDivider} />
-
-              <Button
-                variant="danger"
-                onClick={() => setConfirmando(true)}
-                disabled={excluindo}
-              >
-                Excluir Apiário
-              </Button>
-            </div>
-          </div>
-
         </aside>
       </div>
 

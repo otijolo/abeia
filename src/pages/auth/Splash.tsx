@@ -18,14 +18,17 @@ function Hexagon({ className }: { className: string }) {
 /** 0 - Tela de Título: logo + loader de hexágonos, depois segue para o cadastro ou início */
 export function Splash({ onComplete }: { onComplete?: () => void } = {}) {
   const navigate = useNavigate()
-  const [estagio, setEstagio] = useState('joined')
+  const reduzirMovimento = document.documentElement.hasAttribute('data-reduzir-movimento') ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const [estagio, setEstagio] = useState(reduzirMovimento ? 'honeycomb' : 'joined')
 
   useEffect(() => {
+    if (reduzirMovimento) return
     // Pausas visíveis entre as formas unidas, separadas e o favo completo.
     const separar = setTimeout(() => setEstagio('spread'), 1000)
     const juntar = setTimeout(() => setEstagio('honeycomb'), 2000)
     return () => { clearTimeout(separar); clearTimeout(juntar) }
-  }, [])
+  }, [reduzirMovimento])
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined
@@ -36,13 +39,13 @@ export function Splash({ onComplete }: { onComplete?: () => void } = {}) {
       timer = setTimeout(() => {
         if (onComplete) onComplete()
         else navigate(destino, { replace: true, viewTransition: !temUsuario })
-      }, SPLASH_DURATION_MS)
+      }, reduzirMovimento ? 0 : SPLASH_DURATION_MS)
     })
     return () => {
       unsubscribe()
       clearTimeout(timer)
     }
-  }, [navigate, onComplete])
+  }, [navigate, onComplete, reduzirMovimento])
 
   const temUsuario = Boolean(auth.currentUser || sessionStorage.getItem('abeia_modo_demo') === '1')
 

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Columns, Stack } from '../../components/layout/Screen'
+import { ActionBar } from '../../components/ui/ActionBar'
 import { Button } from '../../components/ui/Button'
 import { AlertBanner } from '../../components/ui/AlertBanner'
 import { SelectField, TextArea, TextField } from '../../components/ui/Field'
@@ -150,11 +151,11 @@ export function ColmeiaForm({
           optional
         />
 
-        <div style={{ marginTop: 12 }}>
+        <ActionBar cancelar>
           <Button type="submit" disabled={desabilitado}>
             {submitLabel}
           </Button>
-        </div>
+        </ActionBar>
       </Stack>
     </form>
   )

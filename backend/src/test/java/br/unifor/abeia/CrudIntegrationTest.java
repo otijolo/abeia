@@ -234,4 +234,27 @@ class CrudIntegrationTest {
         mvc.perform(get("/api/apiarios/sabia").header("Authorization", "Bearer token-a"))
                 .andExpect(jsonPath("$.totalColmeias").value(1));
     }
+
+    @Test
+    void inspecaoCriticaAbreAlertaEInspecaoNormalResolve() throws Exception {
+        dados.put("usuario-a/apiarios/sabia", fixtureJson.readTree("{\"id\":\"sabia\",\"nome\":\"Sabiá\",\"totalColmeias\":0}"));
+        String resposta = mvc.perform(post("/api/colmeias").header("Authorization", "Bearer token-a")
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"nome\":\"Colmeia A1\",\"apiarioId\":\"sabia\"}"))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        String id = json.readTree(resposta).path("id").asText();
+
+        mvc.perform(post("/api/inspecoes").header("Authorization", "Bearer token-a")
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"colmeiaId\":\"" + id + "\",\"status\":\"critico\",\"data\":\"01/12/2026\",\"pragas\":[\"Varroa\"]}"))
+                .andExpect(status().isCreated());
+        mvc.perform(get("/api/alertas/auto-" + id).header("Authorization", "Bearer token-a"))
+                .andExpect(jsonPath("$.status").value("critico"))
+                .andExpect(jsonPath("$.estado").value("ativo"))
+                .andExpect(jsonPath("$.colmeiaId").value(id));
+
+        mvc.perform(post("/api/inspecoes").header("Authorization", "Bearer token-a")
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"colmeiaId\":\"" + id + "\",\"status\":\"normal\"}"))
+                .andExpect(status().isCreated());
+        mvc.perform(get("/api/alertas/auto-" + id).header("Authorization", "Bearer token-a"))
+                .andExpect(jsonPath("$.estado").value("resolvido"));
+    }
 }

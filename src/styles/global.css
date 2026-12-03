@@ -10,9 +10,9 @@
 
   --color-primary: #f9c502;
   --color-primary-hover: #ddae00;
-  --color-danger: #d64545;
+  --color-danger: #bb3636;
   --color-danger-hover: #bb3535;
-  --color-link: #3973e6;
+  --color-link: #285fc6;
   --color-success: #1f9d55;
   --color-warning: #d98300;
   --color-info: #2563eb;
@@ -20,9 +20,9 @@
   --focus-ring: 0 0 0 3px rgba(249, 197, 2, 0.35);
 
   --color-text: #000000;
-  --color-text-muted: #7f7c70;
+  --color-text-muted: #686558;
   --color-label: #4e4c43;
-  --color-placeholder: #7d7d7d;
+  --color-placeholder: #6b6b6b;
 
   --color-chip: #efefef;
   --color-chip-active: #ffe07d;
@@ -32,11 +32,11 @@
   --color-icon: #000000;
 
   --status-normal-bg: #b4f8b1;
-  --status-normal-fg: #1f9d55;
+  --status-normal-fg: #14532d;
   --status-attention-bg: #f8e9b1;
-  --status-attention-fg: #d98300;
+  --status-attention-fg: #78350f;
   --status-critical-bg: #f8b1c3;
-  --status-critical-fg: #d64545;
+  --status-critical-fg: #881337;
 
   --radius-sm: 12px;
   --radius-md: 12px;
@@ -132,5 +132,53 @@ img {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation-duration: 0s;
+  }
+}
+
+:root[data-texto="grande"] { font-size: 112.5%; }
+:root[data-texto="muito-grande"] { font-size: 125%; }
+
+:root[data-leitura] body {
+  line-height: 1.6;
+  letter-spacing: 0.025em;
+  word-spacing: 0.06em;
+}
+
+:root[data-leitura] :is(p, label, li) { overflow-wrap: anywhere; }
+:root[data-leitura] textarea { line-height: 1.6; }
+
+:root[data-contraste] {
+  --color-bg: #fff;
+  --color-backdrop: #fff;
+  --color-border: #525252;
+  --color-label: #111;
+  --color-text-muted: #242424;
+  --color-placeholder: #3f3f3f;
+  --color-link: #153d99;
+  --focus-ring: 0 0 0 3px #153d99;
+}
+
+:root[data-contraste] :focus-visible { outline-width: 3px; }
+
+:root[data-reduzir-movimento] *,
+:root[data-reduzir-movimento] *::before,
+:root[data-reduzir-movimento] *::after,
+:root[data-reduzir-movimento]::view-transition-group(*),
+:root[data-reduzir-movimento]::view-transition-old(*),
+:root[data-reduzir-movimento]::view-transition-new(*) {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

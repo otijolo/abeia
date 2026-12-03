@@ -17,11 +17,11 @@ export function Stepper({ label, value, onChange, min = 0, max = 99 }: Props) {
         {label}
       </span>
       <div className={styles.stepper} role="group" aria-labelledby={id}>
-        <button type="button" aria-label="Diminuir" onClick={() => onChange(Math.max(min, value - 1))}>
+        <button type="button" aria-label={"Diminuir " + label.toLowerCase()} onClick={() => onChange(Math.max(min, value - 1))}>
           -
         </button>
         <output aria-live="polite">{value}</output>
-        <button type="button" aria-label="Aumentar" onClick={() => onChange(Math.min(max, value + 1))}>
+        <button type="button" aria-label={"Aumentar " + label.toLowerCase()} onClick={() => onChange(Math.min(max, value + 1))}>
           +
         </button>
       </div>
