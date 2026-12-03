@@ -19,7 +19,12 @@ O comando executa o build antes de publicar `dist`. Não publica regras do banco
 Cloud Functions nem o backend Java. A conta Google usada no CLI precisa ter
 permissão de publicação no projeto `abeia-cc22d`.
 
-O endereço do aplicativo é https://abeia-cc22d.web.app. As rotas do aplicativo
+O endereço oficial do aplicativo é https://abeia.web.app. O endereço antigo
+redireciona para o oficial, preservando o caminho da página.
+O destino `curto` publica o app e `original` publica os redirecionamentos.
+A rota `/sw.js` do endereço antigo entrega o service worker de migração.
+
+As rotas do aplicativo
 abrem `index.html`, inclusive quando `/apiarios` ou `/perfil` são acessadas
 diretamente. O layout mobile, manifest e service worker do PWA são mantidos.
 

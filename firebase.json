@@ -2,42 +2,22 @@
   "hosting": [
     {
       "target": "original",
-      "public": "dist",
-      "ignore": [
-        "firebase.json",
-        "**/.*",
-        "**/node_modules/**"
-      ],
-      "predeploy": [
-        "npm run build"
-      ],
-      "rewrites": [
+      "public": "hosting-legacy",
+      "redirects": [
         {
-          "source": "**",
-          "destination": "/index.html"
+          "source": "/",
+          "destination": "https://abeia.web.app/",
+          "type": 301
+        },
+        {
+          "regex": "^/(?P<rota>(?:.{1,4}|.{6,}|[^s].{4}|s[^w].{3}|sw[^.].{2}|sw[.][^j].|sw[.]j[^s]))$",
+          "destination": "https://abeia.web.app/:rota",
+          "type": 301
         }
       ],
       "headers": [
         {
-          "source": "/index.html",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "no-cache"
-            }
-          ]
-        },
-        {
           "source": "/sw.js",
-          "headers": [
-            {
-              "key": "Cache-Control",
-              "value": "no-cache"
-            }
-          ]
-        },
-        {
-          "source": "/manifest.webmanifest",
           "headers": [
             {
               "key": "Cache-Control",
