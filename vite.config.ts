@@ -25,6 +25,7 @@ export default defineConfig({
         ],
       },
       workbox: {
+        importScripts: ['/lembretes.js'],
         globPatterns: ['**/*.{js,css,html,png,jpg,svg,woff2}'],
         navigateFallback: '/index.html',
       },
