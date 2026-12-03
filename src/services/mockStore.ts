@@ -204,6 +204,9 @@ export async function handleLocalMockRequest<T>(
       if (method === 'DELETE') {
         if (index !== -1) {
           const removida = store.colmeias.splice(index, 1)[0]
+          store.inspecoes = store.inspecoes.filter((i) => i.colmeiaId !== removida.id)
+          store.producoes = store.producoes.filter((p) => p.colmeiaId !== removida.id)
+          store.alertas = store.alertas.filter((a) => a.colmeiaId !== removida.id)
           const ap = store.apiarios.find((a) => a.id === removida.apiarioId)
           if (ap) {
             ap.totalColmeias = store.colmeias.filter(

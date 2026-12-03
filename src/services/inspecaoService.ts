@@ -18,6 +18,11 @@ export async function criarInspecao(dados: NovaInspecao): Promise<Inspecao> {
  * Lista as inspeções de uma colmeia específica via API Java.
  * Endpoint: GET /api/inspecoes?colmeiaId={colmeiaId}
  */
+/** Lista todas as inspeções da conta. */
+export async function listarInspecoes(): Promise<Inspecao[]> {
+  return apiFetch<Inspecao[]>('/inspecoes')
+}
+
 export async function listarInspecoesDaColmeia(
   colmeiaId: string
 ): Promise<Inspecao[]> {

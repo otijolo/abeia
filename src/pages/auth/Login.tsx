@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { signInWithEmailAndPassword, signOut } from 'firebase/auth'
 import { auth } from '../../services/firebase'
 import { AccessibilityIcon } from '../../components/icons'
+import { AvisoAnalytics } from '../../components/layout/AvisoAnalytics'
 import { AuthLayout } from '../../components/layout/AuthLayout'
 import { Button } from '../../components/ui/Button'
 import { AlertBanner } from '../../components/ui/AlertBanner'
@@ -109,6 +110,10 @@ export function Login() {
               Demonstração
             </button>
           </div>
+          <div className={styles.recovery}>
+            <TextLink to="/privacidade">Política de Privacidade</TextLink>
+          </div>
+          <AvisoAnalytics />
         </>
       }
     >

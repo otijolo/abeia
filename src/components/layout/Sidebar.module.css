@@ -21,10 +21,8 @@
   .brandContainer {
     display: flex;
     align-items: center;
-    gap: 4px;
     min-width: 0;
   }
-  .wordmark { width: 105px; height: auto; }
   .nav {
     --nav-step: 60px;
     --indicator-left: 12px;
@@ -90,13 +88,5 @@
   .sidebar { padding: 0 16px; gap: 12px; }
   .nav { gap: 2px; --nav-step: 46px; --indicator-left: 10px; }
   .navItem { width: 44px; height: 44px; }
-  .wordmark { width: 86px; }
   .profileCard { padding: 8px; }
-}
-
-
-:global(:root[data-tema="escuro"]) .brandContainer > button { display: none; }
-
-:global(:root[data-tema="escuro"]) .wordmark {
-  filter: url(#abeia-marca-escura);
 }

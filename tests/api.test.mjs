@@ -349,3 +349,17 @@ test('cópias de contas diferentes não se misturam', async () => {
   const b = cliente({ usuario: { uid: 'u2', getIdToken: async () => 't2' }, respostas: s.respostas, armazenamento })
   await assert.rejects(b.apiFetch('/apiarios'), /servidor/)
 })
+
+test('excluir colmeia offline some com os registros dela, e só dela', async () => {
+  const s = servidor()
+  for (const k of ['inspecoes', 'producoes', 'alertas']) {
+    s.estado[k] = [{ id: 'dela', colmeiaId: 'c1' }, { id: 'outra', colmeiaId: 'c2' }]
+  }
+  const c = cliente({ usuario, respostas: s.respostas })
+  for (const e of ['/colmeias', '/inspecoes', '/producoes', '/alertas']) await c.apiFetch(e)
+  s.estado.online = false
+  await c.apiFetch('/colmeias/c1', { method: 'DELETE' })
+  for (const e of ['/inspecoes', '/producoes', '/alertas']) {
+    assert.equal(Array.from(await c.apiFetch(e), (i) => i.id).join(','), 'outra')
+  }
+})

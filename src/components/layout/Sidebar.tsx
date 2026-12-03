@@ -1,8 +1,7 @@
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import type { CSSProperties } from 'react'
-import titleUrl from '../../assets/abeia-titulo.png'
 import { auth } from '../../services/firebase'
-import { BeeButton } from '../brand/BeeButton'
+import { BrandWithBee } from '../brand/Brand'
 import { ProfileIcon } from '../icons'
 import { NavigationIcon } from '../ui/NavigationIcon'
 import type { NavSection } from './BottomNav'
@@ -48,8 +47,7 @@ export function Sidebar({ active }: Props) {
   return (
     <aside className={styles.sidebar} aria-label="Navegação desktop">
       <div className={styles.brandContainer}>
-        <BeeButton />
-        <img src={titleUrl} alt="Abeia" className={styles.wordmark} />
+        <BrandWithBee width={105} />
       </div>
 
       <nav className={styles.nav} style={{ '--active-index': navItems.findIndex((item) => item.key === currentSection) } as CSSProperties}>

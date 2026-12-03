@@ -297,7 +297,7 @@ export function ColmeiaDetalhes() {
         description={
           excluindo
             ? 'Excluindo colmeia...'
-            : 'Essa ação removerá a colmeia permanentemente do banco de dados. Confirme para continuar.'
+            : 'A colmeia será removida permanentemente, junto com suas inspeções, colheitas e alertas. Confirme para continuar.'
         }
         onConfirm={handleExcluir}
         onCancel={() => {

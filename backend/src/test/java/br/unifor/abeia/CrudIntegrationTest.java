@@ -17,6 +17,9 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -26,6 +29,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /** Exercita os endpoints com o mesmo JSON enviado pelos formulários. */
 @SpringBootTest
 @AutoConfigureMockMvc
+@ExtendWith(OutputCaptureExtension.class)
 class CrudIntegrationTest {
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper json;
@@ -233,6 +237,41 @@ class CrudIntegrationTest {
                 .andExpect(status().isNoContent());
         mvc.perform(get("/api/apiarios/sabia").header("Authorization", "Bearer token-a"))
                 .andExpect(jsonPath("$.totalColmeias").value(1));
+    }
+
+    @Test
+    void excluirColmeiaRemoveSomenteOsRegistrosDela() throws Exception {
+        for (String colecao : new String[]{"inspecoes", "producoes", "alertas"}) {
+            dados.put("usuario-a/" + colecao + "/dela", fixtureJson.readTree("{\"id\":\"dela\",\"colmeiaId\":\"d03\",\"data\":\"2026-12-01\"}"));
+            dados.put("usuario-a/" + colecao + "/outra", fixtureJson.readTree("{\"id\":\"outra\",\"colmeiaId\":\"x99\",\"data\":\"2026-12-01\"}"));
+            dados.put("usuario-b/" + colecao + "/dela", fixtureJson.readTree("{\"id\":\"dela\",\"colmeiaId\":\"d03\",\"data\":\"2026-12-01\"}"));
+        }
+        dados.put("usuario-a/alertas/geral", fixtureJson.readTree("{\"id\":\"geral\",\"titulo\":\"Sem colmeia\"}"));
+        mvc.perform(delete("/api/colmeias/d03").header("Authorization", "Bearer token-a")).andExpect(status().isNoContent());
+        for (String colecao : new String[]{"inspecoes", "producoes", "alertas"}) {
+            assertFalse(dados.containsKey("usuario-a/" + colecao + "/dela"), colecao);
+            assertTrue(dados.containsKey("usuario-a/" + colecao + "/outra"), colecao);
+            assertTrue(dados.containsKey("usuario-b/" + colecao + "/dela"), colecao);
+        }
+        assertTrue(dados.containsKey("usuario-a/alertas/geral"));
+        assertFalse(dados.containsKey("usuario-a/colmeias/d03"));
+    }
+
+    @Test
+    void aspectoRegistraTempoAuditoriaEErroSemExporDados(CapturedOutput saida) throws Exception {
+        mvc.perform(post("/api/apiarios").header("Authorization", "Bearer token-a")
+                .contentType(MediaType.APPLICATION_JSON).content("{\"nome\":\"NomeSigiloso\"}")).andExpect(status().isCreated());
+        mvc.perform(post("/api/producoes").header("Authorization", "Bearer token-a").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"colmeiaId\":\"naoexiste\",\"data\":\"02/11/2026\",\"quantidade\":2,\"unidade\":\"kg\"}")).andExpect(status().isBadRequest());
+        mvc.perform(delete("/api/apiarios/naoexiste").header("Authorization", "Bearer token-a")).andExpect(status().isNotFound());
+        String log = saida.getAll();
+        assertTrue(log.contains("[TEMPO] ApiarioService.criar levou"));
+        assertTrue(log.contains("[AUDITORIA] ApiarioService.criar"));
+        assertTrue(log.contains("[ERRO] ProducaoService.criar respondeu 400"));
+        assertFalse(log.contains("[AUDITORIA] ApiarioService.excluir"));
+        assertFalse(log.contains("[AUDITORIA] ProducaoService.criar"));
+        assertFalse(log.contains("NomeSigiloso"));
+        assertFalse(log.contains("token-a"));
     }
 
     @Test

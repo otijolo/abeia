@@ -1,6 +1,5 @@
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
 import { getAuth } from "firebase/auth";
 import { getDatabase } from 'firebase/database'
 
@@ -16,9 +15,10 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-const app = initializeApp(firebaseConfig);
-export const analytics = getAnalytics(app);
+export const app = initializeApp(firebaseConfig);
 
 // EXPORTAÇÃO OBRIGATÓRIA DA AUTENTICAÇÃO:
 export const auth = getAuth(app);
+// E-mails do Firebase (verificação e recuperação de senha) em português.
+auth.languageCode = 'pt-BR';
 export const db = getDatabase(app)
