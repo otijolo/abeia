@@ -134,7 +134,7 @@ export function Inicio() {
           <p>Resumo do seu apiário hoje.</p>
         </hgroup>
 
-        <AvisoAnalytics />
+        <AvisoAnalytics className={styles.analytics} />
 
         {falhaCarga && (
           <AlertBanner variant="warning" title="Não foi possível carregar seus dados">

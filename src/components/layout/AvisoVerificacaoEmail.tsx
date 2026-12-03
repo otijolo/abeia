@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import { onAuthStateChanged, sendEmailVerification } from 'firebase/auth'
 import { auth } from '../../services/firebase'
-import { AlertBanner } from '../ui/AlertBanner'
+import { CloseIcon } from '../icons'
+import { Button } from '../ui/Button'
+import { Card } from '../ui/Card'
+import styles from './AvisoVerificacaoEmail.module.css'
 
 const CHAVE_FECHADO = 'abeia_aviso_email_fechado'
 
@@ -58,19 +61,23 @@ export function AvisoVerificacaoEmail() {
   }
 
   if (!pendente || fechadoPara === pendente) return null
+
   return (
-    <div style={{ marginBottom: 16 }}>
-      <AlertBanner
-        variant="info"
-        title="Confirme seu e-mail"
-        action={{ label: enviando ? 'Enviando...' : 'Enviar link', onClick: () => void reenviar() }}
-        onClose={() => {
-          sessionStorage.setItem(CHAVE_FECHADO, pendente)
-          setFechadoPara(pendente)
-        }}
-      >
-        {mensagem || 'Abra o link recebido por e-mail ou toque em Enviar link.'}
-      </AlertBanner>
-    </div>
+    <Card className={styles.notice} role="region" aria-labelledby="titulo-verificacao-email">
+      <div className={styles.heading}>
+        <h2 id="titulo-verificacao-email">Confirme seu e-mail</h2>
+        <button type="button" className={styles.close} aria-label="Fechar aviso de verificação"
+          onClick={() => {
+            sessionStorage.setItem(CHAVE_FECHADO, pendente)
+            setFechadoPara(pendente)
+          }}>
+          <CloseIcon size={18} />
+        </button>
+      </div>
+      <p role="status">{mensagem || 'Abra o link de confirmação no seu e-mail ou solicite um novo envio.'}</p>
+      <Button className={styles.send} disabled={enviando} onClick={() => void reenviar()}>
+        {enviando ? 'Enviando...' : 'Reenviar link'}
+      </Button>
+    </Card>
   )
 }

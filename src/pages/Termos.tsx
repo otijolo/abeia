@@ -1,11 +1,13 @@
 import { Screen, Stack } from '../components/layout/Screen'
 import { TextLink } from '../components/ui/TextLink'
 
+import styles from './Legal.module.css'
+
 /** Termos de Uso, acessíveis com ou sem login. */
 export function Termos() {
   return (
     <Screen title="Termos de Uso" avatar={false} padding="form" contentWidth="centered">
-      <Stack gap={20}>
+      <Stack gap={16} className={styles.document}>
         <p>O Abeia é um projeto acadêmico e gratuito da Unifor para ajudar na gestão de apiários. Ao criar uma
           conta, você concorda com estes termos.</p>
 
@@ -41,7 +43,7 @@ export function Termos() {
           <TextLink to="/privacidade">Política de Privacidade</TextLink>
         </section>
 
-        <p>Última atualização: dezembro de 2026.</p>
+        <p className={styles.updated}>Última atualização: dezembro de 2026.</p>
       </Stack>
     </Screen>
   )

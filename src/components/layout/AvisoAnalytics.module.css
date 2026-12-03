@@ -3,7 +3,7 @@
   gap: 12px;
   width: 100%;
   padding: 14px 16px;
-  background: var(--color-surface);
+  background: var(--color-card, var(--color-surface));
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   font-size: 0.875rem;
@@ -19,4 +19,17 @@
   min-height: 40px;
   padding-inline: 8px;
   font-size: 0.875rem;
+}
+
+.copy {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+
+.copy h2 { font-size: 1rem; }
+
+.copy p {
+  color: var(--color-text-muted);
+  line-height: 1.45;
 }

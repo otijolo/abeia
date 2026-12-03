@@ -19,3 +19,10 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+
+.legalLinks {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}

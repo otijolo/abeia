@@ -3,11 +3,13 @@ import { Screen, Stack } from '../components/layout/Screen'
 import { Button } from '../components/ui/Button'
 import { salvarConsentimento } from '../services/consentimento'
 
+import styles from './Legal.module.css'
+
 /** Política de Privacidade (LGPD), acessível com ou sem login. */
 export function Privacidade() {
   return (
     <Screen title="Política de Privacidade" avatar={false} padding="form" contentWidth="centered">
-      <Stack gap={20}>
+      <Stack gap={16} className={styles.document}>
         <p>O Abeia é um projeto acadêmico da Unifor para gestão de apiários. Esta página explica como seus
           dados são tratados, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
 
@@ -49,11 +51,11 @@ export function Privacidade() {
             envios terminarem, saia da conta e limpe os dados do site nas configurações do navegador.</p>
         </section>
 
-        <section>
+        <section className={styles.analytics}>
           <h2>Google Analytics</h2>
           <p>Você pode mudar sua escolha a qualquer momento. O aviso aparece de novo e o Analytics fica desligado
             até você responder.</p>
-          <div style={{ marginTop: 12 }}>
+          <div>
             <Button variant="secondary" onClick={() => salvarConsentimento(null)}>Rever escolha</Button>
           </div>
           <AvisoAnalytics />
@@ -66,7 +68,7 @@ export function Privacidade() {
             isoladas ou exercer outros direitos previstos na LGPD, fale com a equipe do projeto na Unifor.</p>
         </section>
 
-        <p>Última atualização: dezembro de 2026.</p>
+        <p className={styles.updated}>Última atualização: dezembro de 2026.</p>
       </Stack>
     </Screen>
   )

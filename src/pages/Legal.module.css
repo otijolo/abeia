@@ -1,0 +1,29 @@
+.document {
+  line-height: 1.55;
+}
+
+.document > section {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-card, var(--color-surface));
+}
+
+.document h2 { font-size: 1.125rem; }
+
+.document ul {
+  margin: 0;
+  padding-inline-start: 1.25em;
+  list-style: disc;
+}
+
+.document li + li { margin-top: 6px; }
+
+.document > section.analytics { gap: 12px; }
+
+.updated {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}

@@ -104,16 +104,14 @@ export function Login() {
           <Button variant="secondary" to="/cadastro">
             Criar conta
           </Button>
-          <div className={styles.recovery}>
+          <div className={styles.extraLinks}>
+            <TextLink to="/privacidade">Política de Privacidade</TextLink>
             <button type="button" className={styles.demo} disabled={carregando}
               onClick={() => void handleDemonstracao()}>
               Demonstração
             </button>
           </div>
-          <div className={styles.recovery}>
-            <TextLink to="/privacidade">Política de Privacidade</TextLink>
-          </div>
-          <AvisoAnalytics />
+          <AvisoAnalytics className={styles.analytics} />
         </>
       }
     >

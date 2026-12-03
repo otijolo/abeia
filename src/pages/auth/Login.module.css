@@ -48,3 +48,13 @@
   height: 1px;
   background: var(--color-text-muted);
 }
+
+.extraLinks {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  text-align: center;
+}
+
+.analytics { margin-top: 20px; }

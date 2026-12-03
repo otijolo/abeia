@@ -215,10 +215,10 @@ export function Relatorios() {
             ))}
           </div>
         </Card>
-        <Columns gap={12}>
+        <div className={styles.exportActions}>
           <Button variant="secondary" onClick={exportarCsv}>Exportar CSV</Button>
-          <Button variant="secondary" onClick={exportarPdf}>Salvar em PDF</Button>
-        </Columns>
+          <Button onClick={exportarPdf}>Salvar em PDF</Button>
+        </div>
         <RelatorioImpresso titulo={relatorio.titulo}
           linhas={[relatorio.periodo, relatorio.resumo, ...relatorio.linhas]} tabelas={relatorio.tabelas} />
       </Stack>}
