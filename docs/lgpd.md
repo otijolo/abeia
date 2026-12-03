@@ -11,7 +11,7 @@ Não substitui uma avaliação jurídica.
 | Inspeções | Histórico da colmeia | Realtime Database | Ao excluir a colmeia |
 | Localização do apiário | Mapa | Realtime Database | Editar ou excluir o apiário |
 | Cópia, fila e preferências | Uso offline | localStorage do aparelho | Limpar os dados do site |
-| Dados de uso | Estatística | Google Analytics | Configurações do navegador |
+| Dados de uso | Estatística | Google Analytics, só após o aceite | Privacidade > Rever escolha |
 
 ## Medidas adotadas
 
@@ -19,11 +19,13 @@ Não substitui uma avaliação jurídica.
 - Token conferido a cada requisição e acesso ao banco com o token do próprio usuário.
 - Regras do banco limitam cada conta ao ramo `usuarios/{uid}`.
 - Os registros da POA não incluem argumentos, tokens nem dados pessoais.
+- O cadastro exige aceitar os Termos de Uso (`/termos`) e a Política de Privacidade.
+- O Google Analytics só é carregado após o aceite; a escolha fica no aparelho.
 - A política informa os dados, os provedores e os direitos do titular.
 
 ## Pendências
 
-- Pedir consentimento antes de iniciar o Google Analytics.
+- Registrar no perfil a data e a versão dos termos aceitos (exige mudança na API).
 - Apagar a cópia local ao sair da conta, avisando se houver envios pendentes.
 - Excluir a conta e todos os registros pelo próprio app.
 - Exportar todos os dados da conta de uma vez.

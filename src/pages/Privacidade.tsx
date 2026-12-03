@@ -1,4 +1,6 @@
 import { Screen, Stack } from '../components/layout/Screen'
+import { Button } from '../components/ui/Button'
+import { salvarConsentimento } from '../services/consentimento'
 
 /** Política de Privacidade (LGPD), acessível com ou sem login. */
 export function Privacidade() {
@@ -15,7 +17,8 @@ export function Privacidade() {
               Authentication; a equipe não tem acesso a ela.</li>
             <li><strong>Apiários:</strong> apiários, colmeias, inspeções, colheitas e alertas que você cadastra,
               incluindo a localização, se você informar.</li>
-            <li><strong>Uso do site:</strong> o Google Analytics registra visitas e informações do aparelho.</li>
+            <li><strong>Uso do site:</strong> se você aceitar, o Google Analytics registra visitas e informações do
+              aparelho. Sem o aceite, ele não é carregado.</li>
           </ul>
         </section>
 
@@ -43,6 +46,15 @@ export function Privacidade() {
           <h2>Aparelhos compartilhados</h2>
           <p>A cópia local continua no navegador depois de sair da conta. Em um aparelho compartilhado, espere os
             envios terminarem, saia da conta e limpe os dados do site nas configurações do navegador.</p>
+        </section>
+
+        <section>
+          <h2>Google Analytics</h2>
+          <p>Você pode mudar sua escolha a qualquer momento. O aviso aparece de novo e o Analytics fica desligado
+            até você responder.</p>
+          <div style={{ marginTop: 12 }}>
+            <Button variant="secondary" onClick={() => salvarConsentimento(null)}>Rever escolha</Button>
+          </div>
         </section>
 
         <section>
