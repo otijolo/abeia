@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import styles from './ChipGroup.module.css'
 
 interface Props<T extends string> {
@@ -12,6 +13,7 @@ interface Props<T extends string> {
 
 /** Grupo de opções exclusivas (filtros e escolhas de formulário) */
 export function ChipGroup<T extends string>({ options, value, onChange, label, size = 'md', gap = 8 }: Props<T>) {
+  const name = useId()
   return (
     <div
       role="radiogroup"
@@ -20,16 +22,11 @@ export function ChipGroup<T extends string>({ options, value, onChange, label, s
       style={{ gridTemplateColumns: `repeat(${options.length}, 1fr)`, gap }}
     >
       {options.map((o) => (
-        <button
-          key={o.value}
-          type="button"
-          role="radio"
-          aria-checked={o.value === value}
-          className={`${styles.chip} ${styles[size]}`}
-          onClick={() => onChange(o.value)}
-        >
-          {o.label}
-        </button>
+        <label key={o.value} className={styles.option}>
+          <input type="radio" name={name} value={o.value} checked={o.value === value}
+            onChange={() => onChange(o.value)} />
+          <span className={[styles.chip, styles[size]].join(" ")}>{o.label}</span>
+        </label>
       ))}
     </div>
   )

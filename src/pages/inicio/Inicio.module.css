@@ -4,13 +4,13 @@
 }
 
 .greeting h1 {
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 700;
 }
 
 .greeting p {
   margin-top: 6px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--color-text-muted);
 }
 
@@ -44,10 +44,10 @@
     margin-bottom: 8px;
   }
   .greeting h1 {
-    font-size: 28px;
+    font-size: 1.75rem;
   }
   .greeting p {
-    font-size: 14px;
+    font-size: 0.875rem;
     margin-top: 4px;
   }
   .stats {

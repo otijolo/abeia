@@ -13,4 +13,4 @@ services:
       - key: FIREBASE_API_KEY
         value: AIzaSyCfoKYRrKA2qRtnPRgkeYirHVbqPwPZvDk
       - key: ALLOWED_ORIGINS
-        value: https://abeia-cc22d.web.app,https://abeia-cc22d.firebaseapp.com,http://localhost:5173
+        value: https://abeia-cc22d.web.app,https://abeia.web.app,https://abeia-cc22d.firebaseapp.com,http://localhost:5173

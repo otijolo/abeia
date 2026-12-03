@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from 'firebase/auth'
 import { Screen, Stack } from '../../components/layout/Screen'
+import { ActionBar } from '../../components/ui/ActionBar'
 import { Button } from '../../components/ui/Button'
 import { AlertBanner } from '../../components/ui/AlertBanner'
 import { TextField } from '../../components/ui/Field'
@@ -59,9 +60,9 @@ export function AlterarSenha() {
             value={nova} onChange={(e) => setNova(e.target.value)} minLength={6} required disabled={salvando} />
           <TextField label="Confirmação da nova senha" type="password" placeholder="••••••••" autoComplete="new-password"
             value={confirmacao} onChange={(e) => setConfirmacao(e.target.value)} required disabled={salvando} />
-          <div style={{ marginTop: 14 }}>
+          <ActionBar cancelar>
             <Button type="submit" disabled={salvando}>{salvando ? 'Salvando...' : 'Confirmar'}</Button>
-          </div>
+          </ActionBar>
         </Stack>
       </form>
     </Screen>

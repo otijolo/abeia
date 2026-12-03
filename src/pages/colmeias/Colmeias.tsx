@@ -12,6 +12,7 @@ import type { Apiario, Colmeia } from '../../data/types'
 import { listarApiarios } from '../../services/apiarioService'
 import { listarColmeias } from '../../services/colmeiaService'
 import styles from '../shared/ListPage.module.css'
+import { Loading } from '../../components/ui/Loading'
 
 /** Tela de Colmeias */
 export function Colmeias() {
@@ -148,9 +149,7 @@ export function Colmeias() {
       <Stack gap={37} className={styles.results}>
         <ListStack gap={15}>
           {carregando && (
-            <p style={{ textAlign: 'center', color: 'var(--color-text-muted)', padding: '24px 0' }}>
-              Carregando colmeias...
-            </p>
+            <Loading variante="lista" rotulo="Carregando colmeias" />
           )}
 
           {!carregando && erro && (

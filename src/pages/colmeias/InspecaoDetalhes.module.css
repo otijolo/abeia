@@ -29,14 +29,14 @@
 }
 
 .cardTitle {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--color-text);
   margin: 0;
 }
 
 .bodyText {
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--color-text);
   margin: 0;

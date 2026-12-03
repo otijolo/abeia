@@ -60,7 +60,14 @@
   }
   .iconWrapper { display: grid; place-items: center; width: 28px; height: 28px; }
   .customIcon { color: currentColor; }
-  .footer { justify-self: end; min-width: 0; max-width: 100%; }
+  .footer {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    justify-self: end;
+    min-width: 0;
+    max-width: 100%;
+  }
   .profileCard {
     display: flex;
     align-items: center;
@@ -71,7 +78,7 @@
     color: var(--color-text);
   }
   .profileName {
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 600;
     overflow: hidden;
     text-overflow: ellipsis;

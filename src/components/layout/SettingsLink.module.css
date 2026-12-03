@@ -1,0 +1,14 @@
+.link {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  color: var(--color-text);
+  border-radius: 50%;
+}
+
+.link:hover,
+.link[aria-current="page"] {
+  background: var(--color-chip);
+}

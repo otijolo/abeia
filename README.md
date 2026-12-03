@@ -80,7 +80,7 @@ API Java, que valida o usuário e salva os cadastros no Firebase Realtime Databa
 Os dados ficam separados em `usuarios/{uid}` e não são perdidos ao reiniciar a API.
 Sem login, o modo de demonstração usa somente o armazenamento local.
 
-Aplicativo: https://abeia-cc22d.web.app
+Aplicativo: https://abeia.web.app
 Swagger: https://abeia-api.onrender.com/swagger-ui.html
 
 O build de produção usa a API do Render configurada em `.env.production`.

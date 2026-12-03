@@ -8,6 +8,7 @@ import { listarApiarios } from '../../services/apiarioService'
 import { criarColmeia } from '../../services/colmeiaService'
 import type { Apiario, Colmeia } from '../../data/types'
 import { ColmeiaForm } from './ColmeiaForm'
+import { Loading } from '../../components/ui/Loading'
 
 /** Tela de Nova Colmeia */
 export function NovaColmeia() {
@@ -90,9 +91,7 @@ export function NovaColmeia() {
       )}
 
       {carregando ? (
-        <p style={{ textAlign: 'center', color: 'var(--color-text-muted)', padding: '24px 0' }}>
-          Carregando apiários...
-        </p>
+        <Loading variante="form" rotulo="Carregando apiários" />
       ) : apiarios.length === 0 ? (
         <EmptyState
           title="Nenhum apiário cadastrado"

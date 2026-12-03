@@ -11,6 +11,7 @@ import { listarApiarios } from '../../services/apiarioService'
 import type { Apiario } from '../../data/types'
 import { statusFilterOptions, type StatusFilter } from '../../data/filters'
 import styles from '../shared/ListPage.module.css'
+import { Loading } from '../../components/ui/Loading'
 
 /** 6 - Tela de Apiários */
 export function Apiarios() {
@@ -97,9 +98,7 @@ export function Apiarios() {
       <Stack gap={37} className={styles.results}>
         <ListStack gap={15}>
           {carregando && (
-            <p style={{ textAlign: 'center', color: 'var(--color-text-muted)', padding: '24px 0' }}>
-              Carregando apiários...
-            </p>
+            <Loading variante="lista" rotulo="Carregando apiários" />
           )}
 
           {!carregando && erro && (

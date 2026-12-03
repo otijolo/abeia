@@ -15,6 +15,7 @@ import type { Apiario, Colmeia } from '../../data/types'
 
 import { NotFound } from '../NotFound'
 import { ColmeiaForm } from './ColmeiaForm'
+import { Loading } from '../../components/ui/Loading'
 
 /** Tela de Edição de Colmeia */
 export function EditarColmeia() {
@@ -104,7 +105,7 @@ export function EditarColmeia() {
   if (carregando) {
     return (
       <Screen title="Editar Colmeia" padding="form" contentWidth="full">
-        <p>Carregando dados da colmeia...</p>
+        <Loading variante="form" rotulo="Carregando dados da colmeia" />
       </Screen>
     )
   }

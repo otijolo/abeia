@@ -8,6 +8,7 @@ import { buscarApiario, atualizarApiario } from '../../services/apiarioService'
 import type { Apiario } from '../../data/types'
 import { NotFound } from '../NotFound'
 import { ApiarioForm } from './ApiarioForm'
+import { Loading } from '../../components/ui/Loading'
 
 /** 8 - Tela de Edição de Apiário */
 export function EditarApiario() {
@@ -93,7 +94,7 @@ export function EditarApiario() {
   if (carregando) {
     return (
       <Screen title="Editar Apiário" padding="form" contentWidth="full">
-        <p>Carregando dados do apiário...</p>
+        <Loading variante="form" rotulo="Carregando dados do apiário" />
       </Screen>
     )
   }

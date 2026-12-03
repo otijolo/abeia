@@ -46,7 +46,7 @@
 }
 
 .title {
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
@@ -68,12 +68,16 @@
 }
 
 .avatar {
-  align-self: flex-end;
-  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-bottom: 4px;
 }
 
 .avatarLink {
   display: flex;
+  width: 44px;
+  height: 44px;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
@@ -99,8 +103,26 @@
   }
   .headerInner { align-items: center; }
   .titleRow { padding: 0; gap: 12px; }
-  .title { font-size: 32px; line-height: 1.2; }
+  .title { font-size: 2rem; line-height: 1.2; }
   .brandMobile { display: none; }
   .contextDesktop { display: flex; align-items: center; }
   .avatar { display: none; }
+}
+
+/* Ações principais da tela, à direita do título (só desktop). */
+.actions { display: none; }
+@media (min-width: 840px) {
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+  .actions :is(a, button) {
+    width: auto;
+    height: 42px;
+    padding: 0 18px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
 }

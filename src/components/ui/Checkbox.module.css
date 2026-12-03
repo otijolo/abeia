@@ -3,7 +3,7 @@
   align-items: center;
   gap: 8px;
   padding-left: 5px;
-  font-size: 14px;
+  font-size: 0.875rem;
   cursor: pointer;
   user-select: none;
 }
