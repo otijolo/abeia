@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Screen, Stack } from '../../components/layout/Screen'
 import { Button } from '../../components/ui/Button'
+import { ActionBar } from '../../components/ui/ActionBar'
 import { AlertBanner } from '../../components/ui/AlertBanner'
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
 import { SectionTitle } from '../../components/ui/SectionTitle'
@@ -150,11 +151,10 @@ export function AlertaDetalhes() {
             </div>
           </div>
       }
-      actions={
-        <>
-          <Button variant="dangerGhost" onClick={() => setConfirmandoExclusao(true)} disabled={excluindo}>
-          Excluir
-          </Button>
+      desktopActions={
+        <ActionBar inicio={
+          <Button variant="danger" onClick={() => setConfirmandoExclusao(true)} disabled={excluindo}>Excluir</Button>
+        }>
           {alerta.colmeiaId && (
           <Button variant="secondary" to={`/colmeias/${alerta.colmeiaId}`}>Ir para a colmeia</Button>
           )}
@@ -164,7 +164,7 @@ export function AlertaDetalhes() {
           {atualizando ? 'Resolvendo...' : '✓ Marcar como resolvido'}
           </Button>
           )}
-        </>
+        </ActionBar>
       } title="Detalhes do Alerta" backTo="/alertas">
       <div className={styles.layout}>
         {/* Coluna Principal: Informações do Alerta */}

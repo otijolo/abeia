@@ -1,12 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { EVENTO_CONSENTIMENTO, lerConsentimento, salvarConsentimento } from '../../services/consentimento'
 import { Button } from '../ui/Button'
 import { TextLink } from '../ui/TextLink'
 import styles from './AvisoAnalytics.module.css'
 
-/** Pergunta sobre o Google Analytics; some depois da resposta. */
-export function AvisoAnalytics({ className }: { className?: string }) {
+export function AvisoAnalytics({ mostrarLink = true }: { mostrarLink?: boolean }) {
   const [escolha, setEscolha] = useState(lerConsentimento)
+  const dialogo = useRef<HTMLDialogElement>(null)
+  const recusar = useRef<HTMLButtonElement>(null)
+  const titulo = useId()
+  const descricao = useId()
 
   useEffect(() => {
     const atualizar = () => setEscolha(lerConsentimento())
@@ -14,19 +17,28 @@ export function AvisoAnalytics({ className }: { className?: string }) {
     return () => window.removeEventListener(EVENTO_CONSENTIMENTO, atualizar)
   }, [])
 
-  if (escolha) return null
+  useEffect(() => {
+    const modal = dialogo.current
+    if (!modal) return
+    if (escolha) {
+      if (modal.open) modal.close()
+    } else if (!modal.open) {
+      modal.showModal()
+      recusar.current?.focus()
+    }
+  }, [escolha])
+
   return (
-    <section className={[styles.aviso, className].filter(Boolean).join(' ')}
-      aria-label="Aviso de privacidade">
-      <div className={styles.copy}>
-        <h2>Dados de uso</h2>
-        <p>Ajude a entender o uso do Abeia permitindo o Google Analytics. A escolha é opcional.</p>
-        <TextLink to="/privacidade">Saiba mais</TextLink>
+    <dialog ref={dialogo} className={styles.modal} aria-labelledby={titulo} aria-describedby={descricao}>
+      <div className={styles.panel}>
+        <h2 id={titulo}>Dados de uso</h2>
+        <p id={descricao}>Você permite o uso do Google Analytics pra entender como o Abeia é usado? A escolha é opcional.</p>
+        {mostrarLink && <TextLink to="/privacidade">Política de Privacidade</TextLink>}
+        <div className={styles.botoes}>
+          <Button ref={recusar} variant="secondary" onClick={() => salvarConsentimento('recusado')}>Recusar</Button>
+          <Button variant="secondary" onClick={() => salvarConsentimento('aceito')}>Aceitar</Button>
+        </div>
       </div>
-      <div className={styles.botoes}>
-        <Button variant="secondary" onClick={() => salvarConsentimento('recusado')}>Recusar</Button>
-        <Button variant="secondary" onClick={() => salvarConsentimento('aceito')}>Aceitar</Button>
-      </div>
-    </section>
+    </dialog>
   )
 }

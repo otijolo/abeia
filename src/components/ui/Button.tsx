@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes, ReactNode, Ref } from 'react'
 import { Link } from 'react-router-dom'
 import styles from './Button.module.css'
 
-type Variant = 'primary' | 'secondary' | 'muted' | 'danger' | 'dangerGhost'
+type Variant = 'primary' | 'secondary' | 'muted' | 'danger'
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant

@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Screen, Stack } from '../../components/layout/Screen'
 import { Button } from '../../components/ui/Button'
+import { ActionBar } from '../../components/ui/ActionBar'
 import { AlertBanner } from '../../components/ui/AlertBanner'
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
 import { SectionTitle } from '../../components/ui/SectionTitle'
@@ -193,15 +194,14 @@ export function ColmeiaDetalhes() {
           </Button>
         </div>
       }
-      actions={
-        <>
-          <Button variant="dangerGhost" disabled={excluindo} onClick={() => setConfirmando(true)}>
-            Excluir
-          </Button>
+      desktopActions={
+        <ActionBar inicio={
+          <Button variant="danger" disabled={excluindo} onClick={() => setConfirmando(true)}>Excluir</Button>
+        }>
           <Button variant="secondary" to={`/colmeias/${colmeia.id}/editar`}>Editar</Button>
           <Button variant="secondary" to={`/producao/registrar?colmeiaId=${colmeia.id}`}>Produção</Button>
           <Button to={`/colmeias/${colmeia.id}/inspecoes/nova`}>+ Nova inspeção</Button>
-        </>
+        </ActionBar>
       }
       title={colmeia.nome}
       titleBadge={<StatusBadge status={colmeia.status} />}
