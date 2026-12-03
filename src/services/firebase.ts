@@ -21,4 +21,6 @@ export const analytics = getAnalytics(app);
 
 // EXPORTAÇÃO OBRIGATÓRIA DA AUTENTICAÇÃO:
 export const auth = getAuth(app);
+// E-mails do Firebase (verificação e recuperação de senha) em português.
+auth.languageCode = 'pt-BR';
 export const db = getDatabase(app)

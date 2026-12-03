@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ChangeEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth'
+import { createUserWithEmailAndPassword, sendEmailVerification, updateProfile } from 'firebase/auth'
 import { auth } from '../../services/firebase'
 import { criarPerfil } from '../../services/perfilService'
 import { AuthLayout } from '../../components/layout/AuthLayout'
@@ -44,6 +44,9 @@ export function Cadastro() {
 
       sessionStorage.removeItem('abeia_modo_demo')
       const usuario = credencial.user
+
+      // Se o envio falhar, a conta continua criada; dá para reenviar pelo aviso do início.
+      void sendEmailVerification(usuario).catch((err) => console.warn('E-mail de verificação não enviado:', err))
 
       // 2. Atualiza o perfil no Firebase Auth com o nome
       await updateProfile(usuario, { displayName: nome.trim() })

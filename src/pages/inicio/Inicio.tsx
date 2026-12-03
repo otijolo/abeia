@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Bloco, Loading } from '../../components/ui/Loading'
 import { Columns, Screen, Stack } from '../../components/layout/Screen'
+import { AvisoVerificacaoEmail } from '../../components/layout/AvisoVerificacaoEmail'
 import { AlertBanner } from '../../components/ui/AlertBanner'
 import { DesignIcon } from '../../components/ui/DesignIcon'
 import { EmptyState } from '../../components/ui/EmptyState'
@@ -125,6 +126,7 @@ export function Inicio() {
 
   return (
     <Screen nav="inicio">
+      <AvisoVerificacaoEmail />
       <Stack gap={0}>
         <hgroup className={styles.greeting}>
           <h1>Olá, {primeiroNome}!</h1>
